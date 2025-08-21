@@ -1,0 +1,7 @@
+﻿################################################################################
+# This .gitignore file was automatically created by Microsoft(R) Visual Studio.
+################################################################################
+
+/.vs
+/TWS_WebApp/.vs
+/TWS_WebApp/TWS.Web/obj
