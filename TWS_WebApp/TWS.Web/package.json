@@ -1,0 +1,16 @@
+{
+  "name": "tws.web",
+  "private": true,
+  "scripts": {
+    "build-css": "sass --no-source-map scss/site.scss wwwroot/css/site.min.css",
+    "copy-js": "node -e \"const fs=require('fs'); fs.mkdirSync('wwwroot/js', {recursive:true}); fs.copyFileSync('node_modules/bootstrap/dist/js/bootstrap.bundle.min.js', 'wwwroot/js/bootstrap.bundle.min.js');\"",
+    "build": "npm run build-css && npm run copy-js",
+    "watch": "sass --watch scss/site.scss wwwroot/css/site.min.css"
+  },
+  "dependencies": {
+    "bootstrap": "5.3.7"
+  },
+  "devDependencies": {
+    "sass": "1.90.0"
+  }
+}

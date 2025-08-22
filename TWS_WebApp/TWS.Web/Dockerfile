@@ -1,31 +1,46 @@
-# See https://aka.ms/customizecontainer to learn how to customize your debug container and how Visual Studio uses this Dockerfile to build your images for faster debugging.
-
-# Depending on the operating system of the host machines(s) that will build or run the containers, the image specified in the FROM statement may need to be changed.
-# For more information, please see https://aka.ms/containercompat
-
-# This stage is used when running from VS in fast mode (Default for Debug configuration)
-FROM mcr.microsoft.com/dotnet/aspnet:8.0-nanoserver-1809 AS base
+# Stage 1: base runtime image
+FROM mcr.microsoft.com/dotnet/aspnet:8.0 AS base
 WORKDIR /app
 EXPOSE 8080
 EXPOSE 8081
 
-
-# This stage is used to build the service project
-FROM mcr.microsoft.com/dotnet/sdk:8.0-nanoserver-1809 AS build
-ARG BUILD_CONFIGURATION=Release
+# Stage 2: build environment with .NET SDK and Node for SCSS compilation
+FROM mcr.microsoft.com/dotnet/sdk:8.0 AS build
 WORKDIR /src
+
+# Install Node.js
+RUN apt-get update && apt-get install -y curl \
+	&& curl -fssL https://deb.nodesource.com/setup_20.x | bash - \
+	&& apt-get install -y nodejs \
+	&& node -v && npm -v 
+
+# Copy csproj and restore dependencies
 COPY ["TWS.Web/TWS.Web.csproj", "TWS.Web/"]
-RUN dotnet restore "./TWS.Web/TWS.Web.csproj"
+RUN dotnet restore "TWS.Web/TWS.Web.csproj"
+
+# Copy package files for npm install
+COPY TWS.Web/package.json TWS.Web/package-lock.json TWS.Web/
+
+# Install npm dependencies
+WORKDIR /src/TWS.Web
+RUN npm install
+
+# Copy the rest of the application
+WORKDIR /src
 COPY . .
-WORKDIR "/src/TWS.Web"
-RUN dotnet build "./TWS.Web.csproj" -c %BUILD_CONFIGURATION% -o /app/build
 
-# This stage is used to publish the service project to be copied to the final stage
+# Build SCSS to CSS
+WORKDIR /src/TWS.Web
+RUN npm run build
+
+# Build the rest of the application
+RUN dotnet build "TWS.Web.csproj" -c Release -o /app/build
+
+# Stage 3: publish the application
 FROM build AS publish
-ARG BUILD_CONFIGURATION=Release
-RUN dotnet publish "./TWS.Web.csproj" -c %BUILD_CONFIGURATION% -o /app/publish /p:UseAppHost=false
+RUN dotnet publish "TWS.Web.csproj" -c Release -o /app/publish /p:UseAppHost=false
 
-# This stage is used in production or when running from VS in regular mode (Default when not using the Debug configuration)
+# Stage 4: final image with the runtime and published application
 FROM base AS final
 WORKDIR /app
 COPY --from=publish /app/publish .

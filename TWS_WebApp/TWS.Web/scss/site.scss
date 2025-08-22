@@ -1,0 +1,10 @@
+// Custom Bootstrap variable overrides
+$primary: #55b3ea;
+$secondary: #fcc88d;
+$info: #edb538;
+$dark: #164d71;
+$light: #fdf6e3;
+$font-family-base: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+
+// Import Bootstrap
+@import "../node_modules/bootstrap/scss/bootstrap";
