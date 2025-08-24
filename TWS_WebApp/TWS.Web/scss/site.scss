@@ -1,10 +1,38 @@
 // Custom Bootstrap variable overrides
 $primary: #55b3ea;
-$secondary: #fcc88d;
-$info: #edb538;
-$dark: #164d71;
-$light: #fdf6e3;
+$secondary: #486fae;
+$info: #f9b030;
+$dark: #13396c;
+$light: #b1dcf0;
 $font-family-base: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+
+:root {
+    --bg-gradient-light: linear-gradient(180deg, rgba(61, 148, 255, 1) 0%, rgba(147, 227, 251, 1) 50%, rgba(207, 240, 255, 1) 100%);
+    --bg-gradient-dark: linear-gradient(180deg, rgba(11, 16, 38, 1) 0%, rgba(36, 43, 75, 1) 50%, rgba(16, 40, 73, 1) 100%);
+}
+
+.cloud-layer {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    z-index: -1;
+    pointer-events: none;
+    overflow: visible;
+
+    .cloud {
+        position: absolute;
+        background-repeat: no-repeat;
+        background-size: contain;
+        will-change: transform;
+    }
+}
+
+.cloud-layer[data-depth="0.2"] .cloud {opacity: 0.2}
+.cloud-layer[data-depth="0.4"] .cloud {opacity: 0.4}
+.cloud-layer[data-depth="0.6"] .cloud {opacity: 0.6}
+.cloud-layer[data-depth="0.8"] .cloud {opacity: 0.8}
 
 // Import Bootstrap
 @import "../node_modules/bootstrap/scss/bootstrap";

@@ -6,17 +6,17 @@
     <title>@ViewData["Title"] - This Week's Story</title>
     <link rel="stylesheet" href="~/css/site.min.css" asp-append-version="true" />
 </head>
-<body>
+<body style="height: 100%; background: #3d94ff; background:var(--bg-gradient-light); background-repeat: no-repeat;">
     <header>
         <nav class="navbar navbar-expand-sm navbar-toggleable-sm navbar-light bg-white border-bottom box-shadow mb-3">
-            <div class="container-fluid">
-                <a class="navbar-brand" asp-area="" asp-controller="Home" asp-action="Index">TWS.Web</a>
+            <div class="container-fluid ">
+                <a class="navbar-brand position-absolute" asp-area="" asp-controller="Home" asp-action="Index">This Week's Story</a>
                 <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target=".navbar-collapse" aria-controls="navbarSupportedContent"
                         aria-expanded="false" aria-label="Toggle navigation">
                     <span class="navbar-toggler-icon"></span>
                 </button>
-                <div class="navbar-collapse collapse d-sm-inline-flex justify-content-between">
-                    <ul class="navbar-nav flex-grow-1">
+                <div class="navbar-collapse collapse d-sm-inline-flex justify-content-center position-relative">
+                    <ul class="navbar-nav w-50 justify-content-evenly ">
                         <li class="nav-item">
                             <a class="nav-link text-dark" asp-area="" asp-controller="Home" asp-action="Index">Home</a>
                         </li>
@@ -31,19 +31,25 @@
             </div>
         </nav>
     </header>
+
     <div class="container">
         <main role="main" class="pb-3">
             @RenderBody()
         </main>
+        <div class="cloud-layer" data-depth="0.2"></div>
+        <div class="cloud-layer" data-depth="0.4"></div>
+        <div class="cloud-layer" data-depth="0.6"></div>
+        <div class="cloud-layer" data-depth="0.8"></div>
     </div>
 
-    <footer class="border-top footer text-muted">
+    <footer class="footer text-muted bg-white">
         <div class="container">
             &copy; 2025 - TWS.Web - <a asp-area="" asp-controller="Home" asp-action="Privacy">Privacy</a>
         </div>
     </footer>
     <script src="~/js/bootstrap.bundle.min.js" asp-append-version="true"></script>
     <script src="~/js/site.js" asp-append-version="true"></script>
+    <script src="~/js/cloud_parallax.js" asp-append-version="true"></script>
     @await RenderSectionAsync("Scripts", required: false)
 
 </body>

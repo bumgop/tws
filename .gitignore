@@ -5,3 +5,11 @@
 /.vs
 /TWS_WebApp/.vs
 /TWS_WebApp/TWS.Web/obj
+/TWS_WebApp/TWS.Web/bin/Debug/net8.0/package-lock.json
+/TWS_WebApp/TWS.Web/bin/Debug/net8.0/package.json
+/TWS_WebApp/TWS.Web/bin/Debug/net8.0/TWS.Web.dll
+/TWS_WebApp/TWS.Web/bin/Debug/net8.0/TWS.Web.exe
+/TWS_WebApp/TWS.Web/bin/Debug/net8.0/TWS.Web.pdb
+/TWS_WebApp/TWS.Web/bin/Debug/net8.0/TWS.Web.staticwebassets.endpoints.json
+/TWS_WebApp/TWS.Web/bin/Debug/net8.0/TWS.Web.staticwebassets.runtime.CT.json
+/TWS_WebApp/TWS.Web/bin/Debug/net8.0/TWS.Web.staticwebassets.runtime.json

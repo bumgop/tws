@@ -2,7 +2,58 @@
     ViewData["Title"] = "Home Page";
 }
 
-<div class="text-center">
-    <h1 class="display-4">Welcome</h1>
-    <p>Learn about <a href="https://learn.microsoft.com/aspnet/core">building Web apps with ASP.NET Core</a>.</p>
+<div class="container mt-5 w-100 bg-transparent">
+    <div class="row my-5" style="height:600px">
+        <div class="container-fluid p-5 my-auto text-center">
+            <h1 class="display-1">This Week's Story</h1>
+            <h5 class="text-dark my-2">Stories from our past, for our present, to guide our future</h5>
+            <a href="#" class="btn btn-dark mt-5">Learn More</a>
+        </div>
+    </div>
+    <div class="container bg-white bg-opacity-50 p-5" style="backdrop-filter:blur(5px);">
+        <div class="row m-0">
+            <div class="card p-0 border-0">
+                <img class="card-img-top" src="~/img/story/story1.jpg" alt="Story Image" />
+                <div class="card-body">
+                    <h4 class="card-title">Story Title</h4>
+                    <p class="card-text">Short story summary.</p>
+                    <a href="#" class="btn btn-outline-primary">Read Story</a>
+                </div>
+            </div>
+        </div>
+        <div class="row" style="margin-left:0px; margin-right:0px; margin-bottom:0px; margin-top:10rem;">
+            <div class="card p-0 bg-transparent border-0">
+                <div class="row m-0">
+                    <h1 class="card-title display-4 col p-0">Discover more stories</h1>
+                    <a href="#" class="btn btn-primary text-white col-auto my-auto">Explore Archive</a>
+                </div>
+                <div class="row card-body m-0 p-0 justify-content-evenly">
+                    <div class="card p-0 col me-2 border-0">
+                        <img class="card-img-top" src="~/img/story/story2.jpg" alt="Related Story 1" />
+                        <div class="card-body">
+                            <h4 class="card-title">Story Title</h4>
+                            <p class="card-text">Short story summary.</p>
+                            <a href="#" class="btn btn-outline-primary">Read Story</a>
+                        </div>
+                    </div>
+                    <div class="card p-0 col ms-2 me-2 border-0">
+                        <img class="card-img-top" src="~/img/story/story3.jpeg" alt="Related Story 2" />
+                        <div class="card-body">
+                            <h4 class="card-title">Story Title</h4>
+                            <p class="card-text">Short story summary.</p>
+                            <a href="#" class="btn btn-outline-primary">Read Story</a>
+                        </div>
+                    </div>
+                    <div class="card p-0 col ms-2 border-0">
+                        <img class="card-img-top" src="~/img/story/story4.jpg" alt="Related Story 3" />
+                        <div class="card-body">
+                            <h4 class="card-title">Story Title</h4>
+                            <p class="card-text">Short story summary.</p>
+                            <a href="#" class="btn btn-outline-primary">Read Story</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
 </div>
