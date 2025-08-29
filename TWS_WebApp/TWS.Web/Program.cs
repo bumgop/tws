@@ -31,7 +31,11 @@ app.MapControllerRoute(
     pattern: "{controller=Home}/{action=Index}/{id?}");
 
 app.MapControllerRoute(
-    name: "Archive",
-    pattern: "{controller=Archive}/{action=Archive}/{id?}");
+    name: "default",
+    pattern: "{controller=Archive}/{action=Index}/{id?}");
+
+app.MapControllerRoute(
+    name: "default",
+    pattern: "{controller=Donate}/{action=Index}/{id?}");
 
 app.Run();
