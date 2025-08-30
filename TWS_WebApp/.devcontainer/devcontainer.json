@@ -1,0 +1,17 @@
+{
+    "name": "TWS Dev",
+    "dockerComposeFile": ["../docker-compose.yaml"],
+    "service": "web",
+    "workspaceFolder": "/workspaces/TWS_WebApp",
+    "customizations": {
+        "vscode": {
+            "extensions": [
+                "ms-dotnettools.csharp",
+                "ms-azuretools.vscode-docker",
+                "esbenp.prettier-vscode"
+            ]
+        }
+    },
+    "remoteUser": "root",
+    "postCreateCommand": "dotnet --info && dotnet tool restore || true"
+}

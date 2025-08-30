@@ -1,8 +1,11 @@
-**/bin
-**/obj
-**/.vs
-**/.vscode
-**/node_modules
-**/*.log
+**/bin/
+**/obj/
+**/.vs/
+**/.vscode/
+**/node_modules/
+**/*.log/
+.git/
+.gitignore
 Dockerfile*
+Dockerfile.*.backup
 docker-compose*

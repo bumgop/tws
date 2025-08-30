@@ -1,0 +1,12 @@
+services:
+    web:
+        build:
+            context: .
+            dockerfile: TWS.Web/Dockerfile
+        image: twsweb:dev
+        container_name: twsweb
+        environment:
+            ASPNETCORE_ENVIRONMENT: Development
+            ASPNETCORE_URLS: http://+:8000
+        ports:
+            - "8000:8000"
