@@ -14,163 +14,116 @@
 			<div class="input-group w-50 bg-white rounded-2">
 				<input type="text" class="form-control border-primary" placeholder="Search stories..." aria-label="Search Stories" />
 				<button class="btn btn-outline-primary" type="button">
-					<icon name="search" size="24"></icon>
+					<icon name="search" size="24" extras="my-auto"></icon>
 					<span class="visually-hidden">Search</span>
 				</button>
 			</div>
 
-			<div class="dropdown">
-				<button class="btn btn-outline-secondary dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">
-					Filters
-				</button>
-				<ul class="dropdown-menu dropdown-menu-end">
-					<li><a class="dropdown-item" href="#">By Theme</a></li>
-					<li><a class="dropdown-item" href="#">By Date</a></li>
-					<li><a class="dropdown-item" href="#">By Keyword</a></li>
-				</ul>
+			<div class="d-flex gap-2">
+				<select class="form-select" style="width: auto;" onchange="changePageSize(this.value)">
+					<option value="10" selected="@(Model.PageSize == 10)">10 per page</option>
+					<option value="25" selected="@(Model.PageSize == 25)">25 per page</option>
+					<option value="50" selected="@(Model.PageSize == 50)">50 per page</option>
+				</select>
+				
+				<div class="dropdown">
+					<button class="btn btn-outline-secondary dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+						Filters
+					</button>
+					<ul class="dropdown-menu dropdown-menu-end">
+						<li><a class="dropdown-item" href="#">By Theme</a></li>
+						<li><a class="dropdown-item" href="#">By Date</a></li>
+						<li><a class="dropdown-item" href="#">By Keyword</a></li>
+					</ul>
+				</div>
 			</div>
 		</div>
 
 		<!-- Story slots -->
 		<div class="story-list">
-			<div class="card mb-3 shadow-sm">
-				<div class="row g-0">
 
-					<!-- Image -->
-					<div class="col-md-2">
-						<div class="ratio ratio-1x1">
-							<img src="~/img/story/story1.jpg" class="img-fluid rounded-start" alt="Story 627 image" />
+			@model TWS.Web.Models.PaginatedList<TWS.Web.Models.Broadcast>
+
+		    @foreach (var broadcast in Model)
+			{
+				<div class="card mb-3 shadow-sm">
+					<div class="row g-0">
+
+						<!-- Image -->
+						<div class="col-md-2">
+							<div class="ratio ratio-1x1">
+								<img src="@broadcast.Story.ImageUrl" class="img-fluid rounded storyslot-image" alt="@broadcast.Story.Title image" />
+							</div>
 						</div>
-					</div>
 
-					<!-- Slot content -->
-					<div class="col-md-10">
-						<div class="card-body">
+						<!-- Slot content -->
+						<div class="col-md-10">
+							<div class="card-body">
 
-							<!-- Story number and title -->
-							<h5 class="card-title mb-1">627. Mom and Dad, why did my choices vanish? part two</h5>
+								<!-- Story number and title -->
+								<h5 class="card-title mb-1"><span class="text-secondary">@broadcast.BroadcastId.ToString().</span> @broadcast.Story.Title</h5>
 
-							<!-- Publish date and "Latest Story" badge-->
-							<p class="card-text mb-2">
-								<small class="text-muted">8/30/2025</small>
-								<span class="badge bg-warning text-black ms-2">Latest Story</span>
-							</p>
+								<!-- Publish date and "Latest Story" badge-->
+								<p class="card-text mb-2">
+									<small class="text-muted">@broadcast.BroadcastDate.ToShortDateString()</small>
+									@if (broadcast == Model.First() && Model.PageIndex == 1)
+									{
+										<span class="badge bg-info text-black ms-2">Latest Story</span>
+									}
+									@if (broadcast.IsRepeat)
+									{
+										<span class="badge bg-secondary text-white ms-2">Repeat (@broadcast.Story.PublishDate.ToShortDateString())</span>
+									}
+								</p>
 
-							<!-- Synopsis -->
-							<p class="card-text">Placing blame on someone else, may make me a helpless victim, what can I do?</p>
-							<p class="card-text mb-0">
-								<small class="text-muted">
-									Themes: <span class="badge bg-light text-dark">Theme 1</span>
-									<span class="badge bg-light text-dark">Theme 2</span>
-									<span class="badge bg-light text-dark">Theme 3</span>
-								</small>
-							</p>
-						</div>
-					</div>
-				</div>
-			</div><div class="card mb-3 shadow-sm">
-				<div class="row g-0">
-
-					<!-- Image -->
-					<div class="col-md-2">
-						<div class="ratio ratio-1x1">
-							<img src="~/img/story/story2.jpg" class="img-fluid rounded-start" alt="Story 626 image" />
-						</div>
-					</div>
-
-					<!-- Slot content -->
-					<div class="col-md-10">
-						<div class="card-body">
-
-							<!-- Story number and title -->
-							<h5 class="card-title mb-1">626. My choices are disappearing, Mom! part one</h5>
-
-							<!-- Publish date and "Latest Story" badge-->
-							<p class="card-text mb-2">
-								<small class="text-muted">8/23/2025</small>
-							</p>
-
-							<!-- Synopsis -->
-							<p class="card-text">When times are diffficult and choices disappear, people find alternatives to despair</p>
-							<p class="card-text mb-0">
-								<small class="text-muted">
-									Themes: <span class="badge bg-light text-dark">Theme 1</span>
-									<span class="badge bg-light text-dark">Theme 2</span>
-									<span class="badge bg-light text-dark">Theme 3</span>
-								</small>
-							</p>
+								<!-- Synopsis -->
+								<p class="card-text">@broadcast.Story.Synopsis</p>
+								<p class="card-text mb-0">
+									<small class="text-muted"> Themes:
+										@foreach (var theme in broadcast.Story.Themes)
+										{
+											<span class="badge bg-light text-dark">@theme.Name</span>
+										}
+									</small>
+								</p>
+							</div>
 						</div>
 					</div>
 				</div>
-			</div><div class="card mb-3 shadow-sm">
-				<div class="row g-0">
-
-					<!-- Image -->
-					<div class="col-md-2">
-						<div class="ratio ratio-1x1">
-							<img src="~/img/story/story3.jpeg" class="img-fluid rounded-start" alt="Story 625 image" />
-						</div>
-					</div>
-
-					<!-- Slot content -->
-					<div class="col-md-10">
-						<div class="card-body">
-
-							<!-- Story number and title -->
-							<h5 class="card-title mb-1">625. His Arms are Open</h5>
-
-							<!-- Publish date and "Latest Story" badge-->
-							<p class="card-text mb-2">
-								<small class="text-muted">8/16/2025</small>
-							</p>
-
-							<!-- Synopsis -->
-							<p class="card-text">Trying to trap Jesus was no answer</p>
-							<p class="card-text mb-0">
-								<small class="text-muted">
-									Themes: <span class="badge bg-light text-dark">Theme 1</span>
-									<span class="badge bg-light text-dark">Theme 2</span>
-									<span class="badge bg-light text-dark">Theme 3</span>
-								</small>
-							</p>
-						</div>
-					</div>
-				</div>
-			</div><div class="card mb-3 shadow-sm">
-				<div class="row g-0">
-
-					<!-- Image -->
-					<div class="col-md-2">
-						<div class="ratio ratio-1x1">
-							<img src="~/img/story/story4.jpg" class="img-fluid rounded-start" alt="Story 624 image" />
-						</div>
-					</div>
-
-					<!-- Slot content -->
-					<div class="col-md-10">
-						<div class="card-body">
-
-							<!-- Story number and title -->
-							<h5 class="card-title mb-1">624. Phillis Wheatley discovers Liberty! part two</h5>
-
-							<!-- Publish date and "Latest Story" badge-->
-							<p class="card-text mb-2">
-								<small class="text-muted">8/9/2025</small>
-							</p>
-
-							<!-- Synopsis -->
-							<p class="card-text">Opportunity comes to Phillis Wheatley from surprising sources</p>
-							<p class="card-text mb-0">
-								<small class="text-muted">
-									Themes: <span class="badge bg-light text-dark">Theme 1</span>
-									<span class="badge bg-light text-dark">Theme 2</span>
-									<span class="badge bg-light text-dark">Theme 3</span>
-								</small>
-							</p>
-						</div>
-					</div>
-				</div>
-			</div>
+			}
 		</div>
+		
+		<!-- Pagination -->
+		<nav aria-label="Story pagination" class="mt-4">
+			<div class="d-flex justify-content-between align-items-center">
+				<div class="text-muted">
+					Showing @((Model.PageIndex - 1) * Model.PageSize + 1) to @(Math.Min(Model.PageIndex * Model.PageSize, Model.TotalCount)) of @Model.TotalCount stories
+				</div>
+				<ul class="pagination mb-0">
+					<li class="page-item @(!Model.HasPreviousPage ? "disabled" : "")">
+						<a class="page-link" href="?page=@(Model.PageIndex - 1)&pageSize=@Model.PageSize">Previous</a>
+					</li>
+					
+					@for (int i = Math.Max(1, Model.PageIndex - 2); i <= Math.Min(Model.TotalPages, Model.PageIndex + 2); i++)
+					{
+						<li class="page-item @(i == Model.PageIndex ? "active" : "")">
+							<a class="page-link" href="?page=@i&pageSize=@Model.PageSize">@i</a>
+						</li>
+					}
+					
+					<li class="page-item @(!Model.HasNextPage ? "disabled" : "")">
+						<a class="page-link" href="?page=@(Model.PageIndex + 1)&pageSize=@Model.PageSize">Next</a>
+					</li>
+				</ul>
+			</div>
+		</nav>
     </div>
 </div>
+
+@section Scripts {
+	<script>
+		function changePageSize(pageSize) {
+			window.location.href = '?page=1&pageSize=' + pageSize;
+		}
+	</script>
+}

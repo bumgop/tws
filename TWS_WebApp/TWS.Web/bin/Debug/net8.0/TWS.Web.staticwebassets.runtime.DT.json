@@ -243,6 +243,86 @@
                 },
                 "Patterns": null
               },
+              "story10.jpg": {
+                "Children": null,
+                "Asset": {
+                  "ContentRootIndex": 0,
+                  "SubPath": "img/story/story10.jpg"
+                },
+                "Patterns": null
+              },
+              "story11.jpg": {
+                "Children": null,
+                "Asset": {
+                  "ContentRootIndex": 0,
+                  "SubPath": "img/story/story11.jpg"
+                },
+                "Patterns": null
+              },
+              "story12.jpg": {
+                "Children": null,
+                "Asset": {
+                  "ContentRootIndex": 0,
+                  "SubPath": "img/story/story12.jpg"
+                },
+                "Patterns": null
+              },
+              "story13.jpg": {
+                "Children": null,
+                "Asset": {
+                  "ContentRootIndex": 0,
+                  "SubPath": "img/story/story13.jpg"
+                },
+                "Patterns": null
+              },
+              "story14.jpg": {
+                "Children": null,
+                "Asset": {
+                  "ContentRootIndex": 0,
+                  "SubPath": "img/story/story14.jpg"
+                },
+                "Patterns": null
+              },
+              "story15.jpg": {
+                "Children": null,
+                "Asset": {
+                  "ContentRootIndex": 0,
+                  "SubPath": "img/story/story15.jpg"
+                },
+                "Patterns": null
+              },
+              "story16.jpg": {
+                "Children": null,
+                "Asset": {
+                  "ContentRootIndex": 0,
+                  "SubPath": "img/story/story16.jpg"
+                },
+                "Patterns": null
+              },
+              "story17.jpg": {
+                "Children": null,
+                "Asset": {
+                  "ContentRootIndex": 0,
+                  "SubPath": "img/story/story17.jpg"
+                },
+                "Patterns": null
+              },
+              "story18.jpg": {
+                "Children": null,
+                "Asset": {
+                  "ContentRootIndex": 0,
+                  "SubPath": "img/story/story18.jpg"
+                },
+                "Patterns": null
+              },
+              "story19.jpg": {
+                "Children": null,
+                "Asset": {
+                  "ContentRootIndex": 0,
+                  "SubPath": "img/story/story19.jpg"
+                },
+                "Patterns": null
+              },
               "story2.jpg": {
                 "Children": null,
                 "Asset": {
@@ -251,11 +331,147 @@
                 },
                 "Patterns": null
               },
-              "story3.jpeg": {
+              "story20.jpg": {
                 "Children": null,
                 "Asset": {
                   "ContentRootIndex": 0,
-                  "SubPath": "img/story/story3.jpeg"
+                  "SubPath": "img/story/story20.jpg"
+                },
+                "Patterns": null
+              },
+              "story21.jpg": {
+                "Children": null,
+                "Asset": {
+                  "ContentRootIndex": 0,
+                  "SubPath": "img/story/story21.jpg"
+                },
+                "Patterns": null
+              },
+              "story22.jpg": {
+                "Children": null,
+                "Asset": {
+                  "ContentRootIndex": 0,
+                  "SubPath": "img/story/story22.jpg"
+                },
+                "Patterns": null
+              },
+              "story23.jpg": {
+                "Children": null,
+                "Asset": {
+                  "ContentRootIndex": 0,
+                  "SubPath": "img/story/story23.jpg"
+                },
+                "Patterns": null
+              },
+              "story24.jpg": {
+                "Children": null,
+                "Asset": {
+                  "ContentRootIndex": 0,
+                  "SubPath": "img/story/story24.jpg"
+                },
+                "Patterns": null
+              },
+              "story25.jpg": {
+                "Children": null,
+                "Asset": {
+                  "ContentRootIndex": 0,
+                  "SubPath": "img/story/story25.jpg"
+                },
+                "Patterns": null
+              },
+              "story26.jpg": {
+                "Children": null,
+                "Asset": {
+                  "ContentRootIndex": 0,
+                  "SubPath": "img/story/story26.jpg"
+                },
+                "Patterns": null
+              },
+              "story27.jpg": {
+                "Children": null,
+                "Asset": {
+                  "ContentRootIndex": 0,
+                  "SubPath": "img/story/story27.jpg"
+                },
+                "Patterns": null
+              },
+              "story28.jpg": {
+                "Children": null,
+                "Asset": {
+                  "ContentRootIndex": 0,
+                  "SubPath": "img/story/story28.jpg"
+                },
+                "Patterns": null
+              },
+              "story29.jpg": {
+                "Children": null,
+                "Asset": {
+                  "ContentRootIndex": 0,
+                  "SubPath": "img/story/story29.jpg"
+                },
+                "Patterns": null
+              },
+              "story3.jpg": {
+                "Children": null,
+                "Asset": {
+                  "ContentRootIndex": 0,
+                  "SubPath": "img/story/story3.jpg"
+                },
+                "Patterns": null
+              },
+              "story30.jpg": {
+                "Children": null,
+                "Asset": {
+                  "ContentRootIndex": 0,
+                  "SubPath": "img/story/story30.jpg"
+                },
+                "Patterns": null
+              },
+              "story31.jpg": {
+                "Children": null,
+                "Asset": {
+                  "ContentRootIndex": 0,
+                  "SubPath": "img/story/story31.jpg"
+                },
+                "Patterns": null
+              },
+              "story32.jpg": {
+                "Children": null,
+                "Asset": {
+                  "ContentRootIndex": 0,
+                  "SubPath": "img/story/story32.jpg"
+                },
+                "Patterns": null
+              },
+              "story33.jpg": {
+                "Children": null,
+                "Asset": {
+                  "ContentRootIndex": 0,
+                  "SubPath": "img/story/story33.jpg"
+                },
+                "Patterns": null
+              },
+              "story34.jpg": {
+                "Children": null,
+                "Asset": {
+                  "ContentRootIndex": 0,
+                  "SubPath": "img/story/story34.jpg"
+                },
+                "Patterns": null
+              },
+              "story35.jpg": {
+                "Children": null,
+                "Asset": {
+                  "ContentRootIndex": 0,
+                  "SubPath": "img/story/story35.jpg"
+                },
+                "Patterns": null
+              },
+              "story36.jpg": {
+                "Children": null,
+                "Asset": {
+                  "ContentRootIndex": 0,
+                  "SubPath": "img/story/story36.jpg"
                 },
                 "Patterns": null
               },
@@ -264,6 +480,46 @@
                 "Asset": {
                   "ContentRootIndex": 0,
                   "SubPath": "img/story/story4.jpg"
+                },
+                "Patterns": null
+              },
+              "story5.jpg": {
+                "Children": null,
+                "Asset": {
+                  "ContentRootIndex": 0,
+                  "SubPath": "img/story/story5.jpg"
+                },
+                "Patterns": null
+              },
+              "story6.jpg": {
+                "Children": null,
+                "Asset": {
+                  "ContentRootIndex": 0,
+                  "SubPath": "img/story/story6.jpg"
+                },
+                "Patterns": null
+              },
+              "story7.jpg": {
+                "Children": null,
+                "Asset": {
+                  "ContentRootIndex": 0,
+                  "SubPath": "img/story/story7.jpg"
+                },
+                "Patterns": null
+              },
+              "story8.jpg": {
+                "Children": null,
+                "Asset": {
+                  "ContentRootIndex": 0,
+                  "SubPath": "img/story/story8.jpg"
+                },
+                "Patterns": null
+              },
+              "story9.jpg": {
+                "Children": null,
+                "Asset": {
+                  "ContentRootIndex": 0,
+                  "SubPath": "img/story/story9.jpg"
                 },
                 "Patterns": null
               }

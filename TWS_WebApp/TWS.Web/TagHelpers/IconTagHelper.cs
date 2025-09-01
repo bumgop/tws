@@ -8,11 +8,12 @@ namespace TWS.Web.TagHelpers
         public string Name { get; set; } = "";
         public int Size { get; set; } = 16;
         public string Color { get; set; } = "";
+        public string Extras { get; set; } = "";
 
         public override void Process(TagHelperContext context, TagHelperOutput output)
         {
             output.TagName = "svg";
-            output.Attributes.SetAttribute("class", $"bi bi-{Name} {Color}");
+            output.Attributes.SetAttribute("class", $"bi bi-{Name} {Color} {Extras}");
             output.Attributes.SetAttribute("xmnls", "http://www.w3.org/2000/svg");
             output.Attributes.SetAttribute("width", Size.ToString());
             output.Attributes.SetAttribute("height", Size.ToString());
