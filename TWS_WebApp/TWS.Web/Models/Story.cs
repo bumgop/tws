@@ -10,6 +10,8 @@ namespace TWS.Web.Models
         public DateTime PublishDate { get; set; }
         public string Synopsis { get; set; } = string.Empty;
         public string ImageUrl { get; set; } = string.Empty;
+        //public string AudioUrl { get; set; } = string.Empty;
+        //public string FullText { get; set; } = string.Empty;
         public ICollection<Theme> Themes { get; set; } = new List<Theme>();
         public ICollection<Broadcast> Broadcasts { get; set; } = new List<Broadcast>();
     }

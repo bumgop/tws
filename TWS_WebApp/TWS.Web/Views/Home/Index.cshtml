@@ -2,61 +2,152 @@
     ViewData["Title"] = "Home Page";
 }
 
-<div class="container mt-5 w-100 bg-transparent">
-    <div class="row my-5" style="height:600px">
-        <div class="container-fluid p-5 my-auto text-center">
-            <h1 class="display-1 text-black">This Week's Story</h1>
-            <h5 class="text-dark my-2">Stories from our past, for our present, guiding our future</h5>
-            <a href="#" class="btn btn-dark mt-5">Learn More</a>
-        </div>
-    </div>
-    <div class="container bg-white bg-opacity-50 p-5" style="backdrop-filter:blur(5px);">
-        <div class="row m-0">
-            <div class="card p-0 border-0">
-                <img class="card-img-top" src="~/img/story/story1.jpg" alt="Story Image" />
-                <div class="card-body">
-                    <h4 class="card-title">Story Title</h4>
-                    <p class="card-text">Short story summary.</p>
-                    <a href="#" class="btn btn-outline-primary">Read Story</a>
-                </div>
-            </div>
-        </div>
-        <div class="row" style="margin-left:0px; margin-right:0px; margin-bottom:0px; margin-top:10rem;">
-            <div class="card p-0 bg-transparent border-0">
-                <div class="row m-0">
-                    <h1 class="card-title display-4 col p-0">Discover more stories</h1>
-					<a class="btn btn-primary text-white col-auto my-auto" asp-area="" asp-controller="Archive" asp-action="Index">Explore Archive</a>
-                </div>
-                <div class="row card-body m-0 p-0 justify-content-evenly">
-                    <div class="card p-0 col me-2 border-0">
-                        <img class="card-img-top" src="~/img/story/story2.jpg" alt="Related Story 1" />
-                        <div class="card-body">
-                            <h4 class="card-title">Story Title</h4>
-                            <p class="card-text">Short story summary.</p>
-                            <a href="#" class="btn btn-outline-primary">Read Story</a>
-                        </div>
-                    </div>
-                    <div class="card p-0 col ms-2 me-2 border-0">
-                        <img class="card-img-top" src="~/img/story/story3.jpg" alt="Related Story 2" />
-                        <div class="card-body">
-                            <h4 class="card-title">Story Title</h4>
-                            <p class="card-text">Short story summary.</p>
-                            <a href="#" class="btn btn-outline-primary">Read Story</a>
-                        </div>
-                    </div>
-                    <div class="card p-0 col ms-2 border-0">
-                        <img class="card-img-top" src="~/img/story/story4.jpg" alt="Related Story 3" />
-                        <div class="card-body">
-                            <h4 class="card-title">Story Title</h4>
-                            <p class="card-text">Short story summary.</p>
-                            <a href="#" class="btn btn-outline-primary">Read Story</a>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-</div>
+<section class="py-5 text-center text-white bg-transparent position-relative">
+	<div class="container hero-overlay hero-text">
+		<h1 class="display-4 fw-bold">Stories that Inspire Courage and Seek Truth</h1>
+		<p class="lead">Stories from our past, for our present, guiding our future</p>
+		<div class="d-flex justify-content-center gap-3 mt-4">
+			<a href="/archive" class="btn btn-warning btn-lg">Explore Stories</a>
+			<a href="/donate" class="btn btn-outline-light btn-lg">Learn More</a>
+		</div>
+	</div>
+</section>
+
+<section class="py-5 bg-light">
+	<div class="container">
+		<h2 class="mb-4 text-center">This Week's Story</h2>
+		<div class="row g-4">
+			<div class="col-md-6">
+				<div class="card shadow-sm h-100">
+					<img src="https://placehold.co/600x400" class="card-img-top" alt="Featured Story Image" />
+					<div class="card-body">
+						<h5 class="card-title">Featured Story Title</h5>
+						<p class="card-text">A short teaser about the story goes here to grab attention...</p>
+						<a href="/story/1" class="btn btn-primary">Read More</a>
+					</div>
+				</div>
+			</div>
+
+			<div class="col-md-6">
+				<div class="row g-4">
+					<div class="col-12">
+						<div class="card shadow-sm">
+							<div class="row g-0">
+								<div class="col-4">
+									<img src="https://placehold.co/200" class="img-fluid rounded-start" alt="" />
+								</div>
+								<div class="col-8">
+									<div class="card-body">
+										<h6 class="card-title mb-1">Story Title 2</h6>
+										<p class="card-text-small">Teaser for the second story...</p>
+										<a href="/story/2" class="stretched-link"></a>
+									</div>
+								</div>
+							</div>
+						</div>
+					</div>
+					<div class="col-12">
+						<div class="card shadow-sm">
+							<div class="row g-0">
+								<div class="col-4">
+									<img src="https://placehold.co/200" class="img-fluid rounded-start" alt="" />
+								</div>
+								<div class="col-8">
+									<div class="card-body">
+										<h6 class="card-title mb-1">Story Title 3</h6>
+										<p class="card-text-small">Teaser for the third story...</p>
+										<a href="/story/3" class="stretched-link"></a>
+									</div>
+								</div>
+							</div>
+						</div>
+					</div>
+					<div class="col-12">
+						<div class="card shadow-sm">
+							<div class="row g-0">
+								<div class="col-4">
+									<img src="https://placehold.co/200" class="img-fluid rounded-start" alt="" />
+								</div>
+								<div class="col-8">
+									<div class="card-body">
+										<h6 class="card-title mb-1">Story Title 4</h6>
+										<p class="card-text-small">Teaser for the fourth story...</p>
+										<a href="/story/4" class="stretched-link"></a>
+									</div>
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+			<div class="text-center mt-4">
+				<a href="/archive" class="btn btn-outline-primary">View All Stories</a>
+			</div>
+		</div>
+	</div>
+</section>
+
+<section class="py-5 bg-white">
+	<div class="container">
+		<div class="row align-items-center g-5">
+			<div class="col-md-6">
+				<img src="https://placehold.co/500x400" class="img-fluid rounded shadow" alt="About Image" />
+			</div>
+			<div class="col-md-6">
+				<h2>Our Mission</h2>
+				<p>We research, write, and present creative stories that make history come alive and inspire people of all ages</p>
+				<a href="/about" class="btn btn-primary">Read More</a>
+			</div>
+		</div>
+	</div>
+</section>
+
+<section class="py-5 bg-light">
+	<div class="container text-center">
+		<h2 class="mb-5">Programs That Bring History to Life</h2>
+		<div class="row g-4">
+			<div class="col-md-4">
+				<div class="card h-100 shadow-sm">
+					<div class="card-body">
+						<h5 class="card-title">A Vision of Liberty</h5>
+						<p class="card-text">Description for "A Vision of Liberty"</p>
+					</div>
+				</div>
+			</div>
+			<div class="col-md-4">
+				<div class="card h-100 shadow-sm">
+					<div class="card-body">
+						<h5 class="card-title">Program 2</h5>
+						<p class="card-text">Description for program 2</p>
+					</div>
+				</div>
+			</div>
+			<div class="col-md-4">
+				<div class="card h-100 shadow-sm">
+					<div class="card-body">
+						<h5 class="card-title">Program 3</h5>
+						<p class="card-text">Description for program 3</p>
+					</div>
+				</div>
+			</div>
+		</div>
+		<div class="mt-4">
+			<a href="/programs" class="btn btn-outline-primary">Explore Programs</a>
+		</div>
+	</div>
+</section>
+
+<section class="py-5 bg-transparent">
+	<div class="container text-center text-on-sky">
+		<h2 class="mb-4">What People Are Saying</h2>
+		<blockquote class="blockquote">
+			<p>"This is a testimonial from a listener/reader. Replace this with a real testimonial later."</p>
+			<footer class="blockquote-footer text-dark text-opacity-50">This Week's Story Listener</footer>
+		</blockquote>
+		<p class="lead mt-4">Reaching <strong>listeners in over 100 countries</strong></p>
+	</div>
+</section>
+
 @section UniqueFooter {
     <div class="container-fluid mt-5 p-5 bg-white text-dark">
         <div class="row p-0 m-5 justify-content-center">
@@ -71,7 +162,7 @@
                         <input class="form-check-input" type="checkbox" id="confirmSubscribe" name="confirmSubscribeCB" />
                         <label class="form-check-label">I want to receive emails from This Week's Story</label>
                     </div>
-                    <a href="#" class="btn btn-primary text-white mt-5" name="submit">Subscribe</a>
+                    <a href="#" class="btn btn-primary text-white mt-5" name="submit">Stay Notified</a>
                 </form>
             </div>
             <div class="col-3 m-5 p-2">

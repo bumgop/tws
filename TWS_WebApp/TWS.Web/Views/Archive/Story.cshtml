@@ -1,7 +1,56 @@
-﻿
+@model TWS.Web.Models.Story
 @{
     ViewData["Title"] = "Story";
 }
 
-<h1>Story</h1>
 
+<section class="py-5 bg-transparent text-center text-white">
+	<div class="container hero-overlay hero-text">
+		<h1 class="display-5 fw-bold">@Model.Title</h1>
+		<p class="lead mb-0">
+			Published: @Model.PublishDate.ToString("MMM dd, yyyy")
+		</p>
+		<p>
+			<small class="text-muted">
+				Themes:
+				@foreach (var theme in Model.Themes)
+				{
+					<span class="badge bg-light text-dark">@theme.Name</span>
+				}
+			</small>
+		</p>
+	</div>
+</section>
+
+<main class="py-5 bg-white">
+	<div class="container">
+		<article class="mx-auto" style="max-width:75ch;">
+			<figure class="mb-4">
+				<img src="@Model.ImageUrl" class="img-fluid rounded shadow-sm w-100" alt="@Model.Title image"/>
+			</figure>
+
+			<div class="mb-4">
+				<h5 class="fw-bold">Listen to this story</h5>
+				<audio controls class="w-100">
+					<!--<source src="Model.AudioUrl" type="audio/mpeg" /> -->
+					<source src="" type="audio/mpeg" />
+					Your browser does not support the audio element.
+				</audio>
+			</div>
+
+			<div class="story-body">
+				<p>
+					Story text goes here
+					<!-- Html.Raw(Model.FullText) -->
+				</p>
+			</div>
+
+			<hr class="my-5"/>
+
+			<div class="d-flex justify-content-between align-items-center">
+				<a href="/archive" class="btn btn-outline-secondary">Back to Archive</a>
+				<a href="/donate" class="btn btn-warning">Support Us</a>
+			</div>
+		</article>
+	</div>
+</main>

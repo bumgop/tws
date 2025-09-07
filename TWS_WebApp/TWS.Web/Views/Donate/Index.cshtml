@@ -2,45 +2,161 @@
     ViewData["Title"] = "Donations";
 }
 
-<div class="container mt-5 w-100 bg-transparent">
-	<div class="row my-5" style="height:600px">
-		<div class="container-fluid p-5 my-auto text-center">
-			<h1 class="display-1 text-black">Donations</h1>
-			<h5 class="text-dark my-2">Support our mission</h5>
-			<a href="#" class="btn btn-dark mt-5">Learn More</a>
-		</div>
+<section class="py-5 bg-transparent text-center text-white">
+	<div class="container">
+		<h1 class="display-4 fw-bold">Support This Week's Story</h1>
+		<p class="lead mb-0">Help us share stories that inspire courage and truth.</p>
 	</div>
-    <div class="container bg-white bg-opacity-50 p-5" style="backdrop-filter:blur(5px);">
-        <div class="row m-0">
-            <div class="col-6">
-                <h1 class="display-5">Vision</h1>
-				<p>Research, write, and present creative stories from American history and the Bible, which will inspire people to have courage and to seek truth.</p>
-                <br />
-                <h1 class="display-5">Why Donate?</h1>
-                <p>Your support allows us to provide research-based stories to a growing audience of curious minds.
-                    With your donations, we can:
-                </p>
-                <ul>
-                    <li>Extend our partnering with radio stations across the country</li>
-                    <li>Build our online presence to ensure our stories can be enjoyed by people of all walks of life</li>
-                    <li>Open doors to sharing stories with countries across the world</li>
-                </ul>
-                <p>Every donation - big or small - makes a lasting impact! Together, we can ensure that powerful stories continue to be shared for generations to come.</p>
-            </div>
-            <div class="col-6 d-flex flex-column justify-content-center align-items-center">
-                <h2 class="mb-4">Make a Donation</h2>
-                <div id="every-donate-btn">
-                    <a data-every-style href="https://www.every.org/this-weeks-story?suggestedAmounts=10%2C20%2C50%2C100&theme_color=55b3ea&method=card%2Cbank%2Cpay%2Cdaf%2Cvenmo&min_value=5&utm_campaign=donate-link#/donate">Donate</a>
-                </div>
-            </div>
-		</div>
-		<div class="row" style="margin-left:0px; margin-right:0px; margin-bottom:0px; margin-top:10rem;">
-			<div class="card p-0 bg-transparent border-0">
-				<div class="row m-0">
-					<h1 class="card-title display-5 col p-0">Have more questions?</h1>
-					<h4 class="card-subtitle p-0">Contact Us!</h4>
+</section>
+
+<main class="py-5 bg-light">
+	<div class="container">
+		<div class="row g-5">
+			<div class="col-lg-7">
+				<h2 class="fw-bold mb-4">Why Donate?</h2>
+				<p class="mb-4">
+					Your support allows us to share research-based stories with a growing audience.
+					Every donation - big or small - makes a lasting impact!
+				</p>
+
+				<div class="accordion" id="donationGoals">
+					<div class="accordion-item">
+						<h2 class="accordion-header" id="headingLocal">
+							<button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseLocal" aria-expanded="true" aria-controls="collapseLocal">
+								Strengthen Our Local & National Presence
+							</button>
+						</h2>
+						<div id="collapseLocal" class="accordion-collapse collapse" aria-labelledby="headingLocal" data-bs-parent="#donationGoals">
+							<div class="accordion-body">
+								<ul>
+									<li>Expand radio partnerships across the country</li>
+									<li>Put on programs and shows for local audiences</li>
+									<li>Develop educational packets for teachers nationwide</li>
+								</ul>
+							</div>
+						</div>
+					</div>
+					<div class="accordion-item">
+						<h2 class="accordion-header" id="headingInternational">
+							<button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-parent="#collapseInternational" aria-expanded="false" aria-controls="collapseInternational">
+								Share Stories Beyond Borders
+							</button>
+						</h2>
+						<div id="collapseInternational" class="accordion-collapse collapse" aria-labelledby="headingInternational" data-bs-parent="#donationGoals">
+							<ul>
+								<li>Build a stronger online presence</li>
+								<li>Ensure our stories can be enjoyed across the globe</li>
+								<li>Translate and adapt content for diverse audiences</li>
+							</ul>
+						</div>
+					</div>
+					<div class="accordion-item">
+						<h2 class="accordion-header" id="headingOperations">
+							<button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-parent="#collapseOperations" aria-expanded="false" aria-controls="collapseOperations">
+								Keep Our Lights On
+							</button>
+						</h2>
+						<div id="collapseOperations" class="accordion-collapse collapse" aria-labelledby="headingOperations" data-bs-parent="#donationGoals">
+							<ul>
+								<li>Cover core costs like staffing, recording equipment, and studio time</li>
+								<li>Maintain web hosting and cloud infrastructure</li>
+								<li>Support research and story development</li>
+							</ul>
+						</div>
+					</div>
+				</div>
+			</div>
+			<div class="col-lg-5">
+				<div class="donation-widget p-5 bg-white border rounded shadow-sm">
+					<h2 class="fw-bold text-center mb-3">Make a Donation</h2>
+					<p class="text-center text-muted mb-4">
+						Your support brings history to life for students, families, and communities. 
+						Every gift - big or small - helps us share stories that inspire courage and a love of truth.
+					</p>
+					<div class="row align-items-center">
+						<div class="text-center mb-4 mb-md-0">
+							<div id="every-donate-btn" class="d-flex flex-column align-items-center my-4 mx-auto">
+								<a data-every-style href="https://www.every.org/this-weeks-story?suggestedAmounts=10%2C20%2C50%2C100&theme_color=55b3ea&method=card%2Cbank%2Cpay%2Cdaf%2Cvenmo&min_value=5&utm_campaign=donate-link#/donate">Donate</a>
+							</div>
+							<icon name="heart-fill" size="32" color="text-danger"></icon>
+						</div>
+					</div>
+					<p class="mt-4 text-center small text-muted">
+						Powered by Every.org - secure donations for 501(c)(3) nonprofits
+					</p>
 				</div>
 			</div>
 		</div>
-    </div>
-</div>
+	</div>
+</main>
+
+<section class="py-5 bg-white">
+	<div class="container">
+		<h2 class="fw-bold mb-4">Frequently Asked Questions</h2>
+		<div class="accordion" id="donationFAQ">
+			<div class="accordion-item">
+				<h2 class="accordion-header" id="headingTax">
+					<button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseTax" aria-expanded="true" aria-controls="collapseTax">
+						Are my donations tax-deductible?
+					</button>
+				</h2>
+				<div id="collapseTax" class="accordion-collapse collapse" aria-labelledby="headingTax" data-bs-parent="#donationFAQ">
+					<div class="accordion-body">
+						Yes! This Week's Story and Every.org, our online donation facilitator, are 501(c)(3) nonprofits. This means that any donations made, whether directly or through the This Week's Story website, are tax deductible. You'll recieve an email receipt for your records.
+					</div>
+				</div>
+			</div>
+			<div class="accordion-item">
+				<h2 class="accordion-header" id="headingHow">
+					<button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseHow" aria-expanded="true" aria-controls="collapseHow">
+						How are donations used?
+					</button>
+				</h2>
+				<div id="collapseHow" class="accordion-collapse collapse" aria-labelledby="headingHow" data-bs-parent="#donationFAQ">
+					<div class="accordion-body">
+						Donations will be allocated to three main areas: national reach, international reach, and operational expenses. For more information, see the "Why Donate?" section above.
+					</div>
+				</div>
+			</div>
+			<div class="accordion-item">
+				<h2 class="accordion-header" id="headingRecurring">
+					<button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseRecurring" aria-expanded="true" aria-controls="collapseRecurring">
+						Can I manage or cancel a recurring donation?
+					</button>
+				</h2>
+				<div id="collapseRecurring" class="accordion-collapse collapse" aria-labelledby="headingRecurring" data-bs-parent="#donationFAQ">
+					<div class="accordion-body">
+						Absolutely! Once a donation is made, you will receive a confirmation email. This email will include a link to manage or cancel your recurring donation at any time.
+					</div>
+				</div>
+			</div>
+			<div class="accordion-item">
+				<h2 class="accordion-header" id="headingMatch">
+					<button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseMatch" aria-expanded="true" aria-controls="collapseMatch">
+						Does This Week's Story accept employer-matched gifts?
+					</button>
+				</h2>
+				<div id="collapseMatch" class="accordion-collapse collapse" aria-labelledby="headingMatch" data-bs-parent="#donationFAQ">
+					<div class="accordion-body">
+						Yes! Many companies offer donation-matching programs.
+						You can check with your employer to see if they have a gift-matching program available and if This Week's Story (EIN: 80-0950715) is in their list of eligible nonprofits.
+					</div>
+				</div>
+			</div>
+			<div class="accordion-item">
+				<h2 class="accordion-header" id="headingDesignate">
+					<button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseDesignate" aria-expanded="true" aria-controls="collapseDesignate">
+						Can I designate how my donation is used?
+					</button>
+				</h2>
+				<div id="collapseDesignate" class="accordion-collapse collapse" aria-labelledby="headingDesignate" data-bs-parent="#donationFAQ">
+					<div class="accordion-body">
+						While we deeply appreciate donor intentions, donations processed through Every.org must be treated as unrestricted.
+						However, if you add a note requesting that we use your donation for a specific purpose, we will commit ourselves to fulfilling your request whenever possible.
+						If you'd like to make a legally restricted donation, please contact us directly to discuss options outside the Every.org platform.
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+</section>

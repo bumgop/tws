@@ -1,14 +1,41 @@
 // Custom Bootstrap variable overrides
 $primary: #55b3ea;
-$secondary: #486fae;
 $info: #f9b030;
+$secondary: #486fae;
 $dark: #13396c;
-$light: #b1dcf0;
+$light: #eaf6fb;
+$success: #4cae50;
+$warning: #f4d35e;
+$danger: #d64545;
 $font-family-base: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
 
 :root {
     --bg-gradient-light: linear-gradient(180deg, rgba(61, 148, 255, 1) 0%, rgba(147, 227, 251, 1) 50%, rgba(207, 240, 255, 1) 100%);
     --bg-gradient-dark: linear-gradient(180deg, rgba(11, 16, 38, 1) 0%, rgba(36, 43, 75, 1) 50%, rgba(16, 40, 73, 1) 100%);
+}
+
+
+.hero-overlay {
+    background-color: rgba(255, 255, 255, 0.35);
+    backdrop-filter: blur(10px);
+    z-index: 1;
+}
+
+.hero-text {
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.4);
+    position: relative;
+    z-index: 2;
+}
+
+.overlay-light {
+    background: rgba(255, 255, 255, 0.6);
+    z-index: 1;
+}
+
+.text-on-sky {
+    position: relative;
+    z-index: 2;
+    color: #13396c;
 }
 
 .cloud-layer {

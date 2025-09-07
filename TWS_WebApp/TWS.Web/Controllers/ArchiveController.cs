@@ -31,11 +31,17 @@ namespace TWS.Web.Controllers
             return View(stories);
         }
 
-        public IActionResult Story()
+        public async Task<IActionResult> Story(int id)
         {
+            var story = await _context.Stories
+                .Include(s => s.Themes)
+                .FirstOrDefaultAsync(s => s.Id == id);
+            if (story == null)
+                return NotFound();
+                
             if (Request.Headers["X-Requested-With"] == "XMLHttpRequest")
-                return PartialView();
-            return View();
+                return PartialView(story);
+            return View(story);
         }
 
         [ResponseCache(Duration = 0, Location = ResponseCacheLocation.None, NoStore = true)]

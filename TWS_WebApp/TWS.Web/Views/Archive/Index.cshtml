@@ -1,85 +1,84 @@
-
+@model TWS.Web.Models.PaginatedList<TWS.Web.Models.Broadcast>
 @{
     ViewData["Title"] = "Archive";
 }
-<div class="container mt-5 w-100 bg-transparent">
-	<div class="row my-5" style="height:600px">
-		<div class="container-fluid p-5 my-auto text-center">
-			<h1 class="display-1 text-black">Story Archive</h1>
-			<h5 class="text-dark my-2">Revisit past stories</h5>
-		</div>
-	</div>
-    <div class="container bg-white bg-opacity-50 p-5" style="backdrop-filter:blur(5px);">
-        <div class="d-flex justify-content-between align-items-center mb-4">
-			<div class="input-group w-50 bg-white rounded-2">
-				<input type="text" class="form-control border-primary" placeholder="Search stories..." aria-label="Search Stories" />
-				<button class="btn btn-outline-primary" type="button">
-					<icon name="search" size="24" extras="my-auto"></icon>
-					<span class="visually-hidden">Search</span>
-				</button>
-			</div>
 
-			<div class="d-flex gap-2">
+<section class="py-5 text-center bg-transparent text-white">
+	<div class="container hero-overlay hero-text">
+		<h1 class="display-5 fw-bold">Story Archive</h1>
+		<p class="lead">Browse and rediscover stories that inspire courage and truth.</p>
+	</div>
+</section>
+
+<section class="py-4 bg-light border-bottom">
+	<div class="container">
+		<form id="archive-search" method="get" class="row g-3 align-items-center">
+			<div class="col-md-6">
+				<div class="input-group">
+					<input type="text" class="form-control" placeholder="Search stories..." name="query"/>
+					<button class="btn btn-primary" type="submit" aria-label="Search">
+						<icon name="search" size="24" extras="my-auto"></icon>
+					</button>
+				</div>
+			</div>
+			<div class="col-md-3 d-flex gap-2">
 				<select class="form-select" style="width: auto;" onchange="changePageSize(this.value)">
 					<option value="10" selected="@(Model.PageSize == 10)">10 per page</option>
 					<option value="25" selected="@(Model.PageSize == 25)">25 per page</option>
 					<option value="50" selected="@(Model.PageSize == 50)">50 per page</option>
 				</select>
-				
-				<div class="dropdown">
-					<button class="btn btn-outline-secondary dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">
-						Filters
-					</button>
-					<ul class="dropdown-menu dropdown-menu-end">
-						<li><a class="dropdown-item" href="#">By Theme</a></li>
-						<li><a class="dropdown-item" href="#">By Date</a></li>
-						<li><a class="dropdown-item" href="#">By Keyword</a></li>
-					</ul>
-				</div>
+				<select class="form-select" name="filter">
+					<option value="">All Themes</option>
+					<option value="courage">Courage</option>
+					<option value="faith">Faith</option>
+					<option value="innovation">Innovation</option>
+				</select>
 			</div>
-		</div>
+			<div class="col-md-3 text-md-end">
+				<button type="submit" class="btn btn-outline-secondary">Apply Filters</button>
+			</div>
+		</form>
+	</div>
+</section>
 
-		<!-- Story slots -->
+<section class="py-5 bg-white">
+	<div class="container">
 		<div class="story-list">
-
-			@model TWS.Web.Models.PaginatedList<TWS.Web.Models.Broadcast>
-
-		    @foreach (var broadcast in Model)
+			@foreach (var broadcast in Model)
 			{
 				<div class="card mb-3 shadow-sm">
 					<div class="row g-0">
-
-						<!-- Image -->
 						<div class="col-md-2">
 							<div class="ratio ratio-1x1">
-								<img src="@broadcast.Story.ImageUrl" class="img-fluid rounded storyslot-image" alt="@broadcast.Story.Title image" />
+								<img src="@broadcast.Story.ImageUrl" class="img-fluid rounded-start storyslot-image" alt="@broadcast.Story.Title image"/>
 							</div>
 						</div>
 
-						<!-- Slot content -->
 						<div class="col-md-10">
 							<div class="card-body">
+								<h5 class="card-title mb-1">
+									<a href="@Url.Action("Story", "Archive", new { id = broadcast.Story.Id })" class="text-decoration-none text-dark">
+										@broadcast.Story.Id. @broadcast.Story.Title
+									</a>
+								</h5>
 
-								<!-- Story number and title -->
-								<h5 class="card-title mb-1"><span class="text-secondary">@broadcast.BroadcastId.ToString().</span> @broadcast.Story.Title</h5>
-
-								<!-- Publish date and "Latest Story" badge-->
 								<p class="card-text mb-2">
 									<small class="text-muted">@broadcast.BroadcastDate.ToShortDateString()</small>
 									@if (broadcast == Model.First() && Model.PageIndex == 1)
 									{
-										<span class="badge bg-info text-black ms-2">Latest Story</span>
+										<span class="badge bg-warning text-black ms-2">Latest Story</span>
 									}
 									@if (broadcast.IsRepeat)
 									{
-										<span class="badge bg-secondary text-white ms-2">Repeat (@broadcast.Story.PublishDate.ToShortDateString())</span>
+										<span class="badge bg-info text-white ms-2">Repeat (@broadcast.Story.PublishDate.ToShortDateString())</span>
 									}
 								</p>
 
-								<!-- Synopsis -->
 								<p class="card-text">@broadcast.Story.Synopsis</p>
+
 								<p class="card-text mb-0">
-									<small class="text-muted"> Themes:
+									<small class="text-muted">
+										Themes:
 										@foreach (var theme in broadcast.Story.Themes)
 										{
 											<span class="badge bg-light text-dark">@theme.Name</span>
@@ -92,8 +91,7 @@
 				</div>
 			}
 		</div>
-		
-		<!-- Pagination -->
+
 		<nav aria-label="Story pagination" class="mt-4">
 			<div class="d-flex justify-content-between align-items-center">
 				<div class="text-muted">
@@ -103,22 +101,22 @@
 					<li class="page-item @(!Model.HasPreviousPage ? "disabled" : "")">
 						<a class="page-link" href="?page=@(Model.PageIndex - 1)&pageSize=@Model.PageSize">Previous</a>
 					</li>
-					
+
 					@for (int i = Math.Max(1, Model.PageIndex - 2); i <= Math.Min(Model.TotalPages, Model.PageIndex + 2); i++)
 					{
 						<li class="page-item @(i == Model.PageIndex ? "active" : "")">
 							<a class="page-link" href="?page=@i&pageSize=@Model.PageSize">@i</a>
 						</li>
 					}
-					
+
 					<li class="page-item @(!Model.HasNextPage ? "disabled" : "")">
 						<a class="page-link" href="?page=@(Model.PageIndex + 1)&pageSize=@Model.PageSize">Next</a>
 					</li>
 				</ul>
 			</div>
 		</nav>
-    </div>
-</div>
+	</div>
+</section>
 
 @section Scripts {
 	<script>
