@@ -1,0 +1,20 @@
+@{
+	ViewData["Title"] = "Admin Dashboard";
+}
+
+<div class="container py-4">
+	<h1>Admin Dashboard</h1>
+	<p class="lead">Welcome to the content management system.</p>
+
+	<div class="list-group">
+		<a href="@Url.Action("Index", "Stories", new { area = "Admin" })" class="list-group-item list-group-item-action">
+			Manage Stories
+		</a>
+		<a href="@Url.Action("Index", "Broadcasts", new { area = "Admin" })" class="list-group-item list-group-item-action">
+			Manage Broadcasts
+		</a>
+		<a href="@Url.Action("Index", "Themes", new { area = "Admin" })" class="list-group-item list-group-item-action">
+			Manage Themes
+		</a>
+	</div>
+</div>

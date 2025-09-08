@@ -1,0 +1,60 @@
+@model IEnumerable<TWS.Web.Models.Story>
+@{
+	ViewData["Title"] = "Manage Stories";
+}
+
+
+<div class="container py-4">
+	<h1 class="mb-3">Stories</h1>
+	<p>
+
+		<a href="@Url.Action("Create", "Stories", new { area = "Admin" })" class="btn btn-primary">
+		<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-plus-lg" viewBox="0 0 16 16">
+				<path fill-rule="evenodd" d="M8 2a.5.5 0 0 1 .5.5v5h5a.5.5 0 0 1 0 1h-5v5a.5.5 0 0 1-1 0v-5h-5a.5.5 0 0 1 0-1h5v-5A.5.5 0 0 1 8 2" />
+			</svg>
+			Add New Story
+		</a>
+	</p>
+
+	<table class="table table-striped table-hover">
+		<thead class="table-dark">
+			<tr>
+				<th>Id</th>
+				<th>Title</th>
+				<th>Publish Date</th>
+				<th>Synopsis</th>
+				<th>Image</th>
+				<th></th>
+			</tr>
+		</thead>
+		<tbody>
+			@foreach (var story in Model)
+			{
+				<tr>
+					<td>@story.Id</td>
+					<td>@story.Title</td>
+					<td>@story.PublishDate.ToShortDateString()</td>
+					<td>@(story.Synopsis?.Length > 100 ? story.Synopsis.Substring(0, 100) + "..." : story.Synopsis)</td>
+					<td>
+						@if (!string.IsNullOrEmpty(story.ImageUrl))
+						{
+							<img src="@story.ImageUrl" alt="@story.Title image" style="max-height: 50px;" />
+						}
+						else
+						{
+							<span class="text-muted">No Image</span>
+						}
+					</td>
+					<td>
+						<a href="@Url.Action("Edit", "Stories", new { area = "Admin", id = story.Id })" class="btn btn-sm btn-warning">
+							Edit
+						</a>
+
+						<a href="@Url.Action("Delete", "Stories", new { area = "Admin", id = story.Id })" class="btn btn-sm btn-danger">
+							Delete
+						</a>
+					</td>
+				</tr>
+			}
+	</table>
+</div>

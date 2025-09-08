@@ -1,0 +1,49 @@
+@page
+@model LoginModel
+
+@{
+    ViewData["Title"] = "Staff Login";
+}
+
+<div class="container d-flex align-items-center justify-content-center min-vh-100">
+	<div class="card shadow-lg border-0 rounded-3" style="max-width: 400px; width: 100%">
+		<div class="card-header text-center bg-primary text-white">
+			<h4 class="mb-0">This Week's Story</h4>
+			<small class="text-light">Staff Login</small>
+		</div>
+
+		<div class="card-body p-4">
+			<form id="account" method="post">
+				<div asp-validation-asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+				<div class="mb-3">
+					<label asp-for="Input.Email" class="form-label"></label>
+					<input asp-for="Input.Email" class="form-control" autocomplete="username"/>
+					<span asp-validation-for="Input.Email" class="text-danger"></span>
+				</div>
+
+				<div class="mb-3">
+					<label asp-for="Input.Password" class="form-label"></label>
+					<input asp-for="Input.Password" class="form-control" autocomplete="current-password" type="password"/>
+					<span asp-validation-for="Input.Password" class="text-danger"></span>
+				</div>
+
+				<div class="form-check mb-3">
+					<input asp-for="Input.RememberMe" class="form-check-input"/>
+					<label asp-for="Input.RememberMe" class="form-check-label"></label>
+				</div>
+
+				<div class="d-grid mb-3">
+					<button id="login-submit" type="submit" class="btn btn-primary text-white">
+						Sign In
+						<icon name="box-arrow-in-right" size="24" color="text-white"></icon>
+					</button>
+				</div>
+			</form>
+		</div>
+	</div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

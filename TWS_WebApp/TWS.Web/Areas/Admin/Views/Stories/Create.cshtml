@@ -1,0 +1,37 @@
+@model TWS.Web.Models.Story
+@{
+	ViewData["Title"] = "Create Story";
+}
+
+<div class="container py-4">
+	<h1 class="mb-3">Create Story</h1>
+
+	<form asp-area="Admin" asp-controller="Stories" asp-action="Create" method="post">
+		<div class="mb-3">
+			<label asp-for="Title" class="form-label"></label>
+			<input asp-for="Title" class="form-control" />
+			<span asp-validation-for="Title" class="text-danger"></span>
+		</div>
+
+		<div class="mb-3">
+			<label asp-for="PublishDate" class="form-label"></label>
+			<input asp-for="PublishDate" class="form-control" type="date" />
+			<span asp-validation-for="PublishDate" class="text-danger"></span>
+		</div>
+
+		<div class="mb-3">
+			<label asp-for="Synopsis" class="form-label"></label>
+			<textarea asp-for="Synopsis" class="form-control" rows="4"></textarea>
+			<span asp-validation-for="Synopsis" class="text-danger"></span>
+		</div>
+
+		<div class="mb-3">
+			<label asp-for="ImageUrl" class="form-label"></label>
+			<input asp-for="ImageUrl" class="form-control" placeholder="https://example.com/image.jpg" />
+			<span asp-validation-for="ImageUrl" class="text-danger"></span>
+		</div>
+
+		<button type="submit" class="btn btn-success">Save</button>
+		<a asp-area="Admin" asp-controller="Stories" asp-action="Index" class="btn btn-secondary">Cancel</a>
+	</form>
+</div>

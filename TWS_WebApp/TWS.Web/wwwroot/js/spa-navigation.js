@@ -2,7 +2,7 @@ document.addEventListener('DOMContentLoaded', () => {
     // Intercept navigation links
     document.addEventListener('click', (e) => {
         const link = e.target.closest('a');
-        if (link && link.href && !link.hasAttribute('target') && !link.href.includes('#') && link.href.startsWith(window.location.origin)) {
+        if (link && link.href && !link.hasAttribute('target') && !link.href.includes('#') && link.href.startsWith(window.location.origin) && !link.href.includes('/Admin/')) {
             e.preventDefault();
             loadPage(link.href);
         }
