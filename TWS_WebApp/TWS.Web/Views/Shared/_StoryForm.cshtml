@@ -1,0 +1,96 @@
+@model TWS.Web.Models.Story
+
+<div class="mb-3">
+	<label asp-for="Title" class="form-label"></label>
+	<input asp-for="Title" class="form-control" />
+	<span asp-validation-for="Title" class="text-danger"></span>
+</div>
+
+<div class="mb-3">
+	<label asp-for="PublishDate" class="form-label"></label>
+	<input asp-for="PublishDate" class="form-control" type="date" />
+	<span asp-validation-for="PublishDate" class="text-danger"></span>
+</div>
+
+<div class="mb-3">
+	<label asp-for="Synopsis" class="form-label"></label>
+	<textarea asp-for="Synopsis" class="form-control"></textarea>
+	<span asp-validation-for="Synopsis" class="text-danger"></span>
+</div>
+
+<div class="mb-3">
+	<label class="form-label">Story Image (drag & drop or click)</label>
+	<div class="upload-dropzone border rounded p-3 d-flex align-items-center justify-content-between" data-kind="image">
+		<div>
+			<strong class="me-2">Drop an image</strong>
+			<div class="text-muted small">Allowed: jpg, png, webp - 6MB max</div>
+		</div>
+		<div>
+			<input type="file" accept="image/*" class="d-none file-input"/>
+			<button type="button" class="btn btn-outline-secondary btn-sm btn-browse">Browse</button>
+		</div>
+	</div>
+
+	<div class="mt-3">
+		<input asp-for="ImageUrl" class="form-control" />
+		<span asp-validation-for="ImageUrl" class="text-danger"></span>
+	</div>
+
+	<div class="mt-2 preview image-preview">
+		@if (!string.IsNullOrEmpty(Model.ImageUrl))
+		{
+			<img src="@Model.ImageUrl" class="img-fluid rounded" style="max-height:160px;"/>
+		}
+	</div>
+</div>
+
+<div class="mb-3">
+	<label class="form-label">Story Audio (drag & drop or click)</label>
+	<div class="upload-dropzone border rounded p-3 d-flex align-items-center justify-content-between" data-kind="audio">
+		<div>
+			<strong class="me-2">Drop an audio file</strong>
+			<div class="text-muted small">Allowed: mp3, wav, ogg - 30MB max</div>
+		</div>
+		<div>
+			<input type="file" accept="audio/*" class="d-none file-input" />
+			<button type="button" class="btn btn-outline-secondary btn-sm btn-browse">Browse</button>
+		</div>
+	</div>
+
+	<div class="mt-3">
+		<input asp-for="AudioUrl" class="form-control" />
+		<span asp-validation-for="AudioUrl" class="text-danger"></span>
+	</div>
+
+	<div class="mt-2 preview audio-preview">
+		@if (!string.IsNullOrEmpty(Model.AudioUrl))
+		{
+			<audio controls src="@Model.AudioUrl"></audio>
+		}
+	</div>
+</div>
+
+<div class="mb-3">
+	<label asp-for="FullText" class="form-label"></label>
+	<textarea asp-for="FullText" class="form-control" rows="6"></textarea>
+	<span asp-validation-for="FullText" class="text-danger"></span>
+</div>
+
+<div class="mb-3">
+	<label asp-for="SeriesId" class="form-label"></label>
+	<select asp-for="SeriesId" asp-items="ViewBag.SeriesId" class="form-select">
+		<option value="">-- None --</option>
+	</select>
+	<span asp-validation-for="SeriesId" class="text-danger"></span>
+</div>
+
+<div class="mb-3">
+	<label asp-for="SeriesOrder" class="form-label"></label>
+	<input asp-for="SeriesOrder" class="form-control" type="number"/>
+	<span asp-validation-for="SeriesOrder" class="text-danger"></span>
+</div>
+
+<div class="form-check mb-3">
+	<input asp-for="IsSeriesFinale" class="form-check-input" type="checkbox"/>
+	<label asp-for="IsSeriesFinale" class="form-label"></label>
+</div>

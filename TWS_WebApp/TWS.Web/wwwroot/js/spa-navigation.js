@@ -70,20 +70,4 @@ document.addEventListener('DOMContentLoaded', () => {
             window.location.href = url;
         }
     }
-
-    function createEveryOrgButton() {
-            everyDotOrgDonateButton.createButton({
-                selector: '#every-donate-btn',
-            });
-            everyDotOrgDonateButton.createButton({
-                selector: '#every-donate-btn',
-                nonprofitSlug: "this-weeks-story",
-            });
-        }
-        if (window.everyDotOrgDonateButton) {
-            createWidget();
-        } else {
-            document.getElementById("every-donate-btn-js").onload = createWidget;
-        }
-    }
 });

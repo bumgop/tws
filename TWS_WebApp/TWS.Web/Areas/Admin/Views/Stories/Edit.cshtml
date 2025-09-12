@@ -7,32 +7,10 @@
 	<h1 class="mb-3">Edit Story</h1>
 
 	<form asp-area="Admin" asp-controller="Stories" asp-action="Edit" method="post">
-		<input type="hidden" asp-for="Id"/>
-		<div class="mb-3">
-			<label asp-for="Title" class="form-label"></label>
-			<input asp-for="Title" class="form-control" />
-			<span asp-validation-for="Title" class="text-danger"></span>
-		</div>
-
-		<div class="mb-3">
-			<label asp-for="PublishDate" class="form-labe>l"></label>
-			<input asp-for="PublishDate" class="form-control" type="date" />
-			<span asp-validation-for="PublishDate" class="text-danger"></span>
-		</div>
-
-		<div class="mb-3">
-			<label asp-for="Synopsis" class="form-label"></label>
-			<textarea asp-for="Synopsis" class="form-control" rows="4"></textarea>
-			<span asp-validation-for="Synopsis" class="text-danger"></span>
-		</div>
-
-		<div class="mb-3">
-			<label asp-for="ImageUrl" class="form-label"></label>
-			<input asp-for="ImageUrl" class="form-control" placeholder="https://example.com/image.jpg" />
-			<span asp-validation-for="ImageUrl" class="text-danger"></span>
-		</div>
-
-		<button type="submit" class="btn btn-success">Save Changes</button>
-		<a asp-area="Admin" asp-controller="Stories" asp-action="Index" class="btn btn-secondary">Cancel</a>
+		<input type="hidden" asp-for="Id" />
+		@Html.AntiForgeryToken()
+		@await Html.PartialAsync("_StoryForm", Model)
+		<button type="submit" class="btn btn-primary">Save</button>
+		<a href="@Url.Action("Index", "Stories", new { area = "Admin" })" class="btn btn-secondary">Cancel</a>
 	</form>
 </div>

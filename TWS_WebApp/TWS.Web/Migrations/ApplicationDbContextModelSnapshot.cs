@@ -246,18 +246,52 @@ namespace TWS.Web.Migrations
                     b.ToTable("Broadcasts");
                 });
 
+            modelBuilder.Entity("TWS.Web.Models.Series", b =>
+                {
+                    b.Property<int>("SeriesId")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("INTEGER");
+
+                    b.Property<string>("Description")
+                        .IsRequired()
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasColumnType("TEXT");
+
+                    b.HasKey("SeriesId");
+
+                    b.ToTable("Series");
+                });
+
             modelBuilder.Entity("TWS.Web.Models.Story", b =>
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
                         .HasColumnType("INTEGER");
 
+                    b.Property<string>("AudioUrl")
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("FullText")
+                        .HasColumnType("TEXT");
+
                     b.Property<string>("ImageUrl")
                         .IsRequired()
                         .HasColumnType("TEXT");
 
+                    b.Property<bool>("IsSeriesFinale")
+                        .HasColumnType("INTEGER");
+
                     b.Property<DateTime>("PublishDate")
                         .HasColumnType("TEXT");
+
+                    b.Property<int?>("SeriesId")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<int?>("SeriesOrder")
+                        .HasColumnType("INTEGER");
 
                     b.Property<string>("Synopsis")
                         .IsRequired()
@@ -268,6 +302,8 @@ namespace TWS.Web.Migrations
                         .HasColumnType("TEXT");
 
                     b.HasKey("Id");
+
+                    b.HasIndex("SeriesId");
 
                     b.ToTable("Stories");
                 });
@@ -365,6 +401,20 @@ namespace TWS.Web.Migrations
                         .IsRequired();
 
                     b.Navigation("Story");
+                });
+
+            modelBuilder.Entity("TWS.Web.Models.Story", b =>
+                {
+                    b.HasOne("TWS.Web.Models.Series", "Series")
+                        .WithMany("Stories")
+                        .HasForeignKey("SeriesId");
+
+                    b.Navigation("Series");
+                });
+
+            modelBuilder.Entity("TWS.Web.Models.Series", b =>
+                {
+                    b.Navigation("Stories");
                 });
 
             modelBuilder.Entity("TWS.Web.Models.Story", b =>

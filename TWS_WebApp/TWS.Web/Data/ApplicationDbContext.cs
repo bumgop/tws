@@ -10,6 +10,7 @@ namespace TWS.Web.Data
         public DbSet<Story> Stories { get; set; }
         public DbSet<Broadcast> Broadcasts { get; set; }
         public DbSet<Theme> Themes { get; set; }
+        public DbSet<Series> Series { get; set; }
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {

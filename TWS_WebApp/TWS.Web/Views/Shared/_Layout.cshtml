@@ -1,8 +1,10 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+	@inject Microsoft.AspNetCore.Antiforgery.IAntiforgery Xsrf
+	<meta name="x-csrf-token" content="@Xsrf.GetAndStoreTokens(Context).RequestToken" />
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+	<meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>@ViewData["Title"] - This Week's Story</title>
     <script async
             defer
@@ -17,14 +19,6 @@
             textColor: "#ffffff",
 
           }),
-		  everyDotOrgDonateButton.createButton({
-			selector: "#every-donate-btn-alt",
-			nonprofitSlug: "this-weeks-story",
-			label: "Donate now",
-			bgColor: "#486fae",
-			textColor: "#ffffff",
-
-		  });
           everyDotOrgDonateButton.createWidget({
             selector: "#every-donate-btn",
             nonprofitSlug: "this-weeks-story",
@@ -32,24 +26,18 @@
             primaryColor: "#55b3ea",
             minDonationAmount: 5,
             addAmounts: [5, 10, 20, 50, 100],
-		  }),
-		  everyDotOrgDonateButton.createWidget({
-			selector: "#every-donate-btn-alt",
-			nonprofitSlug: "this-weeks-story",
-			methods: ["card", "bank", "paypal", "venmo", "pay"],
-			primaryColor: "#486fae",
-			minDonationAmount: 5,
-			addAmounts: [5, 10, 20, 50, 100],
-		  });;
-        }
+		  })
+		}
         if (window.everyDotOrgDonateButton) {
           createWidget();
-        } else {
-          document.getElementById("every-donate-btn-js").onload = createWidget;
-        }
+			} else {
+			  document.getElementById("every-donate-btn-js").onload = createWidget;
+			}
     </script>
     <link rel="stylesheet" href="~/css/site.min.css" asp-append-version="true" />
     <link rel="stylesheet" href="~/css/bootstrap-icons.min.css" asp-append-version="true" />
+
+
 </head>
 <body style="height: 100%; background: #3d94ff; background:var(--bg-gradient-light); background-repeat: no-repeat;">
     <header>
@@ -103,6 +91,7 @@
     <script src="~/js/bootstrap.bundle.min.js" asp-append-version="true"></script>
     <script src="~/js/site.js" asp-append-version="true"></script>
     <script src="~/js/spa-navigation.js" asp-append-version="true"></script>
+	<script src="~/js/admin-upload.js"></script>
     <script src="~/js/cloud_parallax.js" asp-append-version="true"></script>
 
     <div id="page-scripts">
