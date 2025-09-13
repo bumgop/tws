@@ -3,12 +3,12 @@
 	ViewData["Title"] = "Create Story";
 }
 
-<div class="container py-4">
+<div class="container py-4 bg-light rounded">
 	<h1 class="mb-3">Create Story</h1>
 
 	<form asp-area="Admin" asp-controller="Stories" asp-action="Create" method="post">
 		@Html.AntiForgeryToken()
-		<partial name="_StoryForm" model="Model" />
+		@await Html.PartialAsync("_StoryForm", Model)
 		<button type="submit" class="btn btn-primary">Create</button>
 		<a href="@Url.Action("Index", "Stories", new { area = "Admin" })" class="btn btn-secondary">Cancel</a>
 	</form>
