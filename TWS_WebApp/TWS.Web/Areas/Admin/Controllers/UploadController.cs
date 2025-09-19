@@ -35,7 +35,11 @@ namespace TWS.Web.Areas.Admin.Controllers
 
             if (kind == "image")
             {
-                if (!allowedImageExt.Contains(ext) && !contentType.StartsWith("image/"))
+                if (!string.IsNullOrEmpty(ext) && !allowedImageExt.Contains(ext) && !contentType.StartsWith("image/"))
+                {
+                    return BadRequest(new { error = "Invalid image file type" });
+                }
+                if (!contentType.StartsWith("image/"))
                 {
                     return BadRequest(new { error = "Invalid image file type" });
                 }
@@ -46,7 +50,11 @@ namespace TWS.Web.Areas.Admin.Controllers
             }
             else if (kind == "audio")
             {
-                if (!allowedImageExt.Contains(ext) && !contentType.StartsWith("audio/"))
+                if (!string.IsNullOrEmpty(ext) && !allowedAudioExt.Contains(ext) && !contentType.StartsWith("audio/"))
+                {
+                    return BadRequest(new { error = "Invalid audio file type" });
+                }
+                if (!contentType.StartsWith("audio/"))
                 {
                     return BadRequest(new { error = "Invalid audio file type" });
                 }

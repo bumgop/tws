@@ -37,7 +37,7 @@ namespace TWS.Web.Data
 
             // avoid dupes
             modelBuilder.Entity<Theme>()
-                .HasIndex(t => t.Name)
+                .HasIndex(t => new { t.Name, t.Type })
                 .IsUnique();
 
         }

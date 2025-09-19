@@ -18,9 +18,9 @@ namespace TWS.Web.Services
         public async Task<string> SaveFileAsync(Stream fileStream, string fileName, string contentType, string subfolder, CancellationToken ct = default)
         {
             var safeSubfolder = string.IsNullOrWhiteSpace(subfolder) ? "" : subfolder.Trim().Trim('/');
-            var uploadsRoot = Path.Combine(_env.WebRootPath ?? "wwwroot", "uploads", safeSubfolder);
+            var uploadsRoot = Path.Combine(_env.WebRootPath ?? "wwwroot", "uploads");
 
-            var folder = Path.Combine(uploadsRoot, safeSubfolder);
+            var folder = string.IsNullOrEmpty(safeSubfolder) ? uploadsRoot : Path.Combine(uploadsRoot, safeSubfolder);
             Directory.CreateDirectory(folder);
 
             var ext = Path.GetExtension(fileName);

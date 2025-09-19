@@ -3,10 +3,10 @@
     ViewData["Title"] = "Archive";
 }
 
-<section class="py-5 text-center bg-transparent text-white">
-	<div class="container hero-overlay hero-text">
-		<h1 class="display-5 fw-bold">Story Archive</h1>
-		<p class="lead">Browse and rediscover stories that inspire courage and truth.</p>
+<section class="py-5 text-center text-white bg-transparent position-relative">
+	<div class="container hero-overlay hero-text p-5">
+		<h1 class="display-4 fw-bold">Story Archive</h1>
+		<p class="lead fw-semibold py-3">Browse and rediscover stories that inspire courage and truth.</p>
 	</div>
 </section>
 
@@ -58,7 +58,7 @@
 							<div class="card-body">
 								<h5 class="card-title mb-1">
 									<a href="@Url.Action("Story", "Archive", new { id = broadcast.Story.Id })" class="text-decoration-none text-dark">
-										@broadcast.Story.Id. @broadcast.Story.Title
+										@broadcast.BroadcastId. @broadcast.Story.Title
 									</a>
 								</h5>
 
@@ -79,9 +79,9 @@
 								<p class="card-text mb-0">
 									<small class="text-muted">
 										Themes:
-										@foreach (var theme in broadcast.Story.Themes)
+										@foreach (var theme in broadcast.Story.Themes.OrderBy(t => TWS.Web.Helpers.ThemeHelper.GetSortOrder(t.Type)).ThenBy(t => t.Name))
 										{
-											<span class="badge bg-light text-dark">@theme.Name</span>
+											<span class="badge @TWS.Web.Helpers.ThemeHelper.GetBadgeClass(theme.Type)">@theme.Name</span>
 										}
 									</small>
 								</p>

@@ -17,40 +17,48 @@ document.addEventListener('DOMContentLoaded', () => {
 
     async function loadPage(url, pushState = true) {
         try {
-            // Get full page to extract sections
-            const response = await fetch(url);
+            // Request partial view for SPA navigation
+            const response = await fetch(url, {
+                headers: {
+                    'X-Requested-With': 'XMLHttpRequest'
+                }
+            });
             
             if (response.ok) {
                 const html = await response.text();
-                const parser = new DOMParser();
-                const doc = parser.parseFromString(html, 'text/html');
                 
-                // Update main content
-                const newMain = doc.querySelector('#main-content main');
+                // For AJAX requests, we get partial content
                 const currentMain = document.querySelector('#main-content main');
-                if (newMain && currentMain) {
-                    currentMain.innerHTML = newMain.innerHTML;
+                if (currentMain) {
+                    currentMain.innerHTML = html;
                 }
                 
-                // Update UniqueFooter section
-                const newFooter = doc.querySelector('#unique-footer');
+                // Handle UniqueFooter section - only show on home page
                 const currentFooter = document.querySelector('#unique-footer');
-                if (newFooter && currentFooter) {
-                    currentFooter.innerHTML = newFooter.innerHTML;
-                }
+                const isHomePage = url.toLowerCase().includes('/home') || url === window.location.origin + '/';
                 
-                // Update Scripts section
-                const newScripts = doc.querySelector('#page-scripts');
-                const currentScripts = document.querySelector('#page-scripts');
-                if (currentScripts) {
-                    currentScripts.innerHTML = newScripts ? newScripts.innerHTML : '';
+                if (currentFooter) {
+                    if (isHomePage) {
+                        // Load the UniqueFooter content for home page
+                        fetch('/Home/Index')
+                            .then(res => res.text())
+                            .then(fullHtml => {
+                                const parser = new DOMParser();
+                                const doc = parser.parseFromString(fullHtml, 'text/html');
+                                const footerContent = doc.querySelector('#unique-footer');
+                                if (footerContent) {
+                                    currentFooter.innerHTML = footerContent.innerHTML;
+                                }
+                            });
+                    } else {
+                        currentFooter.innerHTML = '';
+                    }
                 }
 
                 // Update title
-                const newTitle = doc.querySelector('title');
-                if (newTitle) {
-                    document.title = newTitle.textContent;
-                }
+                const urlParts = url.split('/');
+                const controller = urlParts[urlParts.length - 2] || 'Home';
+                document.title = `${controller} - This Week's Story`;
                 
                 // Update URL
                 if (pushState) {

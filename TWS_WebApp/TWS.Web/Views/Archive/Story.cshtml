@@ -4,18 +4,18 @@
 }
 
 
-<section class="py-5 bg-transparent text-center text-white">
-	<div class="container hero-overlay hero-text">
-		<h1 class="display-5 fw-bold">@Model.Title</h1>
-		<p class="lead mb-0">
+<section class="py-5 text-center text-white bg-transparent position-relative">
+	<div class="container hero-overlay hero-text p-5">
+		<h1 class="display-4 fw-bold">@Model.Title</h1>
+		<p class="lead fw-semibold py-3">
 			Published: @Model.PublishDate.ToString("MMM dd, yyyy")
 		</p>
 		<p>
 			<small class="text-muted">
 				Themes:
-				@foreach (var theme in Model.Themes)
+				@foreach (var theme in Model.Themes.OrderBy(t => TWS.Web.Helpers.ThemeHelper.GetSortOrder(t.Type)).ThenBy(t => t.Name))
 				{
-					<span class="badge bg-light text-dark">@theme.Name</span>
+					<span class="badge @TWS.Web.Helpers.ThemeHelper.GetBadgeClass(theme.Type)">@theme.Name</span>
 				}
 			</small>
 		</p>
@@ -32,7 +32,7 @@
 			<div class="mb-4">
 				<h5 class="fw-bold">Listen to this story</h5>
 				<audio controls class="w-100">
-					<!--<source src="Model.AudioUrl" type="audio/mpeg" /> -->
+					<source src="Model.AudioUrl" type="audio/mpeg" />
 					<source src="" type="audio/mpeg" />
 					Your browser does not support the audio element.
 				</audio>

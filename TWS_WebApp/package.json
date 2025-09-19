@@ -11,6 +11,8 @@
   "license": "ISC",
   "dependencies": {
     "bootstrap": "^5.3.7",
+    "cropperjs": "^2.0.1",
+    "quill": "^2.0.3",
     "sass": "^1.90.0"
   }
 }

@@ -27,10 +27,19 @@ namespace TWS.Web.Models
         public ICollection<Broadcast> Broadcasts { get; set; } = new List<Broadcast>();
     }
 
+    public enum ThemeType
+    {
+        General = 0,
+        TimePeriod = 1,
+        Character = 2
+    }
+
     public class Theme
     {
+
         public int ThemeId { get; set; }
         public string Name { get; set; } = string.Empty;
+        public ThemeType Type { get; set; } = ThemeType.General;
         public ICollection<Story> Stories { get; set; } = new List<Story>();
     }
 

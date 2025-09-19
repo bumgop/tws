@@ -1,0 +1,37 @@
+#cropperModal .modal-body {
+    padding: 1rem;
+    max-height: 80vh;
+    overflow: hidden;
+    position: relative;
+}
+
+#cropperImage {
+    max-width: 100%;
+    max-height: 70vh;
+    display: block;
+}
+
+.cropper-container {
+    max-height: 70vh !important;
+}
+
+.cropper-modal {
+    background-color: rgba(0, 0, 0, 0.5);
+}
+
+.cropper-view-box {
+    outline: 1px solid #39f;
+}
+
+.drag-over {
+    background-color: #e3f2fd !important;
+    border-color: #2196f3 !important;
+}
+
+.upload-dropzone {
+    transition: all 0.2s ease;
+}
+
+.upload-dropzone:hover {
+    border-color: #6c757d;
+}

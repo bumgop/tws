@@ -1,0 +1,157 @@
+@model TWS.Web.Areas.Admin.ViewModels.ScheduleBroadcastViewModel
+
+@{
+	ViewData["Title"] = "Schedule Broadcast";
+}
+
+<div class="container mt-4">
+	<h2>Schedule Broadcast</h2>
+	@if (!ViewData.ModelState.IsValid)
+	{
+		<div class="alert alert-danger">
+			<ul>
+				@foreach (var error in ViewData.ModelState.Values.SelectMany(v => v.Errors))
+				{
+					<li>@error.ErrorMessage</li>
+				}
+			</ul>
+		</div>
+	}
+	<hr/>
+
+	<form asp-action="Schedule" method="post">
+		@Html.AntiForgeryToken()
+		<div class="mb-3">
+			<label asp-for="StoryId" class="form-label">Select Story</label>
+			<select id="storySelector" name="StoryId" asp-for="StoryId" asp-items="Model.AvailableStories" class="form-select">
+				<option value="">-- Choose a story --</option>
+			</select>
+			<span asp-validation-for="StoryId" class="text-danger"></span>
+		</div>
+
+		<div class="mb-3">
+			<label asp-for="BroadcastDate" class="form-label">Broadcast Date</label>
+			<input name="BroadcastDate" asp-for="BroadcastDate" class="form-control" type="date" value="@Model.BroadcastDate.ToString("yyyy/MM/dd")" />
+			<span asp-validation-for="BroadcastDate" class="text-danger"></span>
+		</div>
+		<div class="mb-3">
+			<label asp-for="BroadcastTime" class="form-label">Broadcast Time</label>
+			<input name="BroadcastTime" asp-for="BroadcastTime" class="form-control" type="time" value="@Model.BroadcastTime.ToString(@"hh\:mm")" />
+			<span asp-validation-for="BroadcastTime" class="text-danger"></span>
+		</div>
+
+		<div class="form-check mb-3">
+			<input id="isRepeat" asp-for="IsRepeat" class="form-check-input" type="checkbox" />
+			<label class="form-check-label">This is a repeat broadcast</label>
+		</div>
+
+		<h5>Email Notification</h5>
+		<div class="mb-3">
+			<label asp-for="EmailSubject" class="form-label">Subject</label>
+			<input asp-for="EmailSubject" class="form-control" />
+			<span asp-validation-for="EmailSubject" class="text-danger"></span>
+		</div>
+
+		<div class="mb-3">
+			<label asp-for="EmailBody" class="form-label">Body</label>
+			<!-- Hidden textarea for binding -->
+			<textarea asp-for="EmailBody" id="EmailBody" class="d-none"></textarea>
+
+			<!-- Quill container -->
+			<div id="quill-editor" style="height: 300px;"></div>
+			<span asp-validation-for="EmailBody" class="text-danger"></span>
+		</div>
+
+		<button type="submit" class="btn btn-primary">Schedule Broadcast</button>
+		<a asp-area="Admin" asp-controller="Stories" asp-action="Index" class="btn btn-secondary">Cancel</a>
+	</form>
+</div>
+
+@section Scripts {
+	<script>
+		document.addEventListener('DOMContentLoaded', function() {
+			// Initialize Quill editor
+			const quill = new Quill('#quill-editor', {
+				theme: 'snow',
+				modules: {
+					toolbar: [
+						['bold', 'italic', 'underline'],
+						['link'],
+						[{ 'list': 'ordered'}, { 'list': 'bullet' }],
+						['clean']
+					]
+				}
+			});
+
+			// Sync Quill content with hidden textarea
+			quill.on('text-change', function() {
+				document.getElementById('EmailBody').value = quill.root.innerHTML;
+			});
+
+			// Load initial content if any
+			const initialContent = document.getElementById('EmailBody').value;;
+			if (initialContent) {
+				quill.root.innerHTML = initialContent;
+			}
+
+			const storySelect = document.getElementById('storySelector');
+			const isRepeatCheckbox = document.getElementById('isRepeat');
+
+			// Debug: Log initial state
+			console.log('Initial storySelector value:', storySelect.value);
+			console.log('Initial options count:', storySelect.options.length);
+
+			// Add change listener for debugging
+			storySelect.addEventListener('change', function() {
+				console.log('StorySelector changed to:', this.value);
+			});
+
+			loadStories(false);
+
+			isRepeatCheckbox.addEventListener('change', async function() {
+				loadStories(this.checked);
+			});
+
+			async function loadStories(isRepeat) {
+				try {
+					const currentValue = storySelect.value;
+					const response = await fetch(`/Admin/Broadcasts/GetStoriesByRepeatStatus?isRepeat=${isRepeat}`);
+					const stories = await response.json();
+
+					// Clear options but preserve the select element's attributes
+					while (storySelect.firstChild) {
+						storySelect.removeChild(storySelect.firstChild);
+					}
+
+					// Add default option
+					const defaultOption = document.createElement('option');
+					defaultOption.value = '';
+					defaultOption.textContent = '-- Choose a story --';
+					storySelect.appendChild(defaultOption);
+
+					// Add story options
+					stories.forEach(story => {
+						const option = document.createElement('option');
+						option.value = story.value;
+						option.textContent = story.text;
+						if (story.value == currentValue) {
+							option.selected = true;
+						}
+						storySelect.appendChild(option);
+					});
+				} catch (error) {
+					console.error('Error loading stories:', error);
+				}
+			}
+
+			// Ensure Quill content is synced before form submission
+			document.querySelector('form').addEventListener('submit', function(e) {
+				console.log('Form submitting with StoryId:', storySelect.value);
+				console.log('StorySelect name attribute:', storySelect.name);
+				console.log('StorySelect id:', storySelect.id);
+				console.log('Form data StoryId:', new FormData(this).get('StoryId'));
+				document.getElementById('EmailBody').value = quill.root.innerHTML;
+			});
+		});
+	</script>
+}

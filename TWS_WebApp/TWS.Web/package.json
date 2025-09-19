@@ -4,13 +4,17 @@
   "scripts": {
     "build-css": "sass --no-source-map scss/site.scss wwwroot/css/site.min.css",
     "copy-js": "node -e \"const fs=require('fs'); fs.mkdirSync('wwwroot/js', {recursive:true}); fs.copyFileSync('node_modules/bootstrap/dist/js/bootstrap.bundle.min.js', 'wwwroot/js/bootstrap.bundle.min.js');\"",
+    "copy-cropper": "node -e \"const fs=require('fs'); const path=require('path'); fs.mkdirSync('wwwroot/lib/cropper',{recursive:true}); for(const f of fs.readdirSync('node_modules/cropperjs/dist')){fs.copyFileSync(path.join('node_modules/cropperjs/dist',f), path.join('wwwroot/lib/cropper',f));}\"",
     "copy-icons": "node -e \"const fs=require('fs'); fs.mkdirSync('wwwroot/css', {recursive:true}); fs.copyFileSync('node_modules/bootstrap-icons/font/bootstrap-icons.min.css', 'wwwroot/css/bootstrap-icons.min.css'); fs.mkdirSync('wwwroot/fonts', {recursive:true}); fs.copyFileSync('node_modules/bootstrap-icons/font/fonts/bootstrap-icons.woff2', 'wwwroot/fonts/bootstrap-icons.woff2'); fs.copyFileSync('node_modules/bootstrap-icons/font/fonts/bootstrap-icons.woff', 'wwwroot/fonts/bootstrap-icons.woff');\"",
-    "build": "npm run build-css && npm run copy-js && npm run copy-icons",
+    "copy-quill": "node -e \"const fs=require('fs'); const path=require('path'); fs.mkdirSync('wwwroot/lib/quill',{recursive:true}); for(const f of fs.readdirSync('node_modules/quill/dist')){fs.copyFileSync(path.join('node_modules/quill/dist',f), path.join('wwwroot/lib/quill',f));}\"",
+    "build": "npm run build-css && npm run copy-js && npm run copy-icons && npm run copy-cropper && npm run copy-quill",
     "watch": "sass --watch scss/site.scss wwwroot/css/site.min.css"
   },
   "dependencies": {
     "bootstrap": "5.3.7",
-    "bootstrap-icons": "^1.11.3"
+    "bootstrap-icons": "^1.11.3",
+    "cropperjs": "^2.0.1",
+    "quill": "^2.0.3"
   },
   "devDependencies": {
     "eslint": "^9.34.0",

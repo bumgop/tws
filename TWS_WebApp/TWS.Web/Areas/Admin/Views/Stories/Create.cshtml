@@ -1,4 +1,4 @@
-@model TWS.Web.Models.Story
+@model TWS.Web.Areas.Admin.ViewModels.StoryViewModel
 @{
 	ViewData["Title"] = "Create Story";
 }
@@ -10,6 +10,7 @@
 		@Html.AntiForgeryToken()
 		@await Html.PartialAsync("_StoryForm", Model)
 		<button type="submit" class="btn btn-primary">Create</button>
+		<button type="submit" name="schedule" value="true" class="btn btn-success">Create and Schedule Broadcast</button>
 		<a href="@Url.Action("Index", "Stories", new { area = "Admin" })" class="btn btn-secondary">Cancel</a>
 	</form>
 </div>

@@ -1,0 +1,124 @@
+@model IEnumerable<TWS.Web.Models.Theme>
+
+<table class="table table-sm align-middle">
+	<thead>
+		<tr>
+			<th>Name</th>
+			<th># Stories</th>
+			<th>Type</th>
+			<th>Actions</th>
+		</tr>
+	</thead>
+	<tbody>
+		@foreach (var theme in Model)
+		{
+			<tr id="theme-row-@theme.ThemeId">
+				<td>@theme.Name</td>
+				<td>@(theme.Stories?.Count ?? 0)</td>
+				<td>@theme.Type</td>
+				<td>
+					<button class="btn btn-sm btn-outline-secondary" 
+							data-id="@theme.ThemeId" 
+							data-name="@theme.Name" 
+							data-type="@((int)theme.Type)"
+							data-bs-toggle="modal" 
+							data-bs-target="#editThemeModal">
+						Edit
+					</button>
+					<button class="btn btn-sm btn-outline-danger delete-theme-btn" 
+						data-id="@theme.ThemeId">
+						Delete
+					</button>
+				</td>
+			</tr>
+		}
+	</tbody>
+</table>
+
+<div class="modal fade" id="newThemeModal" tabindex="-1" aria-hidden="true">
+	<div class="modal-dialog">
+		<div class="modal-content">
+			<div class="modal-header">
+				<h5 class="modal-title">Add Theme</h5>
+				<button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+			</div>
+			<div class="modal-body">
+				<form id="new-theme-form">
+					<div class="mb-3">
+						<label class="form-label">Theme Name</label>
+						<input type="text" class="form-control" name="Name" required />
+					</div>
+					<div class="mb-3">
+						<label class="form-label">Type</label>
+						<select name="Type" class="form-select">
+							<option value="0">General</option>
+							<option value="1">Time Period</option>
+							<option value="2">Character</option>
+						</select>
+					</div>
+					<button type="submit" class="btn btn-primary">Save</button>
+				</form>
+			</div>
+		</div>
+	</div>
+</div>
+
+<div class="modal fade" id="editThemeModal" tabindex="-1" aria-hidden="true">
+	<div class="modal-dialog">
+		<div class="modal-content">
+			<div class="modal-header">
+				<h5 class="modal-title">Edit Theme</h5>
+				<button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+			</div>
+			<div class="modal-body">
+				<form id="edit-theme-form">
+					<div class="mb-3">
+						<label class="form-label">Theme Name</label>
+						<input type="text" class="form-control" name="Name" required />
+					</div>
+					<div class="mb-3">
+						<label class="form-label">Type</label>
+						<select name="Type" class="form-select" id="editThemeType">
+							<option value="0">General</option>
+							<option value="1">Time Period</option>
+							<option value="2">Character</option>
+						</select>
+					</div>
+					<button type="submit" class="btn btn-primary">Save Changes</button>
+				</form>
+			</div>
+		</div>
+	</div>
+</div>
+
+<!-- Delete Theme Confirmation Modal -->
+<div class="modal fade" id="deleteThemeModal" tabindex="-1" aria-hidden="true">
+	<div class="modal-dialog">
+		<div class="modal-content">
+			<div class="modal-header">
+				<h5 class="modal-title">Delete Theme</h5>
+				<button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+			</div>
+			<div class="modal-body">
+				<p>Are you sure you want to delete the theme "<span id="deleteThemeName"></span>"?</p>
+				<div id="themeStoriesList" class="d-none">
+					<p class="text-warning">This theme is used by the following stories:</p>
+					<div class="border rounded p-2" style="max-height: 200px; overflow-y: auto;">
+						<ul id="themeStoriesUL" class="list-unstyled mb-0"></ul>
+					</div>
+					<div class="form-check mt-3">
+						<input class="form-check-input" type="checkbox" id="removeThemeFromStories">
+						<label class="form-check-label" for="removeThemeFromStories">
+							Remove theme from all stories and delete
+						</label>
+					</div>
+				</div>
+			</div>
+			<div class="modal-footer">
+				<button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+				<button type="button" class="btn btn-danger" id="confirmDeleteTheme">Delete</button>
+			</div>
+		</div>
+	</div>
+</div>
+

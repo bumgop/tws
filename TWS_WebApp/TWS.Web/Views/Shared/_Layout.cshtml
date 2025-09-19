@@ -36,7 +36,9 @@
     </script>
     <link rel="stylesheet" href="~/css/site.min.css" asp-append-version="true" />
     <link rel="stylesheet" href="~/css/bootstrap-icons.min.css" asp-append-version="true" />
-
+	<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/cropperjs/1.6.2/cropper.min.css" integrity="sha512-UtLOu9C7NuThQhuXXrGwx9Jb/z9zPQJctuAgNUBK3Z6kkSYT9wJ+2+dh6klS+TDBCV9kNPBbAxbVD+vCcfGPaA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+	<link rel="stylesheet" href="~/css/admin-cropper.css?v=2" asp-append-version="true" />
+	<link href="~/lib/quill/quill.snow.css" rel="stylesheet" />
 
 </head>
 <body style="height: 100%; background: #3d94ff; background:var(--bg-gradient-light); background-repeat: no-repeat;">
@@ -88,15 +90,19 @@
             &copy; 2025 - This Week's Story - <a asp-area="" asp-controller="Home" asp-action="Privacy">Privacy</a>
         </div>
     </footer>
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
     <script src="~/js/bootstrap.bundle.min.js" asp-append-version="true"></script>
     <script src="~/js/site.js" asp-append-version="true"></script>
     <script src="~/js/spa-navigation.js" asp-append-version="true"></script>
 	<script src="~/js/admin-upload.js"></script>
     <script src="~/js/cloud_parallax.js" asp-append-version="true"></script>
-
+	<script src="https://cdnjs.cloudflare.com/ajax/libs/cropperjs/1.6.2/cropper.min.js" integrity="sha512-JyCZjCOZoyeQZSd5+YEAcFgz2fowJ1F1hyJOXgtKu4llIa0KneLcidn5bwfutiehUTiOuK87A986BZJMko0eWQ==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+	<script src="~/js/admin-cropper.js?v=2"></script>
+	<script src="~/lib/quill/quill.js"></script>
+	<script src="~/js/quill-init.js"></script>
+	<partial name="_ValidationScriptsPartial" />
     <div id="page-scripts">
         @await RenderSectionAsync("Scripts", required: false)
     </div>
-	<partial name="_ValidationScriptsPartial" />
 </body>
 </html>

@@ -1,0 +1,43 @@
+@model IEnumerable<TWS.Web.Models.Story>
+
+<table class="table table-striped table-hover">
+	<thead class="table-dark">
+		<tr>
+			<th>Id</th>
+			<th>Title</th>
+			<th>Publish Date</th>
+			<th>Synopsis</th>
+			<th>Image</th>
+			<th></th>
+		</tr>
+	</thead>
+	<tbody>
+		@foreach (var story in Model)
+		{
+			<tr>
+				<td>@story.Id</td>
+				<td>@story.Title</td>
+				<td>@story.PublishDate.ToShortDateString()</td>
+				<td>@(story.Synopsis?.Length > 100 ? story.Synopsis.Substring(0, 100) + "..." : story.Synopsis)</td>
+				<td>
+					@if (!string.IsNullOrEmpty(story.ImageUrl))
+					{
+						<img src="@story.ImageUrl" alt="@story.Title image" style="max-height: 50px;" />
+					}
+					else
+					{
+						<span class="text-muted">No Image</span>
+					}
+				</td>
+				<td>
+					<a href="@Url.Action("Edit", "Stories", new { area = "Admin", id = story.Id })" class="btn btn-sm btn-warning">
+						Edit
+					</a>
+
+					<a href="@Url.Action("Delete", "Stories", new { area = "Admin", id = story.Id })" class="btn btn-sm btn-danger">
+						Delete
+					</a>
+				</td>
+			</tr>
+		}
+</table>
