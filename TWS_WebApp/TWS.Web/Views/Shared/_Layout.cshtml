@@ -11,22 +11,22 @@
             src="https://embeds.every.org/0.4/button.js?explicit=1"
             id="every-donate-btn-js"></script>
     <script>
-        function createWidget() {
-          everyDotOrgDonateButton.createButton({
-            selector: "#every-donate-btn",
+		function createWidget() {
+		  everyDotOrgDonateButton.createButton({
+			selector: "#every-donate-btn",
 			nonprofitSlug: "this-weeks-story",
-            bgColor: "#55b3ea",
-            textColor: "#ffffff",
+			bgColor: "#55b3ea",
+			textColor: "#ffffff",
 
-          }),
+		  }),
           everyDotOrgDonateButton.createWidget({
             selector: "#every-donate-btn",
             nonprofitSlug: "this-weeks-story",
             methods: ["card", "bank", "paypal", "venmo", "pay"],
             primaryColor: "#55b3ea",
             minDonationAmount: 5,
-            addAmounts: [5, 10, 20, 50, 100],
-		  })
+            addAmounts: [5, 10, 20, 50, 100]
+		  });
 		}
         if (window.everyDotOrgDonateButton) {
           createWidget();
