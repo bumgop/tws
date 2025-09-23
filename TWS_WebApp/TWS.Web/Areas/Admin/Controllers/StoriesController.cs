@@ -19,7 +19,7 @@ namespace TWS.Web.Areas.Admin.Controllers
             _context = context;
         }
 
-        public async Task<IActionResult> Index(int page = 1, int themePage = 1, int seriesPage = 1, int pageSize = 10)
+        public async Task<IActionResult> Index(int page = 1, int themePage = 1, int seriesPage = 1, int pageSize = 20)
         {
             var stories = _context.Stories
                 .Include(s => s.Themes)
@@ -37,8 +37,8 @@ namespace TWS.Web.Areas.Admin.Controllers
             var model = new ContentDashboardViewModel
             {
                 Stories = await PaginatedList<Story>.CreateAsync(stories, page, pageSize),
-                Themes = await PaginatedList<Theme>.CreateAsync(themes, themePage, pageSize),
-                Series = await PaginatedList<Series>.CreateAsync(series, seriesPage, pageSize)
+                Themes = await PaginatedList<Theme>.CreateAsync(themes, themePage, 50),
+                Series = await PaginatedList<Series>.CreateAsync(series, seriesPage, 10)
             };
 
             return View(model);

@@ -18,6 +18,16 @@ namespace TWS.Web.Areas.Admin.Controllers
             _context = context;
         }
 
+        public async Task<IActionResult> Index(int page = 1, int pageSize = 10)
+        {
+            var broadcasts = _context.Broadcasts
+                .Include(b => b.Story)
+                .OrderByDescending(b => b.BroadcastDate);
+
+            var paginatedBroadcasts = await PaginatedList<Broadcast>.CreateAsync(broadcasts, page, pageSize);
+            return View(paginatedBroadcasts);
+        }
+
         public async Task<IActionResult> Schedule(int? storyId = null)
         {
             var vm = new ScheduleBroadcastViewModel
@@ -113,19 +123,18 @@ namespace TWS.Web.Areas.Admin.Controllers
                 return View(vm);
             }
 
-            var broadcastDateTime = DateTime.ParseExact(
-                vm.BroadcastDate.ToString("yyyy/MM/dd") + " " + vm.BroadcastTime.ToString(@"hh\:mm"),
-                "yyyy/MM/dd HH:mm",
-                null);
+            var broadcastDateTime = vm.BroadcastDate.Date.Add(vm.BroadcastTime);
 
-            var broadcast = new Broadcast
+            var scheduledBroadcast = new ScheduledBroadcast
             {
                 StoryId = vm.StoryId,
-                BroadcastDate = broadcastDateTime,
-                IsRepeat = vm.IsRepeat
+                ScheduledDateTime = broadcastDateTime,
+                IsRepeat = vm.IsRepeat,
+                EmailSubject = vm.EmailSubject,
+                EmailBody = vm.EmailBody
             };
 
-            _context.Broadcasts.Add(broadcast);
+            _context.ScheduledBroadcasts.Add(scheduledBroadcast);
             await _context.SaveChangesAsync();
 
             return RedirectToAction("Index", "Stories", new { area = "Admin" });

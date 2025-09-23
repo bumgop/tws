@@ -14,7 +14,7 @@ namespace TWS.Web.TagHelpers
         {
             output.TagName = "svg";
             output.Attributes.SetAttribute("class", $"bi bi-{Name} {Color} {Extras}");
-            output.Attributes.SetAttribute("xmnls", "http://www.w3.org/2000/svg");
+            output.Attributes.SetAttribute("xmlns", "http://www.w3.org/2000/svg");
             output.Attributes.SetAttribute("width", Size.ToString());
             output.Attributes.SetAttribute("height", Size.ToString());
             output.Attributes.SetAttribute("fill", "currentColor");

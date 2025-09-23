@@ -17,18 +17,72 @@ namespace TWS.Web.Controllers
             _context = context;
         }
 
-        public async Task<IActionResult> Index(int page = 1, int pageSize = 10)
+        public async Task<IActionResult> Index(int page = 1, int pageSize = 10, string themes = "", string query = "")
         {
-            var archive = _context.Broadcasts
+            var broadcastQuery = _context.Broadcasts
                 .Include(b => b.Story)
                 .ThenInclude(s => s.Themes)
-                .OrderByDescending(b => b.BroadcastDate);
+                .AsQueryable();
 
+            // Apply search filter using FTS5
+            if (!string.IsNullOrEmpty(query))
+            {
+                var searchResults = await _context.Database.SqlQueryRaw<int>(
+                    "SELECT rowid FROM StoriesFTS WHERE StoriesFTS MATCH {0}", query)
+                    .ToListAsync();
+                broadcastQuery = broadcastQuery.Where(b => searchResults.Contains(b.Story.Id));
+            }
+
+            // Apply theme filters
+            if (!string.IsNullOrEmpty(themes))
+            {
+                var themeIds = themes.Split(',').Select(int.Parse).ToList();
+                broadcastQuery = broadcastQuery.Where(b => b.Story.Themes.Any(t => themeIds.Contains(t.ThemeId)));
+            }
+
+            var archive = broadcastQuery.OrderByDescending(b => b.BroadcastDate);
             var stories = await PaginatedList<Broadcast>.CreateAsync(archive, page, pageSize);
+            
+            ViewBag.AllThemes = await _context.Themes.OrderBy(t => t.Name).ToListAsync();
+            ViewBag.SelectedThemes = themes;
+            ViewBag.SearchQuery = query;
             
             if (Request.Headers["X-Requested-With"] == "XMLHttpRequest")
                 return PartialView(stories);
             return View(stories);
+        }
+
+        [HttpGet]
+        public async Task<IActionResult> GetThemeCounts(string selectedThemes = "")
+        {
+            var selectedThemeIds = string.IsNullOrEmpty(selectedThemes) 
+                ? new List<int>() 
+                : selectedThemes.Split(',').Select(int.Parse).ToList();
+
+            var themes = await _context.Themes.ToListAsync();
+            var result = new List<object>();
+
+            foreach (var theme in themes)
+            {
+                var testThemeIds = selectedThemeIds.Contains(theme.ThemeId) 
+                    ? selectedThemeIds 
+                    : selectedThemeIds.Concat(new[] { theme.ThemeId }).ToList();
+
+                var count = await _context.Broadcasts
+                    .Include(b => b.Story)
+                    .ThenInclude(s => s.Themes)
+                    .Where(b => testThemeIds.All(id => b.Story.Themes.Any(t => t.ThemeId == id)))
+                    .CountAsync();
+
+                result.Add(new { 
+                    themeId = theme.ThemeId, 
+                    name = theme.Name, 
+                    type = theme.Type, 
+                    count = count 
+                });
+            }
+
+            return Json(result);
         }
 
         public async Task<IActionResult> Story(int id)

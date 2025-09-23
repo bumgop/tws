@@ -1,0 +1,87 @@
+@model TWS.Web.Models.PaginatedList<TWS.Web.Models.Broadcast>
+@{
+    ViewData["Title"] = "Broadcasts";
+}
+
+
+<section class="py-5 text-center text-white bg-transparent position-relative">
+	<div class="container hero-overlay hero-text p-5">
+		<h1 class="fw-bold">Manage Broadcasts</h1>
+	</div>
+</section>
+
+<section class="py-5 bg-light">
+	<div class="container">
+		<nav aria-label="breadcrumb">
+			<ol class="breadcrumb">
+				<li class="breadcrumb-item"><a asp-area="Admin" asp-controller="Home" asp-action="Index" target="_self">Admin Dashboard</a></li>
+				<li class="breadcrumb-item active" aria-current="page">Broadcasts</li>
+			</ol>
+		</nav>
+		<div class="card">
+			<div class="card-body">
+				<div class="table-responsive">
+					<table class="table table-striped">
+						<thead>
+							<tr>
+								<th>ID</th>
+								<th>Story</th>
+								<th>Broadcast Date</th>
+								<th>Type</th>
+								<th>Actions</th>
+							</tr>
+						</thead>
+						<tbody>
+							@foreach (var broadcast in Model)
+							{
+								<tr>
+									<td>@broadcast.BroadcastId</td>
+									<td>@broadcast.Story.Title</td>
+									<td>@broadcast.BroadcastDate.ToString("yyyy/MM/dd HH:mm")</td>
+									<td>
+										@if (broadcast.IsRepeat)
+										{
+											<span class="badge bg-info">Repeat</span>
+										}
+										else
+										{
+											<span class="badge bg-success">Original</span>
+										}
+									</td>
+									<td>
+										<a asp-controller="Archive" asp-action="Story" asp-route-id="@broadcast.Story.Id" class="btn btn-sm btn-outline-primary">View</a>
+									</td>
+								</tr>
+							}
+						</tbody>
+					</table>
+				</div>
+
+				<!-- Pagination -->
+				<nav aria-label="Broadcasts pagination" class="mt-4">
+					<div class="d-flex justify-content-between align-items-center">
+						<div class="text-muted">
+							Showing @((Model.PageIndex - 1) * Model.PageSize + 1) to @(Math.Min(Model.PageIndex * Model.PageSize, Model.TotalCount)) of @Model.TotalCount broadcasts
+						</div>
+						<ul class="pagination mb-0">
+							<li class="page-item @(!Model.HasPreviousPage ? "disabled" : "")">
+								<a class="page-link" href="?page=@(Model.PageIndex - 1)&pageSize=@Model.PageSize">Previous</a>
+							</li>
+
+							@for (int i = Math.Max(1, Model.PageIndex - 2); i <= Math.Min(Model.TotalPages, Model.PageIndex + 2); i++)
+							{
+								<li class="page-item @(i == Model.PageIndex ? "active" : "")">
+									<a class="page-link" href="?page=@i&pageSize=@Model.PageSize">@i</a>
+								</li>
+							}
+
+							<li class="page-item @(!Model.HasNextPage ? "disabled" : "")">
+								<a class="page-link" href="?page=@(Model.PageIndex + 1)&pageSize=@Model.PageSize">Next</a>
+							</li>
+						</ul>
+					</div>
+				</nav>
+			</div>
+		</div>
+	</div>
+</section>

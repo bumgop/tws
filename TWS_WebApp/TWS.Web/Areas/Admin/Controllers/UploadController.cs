@@ -74,6 +74,17 @@ namespace TWS.Web.Areas.Admin.Controllers
             try
             {
                 await using var stream = file.OpenReadStream();
+                
+                // Validate file content by reading magic bytes
+                var buffer = new byte[8];
+                await stream.ReadAsync(buffer, 0, 8);
+                stream.Position = 0;
+                
+                if (kind == "image" && !IsValidImageFile(buffer, ext))
+                {
+                    return BadRequest(new { error = "Invalid image file format" });
+                }
+                
                 var publicUrl = await _storage.SaveFileAsync(stream, file.FileName, file.ContentType, subfolder, HttpContext.RequestAborted);
 
                 return Json(new { url = publicUrl });
@@ -83,6 +94,18 @@ namespace TWS.Web.Areas.Admin.Controllers
                 _logger.LogError(ex, "Upload failed");
                 return StatusCode(500, new { error = "Internal server error while uploading file" });
             }
+        }
+        
+        private static bool IsValidImageFile(byte[] buffer, string extension)
+        {
+            return extension switch
+            {
+                ".jpg" or ".jpeg" => buffer.Length >= 3 && buffer[0] == 0xFF && buffer[1] == 0xD8 && buffer[2] == 0xFF,
+                ".png" => buffer.Length >= 8 && buffer[0] == 0x89 && buffer[1] == 0x50 && buffer[2] == 0x4E && buffer[3] == 0x47,
+                ".gif" => buffer.Length >= 6 && buffer[0] == 0x47 && buffer[1] == 0x49 && buffer[2] == 0x46,
+                ".webp" => buffer.Length >= 12 && buffer[0] == 0x52 && buffer[1] == 0x49 && buffer[2] == 0x46 && buffer[3] == 0x46,
+                _ => true
+            };
         }
     }
 }

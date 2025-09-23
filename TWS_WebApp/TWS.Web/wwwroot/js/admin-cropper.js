@@ -3,18 +3,23 @@
     let cropper = null;
     let currentFile = null;         // original File (if selected from local)
     let currentImageInput = null;   // reference to the ImageUrl input element
+    let cropperModalInstance = null; // Singleton Bootstrap modal instance
     const token = document.querySelector('meta[name="x-csrf-token"]')?.getAttribute('content');
 
     function initCropModal() {
         const cropperModalEl = document.getElementById('cropperModal');
         if (!cropperModalEl) return;
-        // Use bootstrap's modal API
-        const modal = new bootstrap.Modal(cropperModalEl);
+        // Create the modal instance only once
+        if (!cropperModalInstance) {
+            cropperModalInstance = new bootstrap.Modal(cropperModalEl);
+        }
 
         const imgEl = document.getElementById('cropperImage');
         const saveBtn = document.getElementById('cropperSaveBtn');
 
-        saveBtn.addEventListener('click', async () => {
+        // Prevent multiple event handlers
+        saveBtn.removeEventListener('click', saveBtn._cropperHandler || (() => { }));
+        saveBtn._cropperHandler = async function () {
             if (!cropper) return;
             // Get maximum size canvas to constrain final file size (adjust as needed)
             const canvas = cropper.getCroppedCanvas({
@@ -78,18 +83,21 @@
                         setTimeout(() => attachCropperHandlers(), 50);
                     }
 
-                    // Close the modal
-                    const modalInstance = bootstrap.Modal.getInstance(cropperModalEl) || modal;
-                    modalInstance.hide();
+                    // Close the modal using the singleton instance
+                    if (cropperModalInstance) {
+                        cropperModalInstance.hide();
+                    }
                 } catch (err) {
                     console.error(err);
                     alert('Upload failed');
                 }
             }, mime, 0.92);
-        });
+        };
+        saveBtn.addEventListener('click', saveBtn._cropperHandler);
 
         // When the modal is hidden, destroy cropper and revoke object URL if needed
-        cropperModalEl.addEventListener('hidden.bs.modal', () => {
+        cropperModalEl.removeEventListener('hidden.bs.modal', cropperModalEl._cropperHiddenHandler || (() => { }));
+        cropperModalEl._cropperHiddenHandler = () => {
             if (cropper) {
                 cropper.destroy();
                 cropper = null;
@@ -98,7 +106,8 @@
                 URL.revokeObjectURL(currentFile.previewUrl);
                 currentFile.previewUrl = null;
             }
-        });
+        };
+        cropperModalEl.addEventListener('hidden.bs.modal', cropperModalEl._cropperHiddenHandler);
     }
 
     function findPreviewForInput(inputEl) {
@@ -122,7 +131,7 @@
             // Remove existing event listeners to prevent conflicts with admin-upload.js
             const newBrowseBtn = browseBtn.cloneNode(true);
             browseBtn.parentNode.replaceChild(newBrowseBtn, browseBtn);
-            
+
             const newFileInput = fileInput.cloneNode(true);
             fileInput.parentNode.replaceChild(newFileInput, fileInput);
 
@@ -158,7 +167,7 @@
                 e.preventDefault();
                 zone.classList.add('drag-over');
             });
-            
+
             zone.addEventListener('dragleave', (e) => {
                 zone.classList.remove('drag-over');
             });
@@ -198,12 +207,12 @@
                     const preview = btn.closest('.preview');
                     const parentBlock = btn.closest('.mb-3');
                     const imageUrlInput = parentBlock?.querySelector('input[asp-for="ImageUrl"], input[name="ImageUrl"], input[id$="ImageUrl"]');
-                    
+
                     if (imageUrlInput) {
                         imageUrlInput.value = '';
                         imageUrlInput.dispatchEvent(new Event('input'));
                     }
-                    
+
                     if (preview) {
                         preview.innerHTML = '';
                     }
@@ -229,13 +238,16 @@
         const imgEl = document.getElementById('cropperImage');
         imgEl.src = previewUrl;
 
-        // show modal
+        // show modal using the singleton instance
         const modalEl = document.getElementById('cropperModal');
-        const modal = new bootstrap.Modal(modalEl);
-        modal.show();
+        if (!cropperModalInstance) {
+            cropperModalInstance = new bootstrap.Modal(modalEl);
+        }
+        cropperModalInstance.show();
 
         // wait for modal to be shown, then init cropper
-        modalEl.addEventListener('shown.bs.modal', function handler() {
+        modalEl.removeEventListener('shown.bs.modal', modalEl._cropperShownHandler || (() => { }));
+        modalEl._cropperShownHandler = function handler() {
             modalEl.removeEventListener('shown.bs.modal', handler);
             if (cropper) {
                 cropper.destroy();
@@ -243,7 +255,7 @@
             }
 
             cropper = new Cropper(imgEl, {
-                aspectRatio: 3/2,
+                aspectRatio: 3 / 2,
                 viewMode: 1,
                 autoCropArea: 0.8,
                 background: false,
@@ -262,7 +274,8 @@
                 wheelZoomRatio: 0.1,
                 checkOrientation: false,
             });
-        });
+        };
+        modalEl.addEventListener('shown.bs.modal', modalEl._cropperShownHandler);
     }
 
     // Initialize after DOM ready and after admin-upload.js has run

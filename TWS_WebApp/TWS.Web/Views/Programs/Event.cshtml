@@ -1,0 +1,82 @@
+@model TWS.Web.ViewModels.EventViewModel
+@{
+	ViewData["Title"] = Model.Title;
+}
+
+<!-- Hero -->
+<section class="py-5 text-center text-white bg-transparent position-relative">
+	<div class="container hero-overlay hero-text p-5">
+		<h1 class="display-4 fw-bold">@Model.Title</h1>
+		<p class="lead fw-semibold py-3">@Model.Subtitle</p>
+		<p class="small text-light">
+			<icon name="calendar-event" size="16" color="text-light"></icon> @Model.Date.ToString("MMMM dd, yyyy") •
+			<icon name="geo-alt" size="16" color="text-light"></icon> @Model.Location
+		</p>
+	</div>
+</section>
+
+<!-- Main Content -->
+<section class="py-5 bg-white">
+	<div class="container">
+		<div class="row g-5">
+			<!-- Left Column -->
+			<div class="col-lg-8">
+				<img src="@Model.ImageUrl" class="img-fluid rounded shadow mb-4" alt="@Model.Title image" />
+
+				<h2>About the Event</h2>
+				<p>@Model.Description</p>
+
+				@if (!string.IsNullOrEmpty(Model.Agenda))
+				{
+					<h3 class="mt-4">Agenda</h3>
+					<p>@Model.Agenda</p>
+				}
+
+				@if (!string.IsNullOrEmpty(Model.Speakers))
+				{
+					<h3 class="mt-4">Speakers</h3>
+					<p>@Model.Speakers</p>
+				}
+			</div>
+
+			<!-- Right Column (Sidebar) -->
+			<div class="col-lg-4">
+				<div class="card shadow-sm sticky-top" style="top: 2rem;">
+					<div class="card-body">
+						<h5 class="card-title">Event Details</h5>
+						<p><strong>Date:</strong> @Model.Date.ToString("MMMM dd, yyyy")</p>
+						<p><strong>Time:</strong> @Model.Date.ToString("hh:mm tt")</p>
+						<p><strong>Location:</strong> @Model.Location</p>
+						<a href="@Model.RegistrationUrl" class="btn btn-primary btn-lg w-100 mb-2">Register Now</a>
+						<a href="/donate" class="btn btn-outline-secondary w-100">Support TWS</a>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+</section>
+
+<!-- Related Events -->
+<section class="py-5 bg-light">
+	<div class="container">
+		<h3 class="text-center mb-4">You Might Also Be Interested In</h3>
+		<div class="row g-4">
+			@foreach (var related in Model.RelatedEvents.Take(3))
+			{
+				<div class="col-md-4">
+					<div class="card shadow-sm h-100">
+						<img src="@related.ImageUrl" class="card-img-top" alt="@related.Title image" />
+						<div class="card-body">
+							<h5 class="card-title">@related.Title</h5>
+							<p class="card-text small text-muted">
+								@related.Date.ToString("MMMM dd, yyyy") • @related.Location
+							</p>
+							<p class="card-text">@related.Description.Substring(0, Math.Min(80, related.Description.Length))...</p>
+							<a href="@Url.Action("Event", "Programs", new { id = related.Id })" class="btn btn-outline-primary btn-sm">View Event</a>
+						</div>
+					</div>
+				</div>
+			}
+		</div>
+	</div>
+</section>

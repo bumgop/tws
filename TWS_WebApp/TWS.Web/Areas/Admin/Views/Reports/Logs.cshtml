@@ -1,0 +1,153 @@
+@model TWS.Web.Models.PaginatedList<TWS.Web.Models.AuditLog>
+@{
+    ViewData["Title"] = "Audit Logs";
+}
+<section class="py-5 text-center text-white bg-transparent position-relative">
+	<div class="container hero-overlay hero-text p-5">
+		<h1 class="fw-bold">Audit Logs</h1>
+	</div>
+</section>
+
+<section class="py-5 bg-light">
+	<div class="container">
+		<nav aria-label="breadcrumb">
+			<ol class="breadcrumb">
+				<li class="breadcrumb-item"><a asp-area="Admin" asp-controller="Home" asp-action="Index" target="_self">Admin Dashboard</a></li>
+				<li class="breadcrumb-item"><a asp-action="Index" target="_self">Reports</a></li>
+				<li class="breadcrumb-item active" aria-current="page">Audit Logs</li>
+			</ol>
+		</nav>
+		<div class="d-flex justify-content-between align-items-center my-3">
+			<button type="button" class="btn btn-success" data-bs-toggle="modal" data-bs-target="#reportModal">
+				Generate Report
+			</button>
+		</div>
+		<div class="card">
+			<div class="card-body">
+				<div class="table-responsive">
+					<table class="table table-striped">
+						<thead>
+							<tr>
+								<th>Timestamp</th>
+								<th>Action</th>
+								<th>User</th>
+								<th>Table</th>
+								<th>IP Address</th>
+								<th>Actions</th>
+							</tr>
+						</thead>
+						<tbody>
+							@foreach (var log in Model)
+							{
+								<tr>
+									<td>@log.TimestampUtc.ToString("yyyy-MM-dd HH:mm:ss")</td>
+									<td>@log.Action</td>
+									<td>@(log.Username ?? "Anonymous")</td>
+									<td>@log.TableName</td>
+									<td>@log.IpAddress</td>
+									<td>
+										<a asp-action="LogDetails" asp-route-id="@log.Id" class="btn btn-sm btn-outline-primary">Details</a>
+									</td>
+								</tr>
+							}
+						</tbody>
+					</table>
+				</div>
+
+				<!-- Pagination -->
+				<nav aria-label="Logs pagination" class="mt-4">
+					<div class="d-flex justify-content-between align-items-center">
+						<div class="text-muted">
+							Showing @((Model.PageIndex - 1) * Model.PageSize + 1) to @(Math.Min(Model.PageIndex * Model.PageSize, Model.TotalCount)) of @Model.TotalCount logs
+						</div>
+						<ul class="pagination mb-0">
+							<li class="page-item @(!Model.HasPreviousPage ? "disabled" : "")">
+								<a class="page-link" href="?page=@(Model.PageIndex - 1)&pageSize=@Model.PageSize">Previous</a>
+							</li>
+
+							@for (int i = Math.Max(1, Model.PageIndex - 2); i <= Math.Min(Model.TotalPages, Model.PageIndex + 2); i++)
+							{
+								<li class="page-item @(i == Model.PageIndex ? "active" : "")">
+									<a class="page-link" href="?page=@i&pageSize=@Model.PageSize">@i</a>
+								</li>
+							}
+
+							<li class="page-item @(!Model.HasNextPage ? "disabled" : "")">
+								<a class="page-link" href="?page=@(Model.PageIndex + 1)&pageSize=@Model.PageSize">Next</a>
+							</li>
+						</ul>
+					</div>
+				</nav>
+			</div>
+		</div>
+	</div>
+</section>
+
+<!-- Report Generation Modal -->
+<div class="modal fade" id="reportModal" tabindex="-1">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Generate Audit Log Report</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <form asp-action="GenerateReport" method="post">
+                <div class="modal-body">
+                    <div class="mb-3">
+                        <label for="fromDate" class="form-label">From Date</label>
+                        <input type="datetime-local" class="form-control" id="fromDate" name="fromDate" />
+                        <div class="form-text">Leave empty to include all logs from the beginning</div>
+                    </div>
+                    <div class="mb-3">
+                        <label for="toDate" class="form-label">To Date</label>
+                        <input type="datetime-local" class="form-control" id="toDate" name="toDate" />
+                        <div class="form-text">Leave empty to include all logs until now</div>
+                    </div>
+                    <div class="alert alert-info" id="dateRangeAlert" style="display: none;">
+                        <strong>Note:</strong> No date range selected - all logs will be included in the report.
+                    </div>
+                    <div class="mb-3">
+                        <label for="actions" class="form-label">Actions (comma-separated)</label>
+                        <input type="text" class="form-control" id="actions" name="actions" placeholder="e.g. LoginSuccess, LoginFailed" />
+                    </div>
+                    <div class="mb-3">
+                        <label for="username" class="form-label">Username</label>
+                        <input type="text" class="form-control" id="username" name="username" placeholder="Filter by username" />
+                    </div>
+                    <div class="mb-3">
+                        <label for="format" class="form-label">Format</label>
+                        <select class="form-select" id="format" name="format">
+                            <option value="csv">CSV</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                    <button type="submit" class="btn btn-primary">Generate Report</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        const fromDate = document.getElementById('fromDate');
+        const toDate = document.getElementById('toDate');
+        const alert = document.getElementById('dateRangeAlert');
+        
+        function checkDateRange() {
+            if (!fromDate.value && !toDate.value) {
+                alert.style.display = 'block';
+            } else {
+                alert.style.display = 'none';
+            }
+        }
+        
+        fromDate.addEventListener('input', checkDateRange);
+        toDate.addEventListener('input', checkDateRange);
+        
+        // Check initially
+        checkDateRange();
+    });
+</script>

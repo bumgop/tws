@@ -1,3 +1,4 @@
+@using TWS.Web.Helpers
 @model TWS.Web.Areas.Admin.ViewModels.StoryViewModel
 
 
@@ -14,7 +15,7 @@
 				<div id="editor-container" class="bg-white border-1" style="height: 670px">
 					@if (Model?.FullText != null)
 					{
-						@Html.Raw(Model.FullText)
+						@Html.SanitizedRaw(Model?.FullText ?? "")
 					}				
 				</div>
 				<span asp-validation-for="FullText" class="text-danger"></span>

@@ -1,0 +1,86 @@
+@{
+    ViewData["Title"] = "Generate Reports";
+}
+
+<section class="py-5 text-center text-white bg-transparent position-relative">
+	<div class="container hero-overlay hero-text p-5">
+		<h1 class="fw-bold">Generate Reports</h1>
+	</div>
+</section>
+
+
+<section class="py-5 bg-light">
+	<div class="container">
+		<nav aria-label="breadcrumb">
+			<ol class="breadcrumb">
+				<li class="breadcrumb-item"><a asp-area="Admin" asp-controller="Home" asp-action="Index" target="_self">Admin Dashboard</a></li>
+				<li class="breadcrumb-item active" aria-current="page">Reports</li>
+			</ol>
+		</nav>
+		<div class="row">
+			<div class="col-md-6">
+				<div class="card">
+					<div class="card-header">
+						<h5>Story Reports</h5>
+					</div>
+					<div class="card-body">
+						<p>Generate reports related to stories and content.</p>
+						<button class="btn btn-primary" disabled>Coming Soon</button>
+					</div>
+				</div>
+			</div>
+        
+			<div class="col-md-6">
+				<div class="card">
+					<div class="card-header">
+						<h5>Broadcast Reports</h5>
+					</div>
+					<div class="card-body">
+						<p>Generate reports related to broadcasts and scheduling.</p>
+						<button class="btn btn-primary" disabled>Coming Soon</button>
+					</div>
+				</div>
+			</div>
+		</div>
+
+		<div class="row mt-4">
+			<div class="col-md-6">
+				<div class="card">
+					<div class="card-header">
+						<h5>Analytics Reports</h5>
+					</div>
+					<div class="card-body">
+						<p>Generate analytics and usage reports.</p>
+						<button class="btn btn-primary" disabled>Coming Soon</button>
+					</div>
+				</div>
+			</div>
+        
+			<div class="col-md-6">
+				<div class="card">
+					<div class="card-header">
+						<h5>Custom Reports</h5>
+					</div>
+					<div class="card-body">
+						<p>Create custom reports with specific parameters.</p>
+						<button class="btn btn-primary" disabled>Coming Soon</button>
+					</div>
+				</div>
+			</div>
+		</div>
+
+		<div class="row mt-4">
+			<div class="col-md-12">
+				<div class="card">
+					<div class="card-header">
+						<h5>Audit Logs</h5>
+					</div>
+					<div class="card-body">
+						<p>View system audit logs and user activity.</p>
+						<a asp-action="Logs" class="btn btn-primary">View Logs</a>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+</section>

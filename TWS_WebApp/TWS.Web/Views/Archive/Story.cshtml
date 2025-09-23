@@ -1,3 +1,4 @@
+@using TWS.Web.Helpers
 @model TWS.Web.Models.Story
 @{
     ViewData["Title"] = "Story";
@@ -32,7 +33,7 @@
 			<div class="mb-4">
 				<h5 class="fw-bold">Listen to this story</h5>
 				<audio controls class="w-100">
-					<source src="Model.AudioUrl" type="audio/mpeg" />
+					<source src="@Model.AudioUrl" type="audio/mpeg" />
 					<source src="" type="audio/mpeg" />
 					Your browser does not support the audio element.
 				</audio>
@@ -40,7 +41,7 @@
 
 			<div class="story-body">
 				<p>
-					@Html.Raw(Model.FullText)
+					@Html.SanitizedRaw(Model.FullText)
 				</p>
 			</div>
 

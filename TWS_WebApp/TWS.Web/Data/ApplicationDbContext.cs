@@ -1,20 +1,29 @@
 using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.EntityFrameworkCore.ChangeTracking;
+using System.Text.Json;
 using TWS.Web.Models;
 
 namespace TWS.Web.Data
 {
     public class ApplicationDbContext : IdentityDbContext<ApplicationUser>
     {
-        public ApplicationDbContext(DbContextOptions<ApplicationDbContext> options) : base(options) { }
+        private readonly IHttpContextAccessor _httpContextAccessor;
         public DbSet<Story> Stories { get; set; }
         public DbSet<Broadcast> Broadcasts { get; set; }
         public DbSet<Theme> Themes { get; set; }
         public DbSet<Series> Series { get; set; }
-
+        public ApplicationDbContext(DbContextOptions<ApplicationDbContext> options, IHttpContextAccessor httpContextAccessor) : base(options)
+        {
+            _httpContextAccessor = httpContextAccessor;
+        }
+        public DbSet<AuditLog> AuditLogs { get; set; }
+    public DbSet<ScheduledBroadcast> ScheduledBroadcasts { get; set; }
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
-            base.OnModelCreating(modelBuilder);
+
+            modelBuilder.Entity<AuditLog>().HasIndex(a => a.TimestampUtc);
+            modelBuilder.Entity<AuditLog>().HasIndex(a => a.UserId);
 
             modelBuilder.Entity<Story>()
                 .HasMany(s => s.Themes)
@@ -39,6 +48,107 @@ namespace TWS.Web.Data
             modelBuilder.Entity<Theme>()
                 .HasIndex(t => new { t.Name, t.Type })
                 .IsUnique();
+
+            base.OnModelCreating(modelBuilder);
+
+        }
+
+        public override async Task<int> SaveChangesAsync(CancellationToken cancellationToken = default)
+        {
+            ChangeTracker.DetectChanges();
+            var auditEntries = new List<AuditEntry>();
+
+            foreach (var entry in ChangeTracker.Entries().Where(e => e.State == EntityState.Added || e.State == EntityState.Modified || e.State == EntityState.Deleted))
+            {
+                if (entry.Entity is AuditLog)
+                {
+                    continue;
+                }
+
+                var auditEntry = new AuditEntry(entry)
+                {
+                    TableName = entry.Metadata.GetTableName(),
+                    Action = entry.State.ToString()
+                };
+
+                foreach (var prop in entry.Properties.Where(p => p.Metadata.IsPrimaryKey()))
+                {
+                    auditEntry.KeyValues[prop.Metadata.Name] = prop.CurrentValue;
+                }
+
+                foreach (var prop in entry.Properties)
+                {
+                    string propName = prop.Metadata.Name;
+                    switch (entry.State)
+                    {
+                        case EntityState.Added:
+                            auditEntry.NewValues[propName] = prop.CurrentValue;
+                            break;
+                        case EntityState.Deleted:
+                            auditEntry.OldValues[propName] = prop.OriginalValue;
+                            break;
+                        case EntityState.Modified:
+                            if (prop.IsModified)
+                            {
+                                auditEntry.OldValues[propName] = prop.OriginalValue;
+                                auditEntry.NewValues[propName] = prop.CurrentValue;
+                            }
+                            break;
+                    }
+                }
+                auditEntries.Add(auditEntry);
+            }
+
+            var result = await base.SaveChangesAsync(cancellationToken);
+
+            if (auditEntries.Any())
+            {
+                var ctx = _httpContextAccessor.HttpContext;
+                var userId = ctx?.User?.FindFirst(System.Security.Claims.ClaimTypes.NameIdentifier)?.Value;
+                var username = ctx?.User?.Identity?.Name;
+                var ip = ctx?.Connection?.RemoteIpAddress?.ToString();
+                var ua = ctx?.Request?.Headers["User-Agent"].ToString();
+                var correlation = ctx?.TraceIdentifier;
+
+                foreach (var a in auditEntries)
+                {
+                    var audit = new AuditLog
+                    {
+                        Action = a.Action,
+                        TableName = a.TableName ?? string.Empty,
+                        KeyValues = JsonSerializer.Serialize(a.KeyValues),
+                        OldValues = a.OldValues.Count > 0 ? JsonSerializer.Serialize(a.OldValues) : null,
+                        NewValues = a.NewValues.Count > 0 ? JsonSerializer.Serialize(a.NewValues) : null,
+                        Details = null,
+                        TimestampUtc = DateTime.UtcNow,
+                        IpAddress = ip,
+                        UserAgent = ua,
+                        CorrelationId = correlation,
+                        UserId = userId,
+                        Username = username
+                    };
+
+                    AuditLogs.Add(audit);
+                }
+
+                await base.SaveChangesAsync(cancellationToken);
+            }
+            return result;
+        }
+
+
+        private class AuditEntry
+        {
+            public AuditEntry(EntityEntry entry)
+            {
+                Entry = entry;
+            }
+            public EntityEntry Entry { get; }
+            public string? TableName { get; set; }
+            public string? Action { get; set; }
+            public Dictionary<string, object?> KeyValues { get; } = new();
+            public Dictionary<string, object?> OldValues { get; } = new();
+            public Dictionary<string, object?> NewValues { get; } = new();
 
         }
     }

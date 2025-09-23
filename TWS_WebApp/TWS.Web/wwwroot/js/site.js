@@ -1,14 +1,15 @@
 ﻿document.addEventListener("DOMContentLoaded", function () {
-    const themeList = document.querySelector(".theme-list");
+    const themeLists = document.querySelectorAll(".theme-list");
     const selectedThemes = document.getElementById("selectedThemes");
     const searchBox = document.getElementById("themeSearch");
     const errorDiv = document.getElementById("themeError");
 
     // Only run if we're on a page with theme selection (Create/Edit Story)
-    if (!themeList || !selectedThemes) return;
+    if (!themeLists.length || !selectedThemes) return;
 
-    // ✅ Handle checkbox toggle
-    themeList.addEventListener("change", function (e) {
+    // ✅ Handle checkbox toggle for all theme lists
+    themeLists.forEach(themeList => {
+        themeList.addEventListener("change", function (e) {
         if (e.target.classList.contains("theme-checkbox")) {
             const id = e.target.value;
             const name = e.target.nextElementSibling.innerText;
@@ -25,6 +26,7 @@
                 selectedThemes.querySelector(`[data-id="${id}"]`)?.remove();
             }
         }
+        });
     });
 
     // ✅ Handle badge remove click

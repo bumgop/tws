@@ -3,99 +3,113 @@
 	ViewData["Title"] = "Manage Stories";
 }
 
-<div class="container py-4">
-
-	<div id="stories-section">
-		<h2>Stories</h2>
-
-		<a href="@Url.Action("Create", "Stories", new { area = "Admin" })" class="btn btn-primary">
-			<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-plus-lg" viewBox="0 0 16 16">
-				<path fill-rule="evenodd" d="M8 2a.5.5 0 0 1 .5.5v5h5a.5.5 0 0 1 0 1h-5v5a.5.5 0 0 1-1 0v-5h-5a.5.5 0 0 1 0-1h5v-5A.5.5 0 0 1 8 2" />
-			</svg>
-			Add New Story
-		</a>
-
-		<a href="/Admin/Broadcasts/Schedule" class="btn btn-success">Schedule Broadcast</a>
-
-		@await Html.PartialAsync("_StoriesTable", Model.Stories)
-		
-		<!-- Stories Pagination -->
-		<nav>
-			<ul class="pagination justify-content-center">
-				<li class="page-item @(!Model.Stories.HasPreviousPage ? "disabled" : "")">
-					<a class="page-link" href="@Url.Action("Index", new { page = Model.Stories.PageIndex - 1, themePage = Model.Themes.PageIndex, seriesPage = Model.Series.PageIndex })">Previous</a>
-				</li>
-				@for (int i = 1; i <= Model.Stories.TotalPages; i++)
-				{
-					<li class="page-item @(i == Model.Stories.PageIndex ? "active" : "")">
-						<a class="page-link" href="@Url.Action("Index", new { page = i, themePage = Model.Themes.PageIndex, seriesPage = Model.Series.PageIndex })">@i</a>
-					</li>
-				}
-				<li class="page-item @(!Model.Stories.HasNextPage ? "disabled" : "")">
-					<a class="page-link" href="@Url.Action("Index", new { page = Model.Stories.PageIndex + 1, themePage = Model.Themes.PageIndex, seriesPage = Model.Series.PageIndex })">Next</a>
-				</li>
-			</ul>
-		</nav>
+<section class="py-5 text-center text-white bg-transparent position-relative">
+	<div class="container hero-overlay hero-text p-5">
+		<h1 class="fw-bold">Manage Content</h1>
 	</div>
+</section>
 
-	<hr />
-
-	<div id="themes-section">
-		<h2>Themes</h2>
-		@await Html.PartialAsync("_ThemesTable", Model.Themes)
-		
-		<!-- Themes Pagination -->
-		<nav>
-			<ul class="pagination justify-content-center">
-				<li class="page-item @(!Model.Themes.HasPreviousPage ? "disabled" : "")">
-					<a class="page-link" href="@Url.Action("Index", new { page = Model.Stories.PageIndex, themePage = Model.Themes.PageIndex - 1, seriesPage = Model.Series.PageIndex })">Previous</a>
-				</li>
-				@for (int i = 1; i <= Model.Themes.TotalPages; i++)
-				{
-					<li class="page-item @(i == Model.Themes.PageIndex ? "active" : "")">
-						<a class="page-link" href="@Url.Action("Index", new { page = Model.Stories.PageIndex, themePage = i, seriesPage = Model.Series.PageIndex })">@i</a>
-					</li>
-				}
-				<li class="page-item @(!Model.Themes.HasNextPage ? "disabled" : "")">
-					<a class="page-link" href="@Url.Action("Index", new { page = Model.Stories.PageIndex, themePage = Model.Themes.PageIndex + 1, seriesPage = Model.Series.PageIndex })">Next</a>
-				</li>
-			</ul>
+<section class="py-5 bg-light">
+	<div class="container">
+		<nav aria-label="breadcrumb">
+		<ol class="breadcrumb">
+			<li class="breadcrumb-item"><a asp-area="Admin" asp-controller="Home" asp-action="Index" target="_self">Admin Dashboard</a></li>
+			<li class="breadcrumb-item active" aria-current="page">Manage Content</li>
+		</ol>
 		</nav>
 
-		<button class="btn btn-sm btn-primary mt-2" data-bs-toggle="modal" data-bs-target="#newThemeModal">
-			+ Add Theme
-		</button>
-	</div>
+		<div id="stories-section">
+			<h2>Stories</h2>
 
-	<hr />
+			<div class="my-3">
 
-	<div id="series-section">
-		<h2>Series</h2>
-		@await Html.PartialAsync("_SeriesTable", Model.Series)
+				<a href="@Url.Action("Create", "Stories", new { area = "Admin" })" class="btn btn-primary">
+					Add New Story
+				</a>
+
+				<a href="/Admin/Broadcasts/Schedule" class="btn btn-success">Schedule Broadcast</a>
+			</div>
+				
+			@await Html.PartialAsync("_StoriesTable", Model.Stories)
 		
-		<!-- Series Pagination -->
-		<nav>
-			<ul class="pagination justify-content-center">
-				<li class="page-item @(!Model.Series.HasPreviousPage ? "disabled" : "")">
-					<a class="page-link" href="@Url.Action("Index", new { page = Model.Stories.PageIndex, themePage = Model.Themes.PageIndex, seriesPage = Model.Series.PageIndex - 1 })">Previous</a>
-				</li>
-				@for (int i = 1; i <= Model.Series.TotalPages; i++)
-				{
-					<li class="page-item @(i == Model.Series.PageIndex ? "active" : "")">
-						<a class="page-link" href="@Url.Action("Index", new { page = Model.Stories.PageIndex, themePage = Model.Themes.PageIndex, seriesPage = i })">@i</a>
+			<!-- Stories Pagination -->
+			<nav>
+				<ul class="pagination justify-content-center">
+					<li class="page-item @(!Model.Stories.HasPreviousPage ? "disabled" : "")">
+						<a class="page-link" href="@Url.Action("Index", new { page = Model.Stories.PageIndex - 1, themePage = Model.Themes.PageIndex, seriesPage = Model.Series.PageIndex })">Previous</a>
 					</li>
-				}
-				<li class="page-item @(!Model.Series.HasNextPage ? "disabled" : "")">
-					<a class="page-link" href="@Url.Action("Index", new { page = Model.Stories.PageIndex, themePage = Model.Themes.PageIndex, seriesPage = Model.Series.PageIndex + 1 })">Next</a>
-				</li>
-			</ul>
-		</nav>
+					@for (int i = 1; i <= Model.Stories.TotalPages; i++)
+					{
+						<li class="page-item @(i == Model.Stories.PageIndex ? "active" : "")">
+							<a class="page-link" href="@Url.Action("Index", new { page = i, themePage = Model.Themes.PageIndex, seriesPage = Model.Series.PageIndex })">@i</a>
+						</li>
+					}
+					<li class="page-item @(!Model.Stories.HasNextPage ? "disabled" : "")">
+						<a class="page-link" href="@Url.Action("Index", new { page = Model.Stories.PageIndex + 1, themePage = Model.Themes.PageIndex, seriesPage = Model.Series.PageIndex })">Next</a>
+					</li>
+				</ul>
+			</nav>
+		</div>
 
-		<button class="btn btn-sm btn-primary mt-2" data-bs-toggle="modal" data-bs-target="#newSeriesModal">
-			+ Add Series
-		</button>
+		<hr />
+
+		<div id="themes-section">
+			<h2>Themes</h2>
+			@await Html.PartialAsync("_ThemesTable", Model.Themes)
+		
+			<!-- Themes Pagination -->
+			<nav>
+				<ul class="pagination justify-content-center">
+					<li class="page-item @(!Model.Themes.HasPreviousPage ? "disabled" : "")">
+						<a class="page-link" href="@Url.Action("Index", new { page = Model.Stories.PageIndex, themePage = Model.Themes.PageIndex - 1, seriesPage = Model.Series.PageIndex })">Previous</a>
+					</li>
+					@for (int i = 1; i <= Model.Themes.TotalPages; i++)
+					{
+						<li class="page-item @(i == Model.Themes.PageIndex ? "active" : "")">
+							<a class="page-link" href="@Url.Action("Index", new { page = Model.Stories.PageIndex, themePage = i, seriesPage = Model.Series.PageIndex })">@i</a>
+						</li>
+					}
+					<li class="page-item @(!Model.Themes.HasNextPage ? "disabled" : "")">
+						<a class="page-link" href="@Url.Action("Index", new { page = Model.Stories.PageIndex, themePage = Model.Themes.PageIndex + 1, seriesPage = Model.Series.PageIndex })">Next</a>
+					</li>
+				</ul>
+			</nav>
+
+			<button class="btn btn-sm btn-primary mt-2" data-bs-toggle="modal" data-bs-target="#newThemeModal">
+				+ Add Theme
+			</button>
+		</div>
+
+		<hr />
+
+		<div id="series-section">
+			<h2>Series</h2>
+			@await Html.PartialAsync("_SeriesTable", Model.Series)
+		
+			<!-- Series Pagination -->
+			<nav>
+				<ul class="pagination justify-content-center">
+					<li class="page-item @(!Model.Series.HasPreviousPage ? "disabled" : "")">
+						<a class="page-link" href="@Url.Action("Index", new { page = Model.Stories.PageIndex, themePage = Model.Themes.PageIndex, seriesPage = Model.Series.PageIndex - 1 })">Previous</a>
+					</li>
+					@for (int i = 1; i <= Model.Series.TotalPages; i++)
+					{
+						<li class="page-item @(i == Model.Series.PageIndex ? "active" : "")">
+							<a class="page-link" href="@Url.Action("Index", new { page = Model.Stories.PageIndex, themePage = Model.Themes.PageIndex, seriesPage = i })">@i</a>
+						</li>
+					}
+					<li class="page-item @(!Model.Series.HasNextPage ? "disabled" : "")">
+						<a class="page-link" href="@Url.Action("Index", new { page = Model.Stories.PageIndex, themePage = Model.Themes.PageIndex, seriesPage = Model.Series.PageIndex + 1 })">Next</a>
+					</li>
+				</ul>
+			</nav>
+
+			<button class="btn btn-sm btn-primary mt-2" data-bs-toggle="modal" data-bs-target="#newSeriesModal">
+				+ Add Series
+			</button>
+		</div>
 	</div>
-</div>
+</section>
 
 @section Scripts {
     <script src="~/js/admin-dashboard.js"></script>

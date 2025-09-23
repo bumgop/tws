@@ -27,6 +27,27 @@ document.addEventListener('DOMContentLoaded', () => {
             if (response.ok) {
                 const html = await response.text();
                 
+                // Set title based on URL path
+                const path = new URL(url).pathname.toLowerCase();
+                if (path === '/' || path.includes('/home')) {
+                    document.title = 'Home Page - This Week\'s Story';
+                } else if (path.includes('/archive/story/')) {
+                    // For individual stories, we'll need to extract from content
+                    const parser = new DOMParser();
+                    const doc = parser.parseFromString(html, 'text/html');
+                    const h1 = doc.querySelector('h1');
+                    const storyTitle = h1 ? h1.textContent : 'Story';
+                    document.title = `${storyTitle} - This Week\'s Story`;
+                } else if (path.includes('/archive')) {
+                    document.title = 'Archive - This Week\'s Story';
+                } else if (path.includes('/donate')) {
+                    document.title = 'Donations - This Week\'s Story';
+                } else if (path.includes('/privacy')) {
+                    document.title = 'Privacy - This Week\'s Story';
+                } else {
+                    document.title = 'This Week\'s Story';
+                }
+                
                 // For AJAX requests, we get partial content
                 const currentMain = document.querySelector('#main-content main');
                 if (currentMain) {
@@ -55,10 +76,7 @@ document.addEventListener('DOMContentLoaded', () => {
                     }
                 }
 
-                // Update title
-                const urlParts = url.split('/');
-                const controller = urlParts[urlParts.length - 2] || 'Home';
-                document.title = `${controller} - This Week's Story`;
+
                 
                 // Update URL
                 if (pushState) {
@@ -71,6 +89,23 @@ document.addEventListener('DOMContentLoaded', () => {
                 // Re-initialize Every.org button if on Donate page
                 if (url.toLowerCase().includes('/donate')) {
                     createEveryOrgButton();
+                }
+                
+                // Re-initialize Archive filters if on Archive page
+                if (url.toLowerCase().includes('/archive')) {
+                    // Load the archive filters script if not already loaded
+                    if (typeof initializeArchiveFilters === 'undefined') {
+                        const script = document.createElement('script');
+                        script.src = '/js/archive-filters.js';
+                        script.onload = () => {
+                            if (typeof initializeArchiveFilters === 'function') {
+                                initializeArchiveFilters();
+                            }
+                        };
+                        document.head.appendChild(script);
+                    } else {
+                        initializeArchiveFilters();
+                    }
                 }
             }
         } catch (error) {

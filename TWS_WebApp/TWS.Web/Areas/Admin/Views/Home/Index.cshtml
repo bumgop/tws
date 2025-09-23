@@ -2,13 +2,106 @@
 	ViewData["Title"] = "Admin Dashboard";
 }
 
-<div class="container py-4">
-	<h1>Admin Dashboard</h1>
-	<p class="lead">Welcome to the content management system.</p>
-
-	<div class="list-group">
-		<a href="@Url.Action("Index", "Stories", new { area = "Admin" })" class="list-group-item list-group-item-action">
-			Manage Stories
-		</a>
+<section class="py-5 text-center text-white bg-transparent position-relative">
+	<div class="container hero-overlay hero-text p-5">
+		<h1 class="fw-bold">Admin Dashboard</h1>
+		<p class="lead fw-semibold py-3">Welcome to the content management system. Manage stories, broadcasts, reports, and more.</p>
 	</div>
-</div>
+</section>
+
+<section class="py-5 bg-light">
+	<div class="container">
+		<div class="row mb-5">
+			<div class="alert alert-info d-inline-block mt-3 shadow-sm">
+				<strong>Next Broadcast:</strong> @(ViewBag.NextBroadcastDate ?? "No broadcast scheduled")
+				@if (ViewBag.NextBroadcastTitle != null)
+				{
+					<span class="ms-2">(<em>@ViewBag.NextBroadcastTitle</em>)</span>
+				}
+			</div>
+		</div>
+
+		<!-- Action Cards Row -->
+		<div class="row my-5 g-4">
+			<div class="col-md-6 col-lg-3">
+				<a href="@Url.Action("Index", "Stories", new { area = "Admin" })" class="text-decoration-none">
+					<div class="card h-100 shadow-sm text-center hover-shadow">
+						<div class="card-body">
+							<icon name="journal-text" size="40" color="text-primary"></icon>
+							<h5 class="card-title mt-2">Manage Content</h5>
+							<p class="card-text text-muted small">Create, edit, and delete stories, series, and themes.</p>
+						</div>
+					</div>
+				</a>
+			</div>
+			<div class="col-md-6 col-lg-3">
+				<a href="@Url.Action("Index", "Broadcasts", new { area = "Admin" })" class="text-decoration-none">
+					<div class="card h-100 shadow-sm text-center hover-shadow">
+						<div class="card-body">
+							<icon name="globe-americas" size="40" color="text-primary"></icon>
+							<h5 class="card-title mt-2">Manage Broadcasts</h5>
+							<p class="card-text text-muted small">Schedule new broadcasts or set up repeats for stories.</p>
+						</div>
+					</div>
+				</a>
+			</div>
+			<div class="col-md-6 col-lg-3">
+				<a href="@Url.Action("Index", "Reports", new { area = "Admin" })" class="text-decoration-none">
+					<div class="card h-100 shadow-sm text-center hover-shadow">
+						<div class="card-body">
+							<icon name="bar-chart" size="40" color="text-primary"></icon>
+							<h5 class="card-title mt-2">Reports</h5>
+							<p class="card-text text-muted small">Generate reports on broadcasts, engagement, and donations.</p>
+						</div>
+					</div>
+				</a>
+			</div>
+			<div class="col-md-6 col-lg-3">
+				<a href="@Url.Action("Index", "Guide", new { area = "Admin" })" class="text-decoration-none">
+					<div class="card h-100 shadow-sm text-center hover-shadow">
+						<div class="card-body">
+							<icon name="info-circle" size="40" color="text-primary"></icon>
+							<h5 class="card-title mt-2">Admin Guide</h5>
+							<p class="card-text text-muted small">Documentation for using the Content Management System.</p>
+						</div>
+					</div>
+				</a>
+			</div>
+			<div class="col-md-6 col-lg-3">
+				<a href="@Url.Action("Index", "Users", new { area = "Admin" })" class="text-decoration-none">
+					<div class="card h-100 shadow-sm text-center hover-shadow">
+						<div class="card-body">
+							<icon name="person-gear" size="40" color="text-primary"></icon>
+							<h5 class="card-title mt-2">User Management</h5>
+							<p class="card-text text-muted small">Manage user accounts and login information.</p>
+						</div>
+					</div>
+				</a>
+			</div>
+		</div>
+				<!-- Quick Stats Row -->
+		<div class="row my-5 g-4">
+			<div class="col-md-4">
+				<div class="text-center">
+					<icon name="book" size="48" color="text-primary"></icon>
+					<h5 class="card-title mt-2">Stories</h5>
+					<p class="display-6 fw-bold mb-0">@ViewBag.StoryCount</p>
+				</div>
+			</div>
+			<div class="col-md-4">
+				<div class="text-center">
+					<icon name="broadcast" size="48" color="text-primary"></icon>
+					<h5 class="card-title mt-2">Broadcasts</h5>
+					<p class="display-6 fw-bold mb-0">@ViewBag.BroadcastCount</p>
+				</div>
+			</div>
+			<div class="col-md-4">
+				<div class="text-center">
+					<icon name="people" size="48" color="text-primary"></icon>
+					<h5 class="card-title mt-2">Visitors</h5>
+					<p class="display-6 fw-bold mb-0">@ViewBag.VisitorCount</p>
+				</div>
+			</div>
+		</div>
+	</div>
+</section>

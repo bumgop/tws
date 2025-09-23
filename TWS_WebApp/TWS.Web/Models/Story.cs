@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.ComponentModel.DataAnnotations;
 
 namespace TWS.Web.Models
 {
@@ -7,6 +8,8 @@ namespace TWS.Web.Models
     {
         // Story properties
         public int Id { get; set; }
+        [Required]
+        [StringLength(200)]
         public string Title { get; set; } = string.Empty;
         public DateTime PublishDate { get; set; }
         public string Synopsis { get; set; } = string.Empty;

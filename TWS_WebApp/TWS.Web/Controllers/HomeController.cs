@@ -45,12 +45,12 @@ namespace TWS.Web.Controllers
                                s.Id != latestStory.Id && 
                                broadcastStoryIds.Contains(s.Id))
                         .OrderBy(s => s.SeriesOrder)
-                        .Take(3)
+                        .Take(6)
                         .ToListAsync();
                 }
 
                 // If we need more stories, find by shared themes (only from broadcast stories)
-                if (relatedStories.Count < 3)
+                if (relatedStories.Count < 6)
                 {
                     var latestThemeIds = latestStory.Themes.Select(t => t.ThemeId).ToList();
                     var additionalStories = await _context.Stories
@@ -73,7 +73,7 @@ namespace TWS.Web.Controllers
                         .ThenByDescending(x => x.SharedTimePeriodThemes)
                         .ThenByDescending(x => x.SharedGeneralThemes)
                         .ThenByDescending(x => x.Story.PublishDate)
-                        .Take(3 - relatedStories.Count)
+                        .Take(6 - relatedStories.Count)
                         .Select(x => x.Story)
                         .ToList();
 
@@ -92,13 +92,18 @@ namespace TWS.Web.Controllers
             return View(model);
         }
 
-        public IActionResult Privacy()
+        public IActionResult AboutUs()
         {
             if (Request.Headers["X-Requested-With"] == "XMLHttpRequest")
                 return PartialView();
             return View();
         }
-
+        public IActionResult Programs()
+        {
+            if (Request.Headers["X-Requested-With"] == "XMLHttpRequest")
+                return PartialView();
+            return View();
+        }
         public IActionResult Donations()
         {
             if (Request.Headers["X-Requested-With"] == "XMLHttpRequest")
