@@ -27,7 +27,7 @@
 ## Domain Model Class Diagram
 
 ```mermaid
-class Diagram
+classDiagram
     class Story {
         +int Id
         +string Title
@@ -104,11 +104,12 @@ class Diagram
         +string CorrelationId
     }
 
-    Story ||--o{ Theme : "many-to-many"
-    Story ||--o{ Broadcast : "one-to-many"
-    Story }o--|| Series : "many-to-one"
-    Story ||--o| ScheduledBroadcast : "one-to-one"
-    Theme ||--|| ThemeType : "uses"
+    %% Relationships (UML style)
+    Story "1" -- "*" Theme : has
+    Story "1" -- "*" Broadcast : has
+    Story "*" -- "1" Series : belongs to
+    Story "1" -- "1" ScheduledBroadcast : schedules
+    Theme "*" -- "1" ThemeType : categorizes
 ```
 
 ## Service Layer Architecture
