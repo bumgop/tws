@@ -27,7 +27,7 @@
 ## Domain Model Class Diagram
 
 ```mermaid
-classDiagram
+class Diagram
     class Story {
         +int Id
         +string Title
