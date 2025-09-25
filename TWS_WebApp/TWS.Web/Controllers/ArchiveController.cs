@@ -1,4 +1,5 @@
 using System.Diagnostics;
+using System.Text.RegularExpressions;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using TWS.Web.Data;
@@ -27,10 +28,14 @@ namespace TWS.Web.Controllers
             // Apply search filter using FTS5
             if (!string.IsNullOrEmpty(query))
             {
-                var searchResults = await _context.Database.SqlQueryRaw<int>(
-                    "SELECT rowid FROM StoriesFTS WHERE StoriesFTS MATCH {0}", query)
-                    .ToListAsync();
-                broadcastQuery = broadcastQuery.Where(b => searchResults.Contains(b.Story.Id));
+                var sanitizedQuery = SanitizeFtsQuery(query);
+                if (!string.IsNullOrWhiteSpace(sanitizedQuery))
+                {
+                    var searchResults = await _context.Database.SqlQueryRaw<int>(
+                        "SELECT rowid FROM StoriesFTS WHERE StoriesFTS MATCH {0}", sanitizedQuery)
+                        .ToListAsync();
+                    broadcastQuery = broadcastQuery.Where(b => searchResults.Contains(b.Story.Id));
+                }
             }
 
             // Apply theme filters
@@ -96,6 +101,20 @@ namespace TWS.Web.Controllers
             if (Request.Headers["X-Requested-With"] == "XMLHttpRequest")
                 return PartialView(story);
             return View(story);
+        }
+
+        private static string SanitizeFtsQuery(string query)
+        {
+            if (string.IsNullOrWhiteSpace(query))
+                return string.Empty;
+
+            // Remove or escape FTS5 special characters that cause syntax errors
+            var sanitized = Regex.Replace(query.Trim(), @"[""'.*+\-(){}\[\]^~:;,!?&|<>=@#$%\\/]", " ")
+                .Trim()
+                .Replace("  ", " "); // Remove double spaces
+
+            // Return empty if only whitespace remains
+            return string.IsNullOrWhiteSpace(sanitized) ? string.Empty : sanitized;
         }
 
         [ResponseCache(Duration = 0, Location = ResponseCacheLocation.None, NoStore = true)]

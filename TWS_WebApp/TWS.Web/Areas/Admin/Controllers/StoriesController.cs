@@ -5,6 +5,7 @@ using Microsoft.EntityFrameworkCore;
 using TWS.Web.Areas.Admin.ViewModels;
 using TWS.Web.Data;
 using TWS.Web.Models;
+using TWS.Web.Services;
 
 namespace TWS.Web.Areas.Admin.Controllers
 {
@@ -13,10 +14,12 @@ namespace TWS.Web.Areas.Admin.Controllers
     public class StoriesController : Controller
     {
         private readonly ApplicationDbContext _context;
+        private readonly IHtmlSanitizerService _sanitizer;
 
-        public StoriesController(ApplicationDbContext context)
+        public StoriesController(ApplicationDbContext context, IHtmlSanitizerService sanitizer)
         {
             _context = context;
+            _sanitizer = sanitizer;
         }
 
         public async Task<IActionResult> Index(int page = 1, int themePage = 1, int seriesPage = 1, int pageSize = 20)
@@ -65,12 +68,12 @@ namespace TWS.Web.Areas.Admin.Controllers
             {
                 var story = new Story
                 {
-                    Title = vm.Title,
+                    Title = _sanitizer.Sanitize(vm.Title ?? ""),
                     PublishDate = vm.PublishDate,
-                    Synopsis = vm.Synopsis,
+                    Synopsis = _sanitizer.Sanitize(vm.Synopsis ?? ""),
                     ImageUrl = vm.ImageUrl,
                     AudioUrl = vm.AudioUrl,
-                    FullText = vm.FullText,
+                    FullText = _sanitizer.Sanitize(vm.FullText ?? ""),
                     SeriesId = vm.SeriesId,
                     SeriesOrder = vm.SeriesOrder,
                     IsSeriesFinale = vm.IsSeriesFinale
@@ -146,12 +149,12 @@ namespace TWS.Web.Areas.Admin.Controllers
                 if (story == null) return NotFound();
 
                 // Update scalar properties
-                story.Title = vm.Title;
+                story.Title = _sanitizer.Sanitize(vm.Title ?? "");
                 story.PublishDate = vm.PublishDate;
-                story.Synopsis = vm.Synopsis;
+                story.Synopsis = _sanitizer.Sanitize(vm.Synopsis ?? "");
                 story.ImageUrl = vm.ImageUrl;
                 story.AudioUrl = vm.AudioUrl;
-                story.FullText = vm.FullText;
+                story.FullText = _sanitizer.Sanitize(vm.FullText ?? "");
                 story.SeriesId = vm.SeriesId;
                 story.SeriesOrder = vm.SeriesOrder;
                 story.IsSeriesFinale = vm.IsSeriesFinale;
@@ -183,7 +186,15 @@ namespace TWS.Web.Areas.Admin.Controllers
             {
                 return NotFound();
             }
-            return View(story);
+            
+            var vm = new StoryViewModel
+            {
+                Id = story.Id,
+                Title = story.Title,
+                PublishDate = story.PublishDate
+            };
+            
+            return View(vm);
         }
 
         [HttpPost, ActionName("Delete")]

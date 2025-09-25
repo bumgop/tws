@@ -4,6 +4,7 @@ using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.EntityFrameworkCore;
 using TWS.Web.Data;
 using TWS.Web.Models;
+using TWS.Web.Services;
 namespace TWS.Web.Areas.Admin.Controllers
 {
     [Area("Admin")]
@@ -11,10 +12,12 @@ namespace TWS.Web.Areas.Admin.Controllers
     public class SeriesController : Controller
     {
         private readonly ApplicationDbContext _context;
+        private readonly IHtmlSanitizerService _sanitizer;
 
-        public SeriesController(ApplicationDbContext context)
+        public SeriesController(ApplicationDbContext context, IHtmlSanitizerService sanitizer)
         {
             _context = context;
+            _sanitizer = sanitizer;
         }
 
         [HttpPost]
@@ -22,6 +25,8 @@ namespace TWS.Web.Areas.Admin.Controllers
         {
             if (string.IsNullOrWhiteSpace(series.Name))
                 return BadRequest("Name required");
+
+            series.Name = _sanitizer.Sanitize(series.Name.Trim());
 
             if (await _context.Series.AnyAsync(s => s.Name == series.Name))
                 return BadRequest(new { success = false, message = "Series already exists." });
@@ -37,6 +42,7 @@ namespace TWS.Web.Areas.Admin.Controllers
         {
             if (ModelState.IsValid)
             {
+                series.Name = _sanitizer.Sanitize(series.Name ?? "");
                 _context.Series.Add(series);
                 await _context.SaveChangesAsync();
                 return Json(new { success = true, series });
@@ -49,6 +55,7 @@ namespace TWS.Web.Areas.Admin.Controllers
         {
             if (ModelState.IsValid)
             {
+                series.Name = _sanitizer.Sanitize(series.Name ?? "");
                 _context.Update(series);
                 await _context.SaveChangesAsync();
                 return Json(new { success = true, series });

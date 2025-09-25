@@ -47,5 +47,31 @@ namespace TWS.Web.Tests.Services
             Assert.Equal(string.Empty, _sanitizer.Sanitize(null!));
             Assert.Equal(string.Empty, _sanitizer.Sanitize(""));
         }
+
+        [Fact]
+        public void Sanitize_RemovesDataProtocols()
+        {
+            var input = "<a href='data:text/html,<script>alert(1)</script>'>Link</a>";
+            var result = _sanitizer.Sanitize(input);
+            Assert.DoesNotContain("data:", result);
+        }
+
+        [Fact]
+        public void Sanitize_RemovesStyleAttributes()
+        {
+            var input = "<div style='background:url(javascript:alert(1))'>Content</div>";
+            var result = _sanitizer.Sanitize(input);
+            Assert.DoesNotContain("style=", result);
+        }
+
+        [Fact]
+        public void Sanitize_PreservesAllowedContent()
+        {
+            var input = "<p>Safe <strong>content</strong> with <a href='https://example.com'>link</a></p>";
+            var result = _sanitizer.Sanitize(input);
+            Assert.Contains("<p>", result);
+            Assert.Contains("<strong>", result);
+            Assert.Contains("https://example.com", result);
+        }
     }
 }

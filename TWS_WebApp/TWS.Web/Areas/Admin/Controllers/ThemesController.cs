@@ -4,6 +4,7 @@ using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.EntityFrameworkCore;
 using TWS.Web.Data;
 using TWS.Web.Models;
+using TWS.Web.Services;
 namespace TWS.Web.Areas.Admin.Controllers
 {
     [Area("Admin")]
@@ -11,10 +12,12 @@ namespace TWS.Web.Areas.Admin.Controllers
     public class ThemesController : Controller
     {
         private readonly ApplicationDbContext _context;
+        private readonly IHtmlSanitizerService _sanitizer;
 
-        public ThemesController(ApplicationDbContext context)
+        public ThemesController(ApplicationDbContext context, IHtmlSanitizerService sanitizer)
         {
             _context = context;
+            _sanitizer = sanitizer;
         }
 
 
@@ -24,7 +27,7 @@ namespace TWS.Web.Areas.Admin.Controllers
             if (string.IsNullOrWhiteSpace(theme.Name))
                 return BadRequest("Name required");
 
-            theme.Name = theme.Name.Trim();
+            theme.Name = _sanitizer.Sanitize(theme.Name.Trim());
 
             if (await _context.Themes.AnyAsync(t => t.Name == theme.Name && t.Type == theme.Type))
                 return BadRequest(new { success = false, message = "Theme already exists." });
@@ -40,6 +43,7 @@ namespace TWS.Web.Areas.Admin.Controllers
         {
             if (ModelState.IsValid)
             {
+                theme.Name = _sanitizer.Sanitize(theme.Name ?? "");
                 _context.Themes.Add(theme);
                 await _context.SaveChangesAsync();
                 return Json(new { success = true, theme });
@@ -52,6 +56,7 @@ namespace TWS.Web.Areas.Admin.Controllers
         {
             if (ModelState.IsValid)
             {
+                theme.Name = _sanitizer.Sanitize(theme.Name ?? "");
                 _context.Update(theme);
                 await _context.SaveChangesAsync();
                 return Json(new { success = true, theme });

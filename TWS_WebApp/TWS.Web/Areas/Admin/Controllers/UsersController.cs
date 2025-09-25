@@ -4,6 +4,7 @@ using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using TWS.Web.Areas.Admin.ViewModels;
 using TWS.Web.Models;
+using TWS.Web.Services;
 
 namespace TWS.Web.Areas.Admin.Controllers
 {
@@ -12,10 +13,12 @@ namespace TWS.Web.Areas.Admin.Controllers
     public class UsersController : Controller
     {
         private readonly UserManager<ApplicationUser> _userManager;
+        private readonly IHtmlSanitizerService _sanitizer;
 
-        public UsersController(UserManager<ApplicationUser> userManager)
+        public UsersController(UserManager<ApplicationUser> userManager, IHtmlSanitizerService sanitizer)
         {
             _userManager = userManager;
+            _sanitizer = sanitizer;
         }
 
         public async Task<IActionResult> Index()
@@ -38,8 +41,8 @@ namespace TWS.Web.Areas.Admin.Controllers
 
             var user = new ApplicationUser
             {
-                UserName = vm.UserName,
-                Email = vm.Email,
+                UserName = _sanitizer.Sanitize(vm.UserName ?? ""),
+                Email = _sanitizer.Sanitize(vm.Email ?? ""),
                 EmailConfirmed = true
             };
 
@@ -79,10 +82,10 @@ namespace TWS.Web.Areas.Admin.Controllers
             var user = await _userManager.FindByIdAsync(vm.Id);
             if (user == null) return NotFound();
 
-            user.Email = vm.Email;
-            user.UserName = vm.UserName;
-            user.NormalizedEmail = vm.Email.ToUpper();
-            user.NormalizedUserName = vm.UserName.ToUpper();
+            user.Email = _sanitizer.Sanitize(vm.Email ?? "");
+            user.UserName = _sanitizer.Sanitize(vm.UserName ?? "");
+            user.NormalizedEmail = user.Email.ToUpper();
+            user.NormalizedUserName = user.UserName.ToUpper();
 
             var result = await _userManager.UpdateAsync(user);
             if (!result.Succeeded)
