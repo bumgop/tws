@@ -24,11 +24,12 @@ namespace TWS.Web.Areas.Admin.Controllers
         [HttpPost("file")]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> UploadFile(IFormFile file, string kind = "image")
-        {
+        {                
             if (file == null || file.Length == 0) return BadRequest(new { error = "No file provided" });
 
             var ext = Path.GetExtension(file.FileName).ToLowerInvariant();
             var contentType = file.ContentType;
+            
 
             var allowedImageExt = new[] { ".jpg", ".jpeg", ".png", ".webp", ".gif" };
             var allowedAudioExt = new[] { ".mp3", ".wav", ".ogg", ".webm", ".m4a" };
@@ -76,8 +77,8 @@ namespace TWS.Web.Areas.Admin.Controllers
                 await using var stream = file.OpenReadStream();
                 
                 // Validate file content by reading magic bytes
-                var buffer = new byte[8];
-                await stream.ReadAsync(buffer, 0, 8);
+                var buffer = new byte[12];
+                await stream.ReadAsync(buffer, 0, 12);
                 stream.Position = 0;
                 
                 if (kind == "image" && !IsValidImageFile(buffer, ext))
@@ -103,7 +104,7 @@ namespace TWS.Web.Areas.Admin.Controllers
                 ".jpg" or ".jpeg" => buffer.Length >= 3 && buffer[0] == 0xFF && buffer[1] == 0xD8 && buffer[2] == 0xFF,
                 ".png" => buffer.Length >= 8 && buffer[0] == 0x89 && buffer[1] == 0x50 && buffer[2] == 0x4E && buffer[3] == 0x47,
                 ".gif" => buffer.Length >= 6 && buffer[0] == 0x47 && buffer[1] == 0x49 && buffer[2] == 0x46,
-                ".webp" => buffer.Length >= 12 && buffer[0] == 0x52 && buffer[1] == 0x49 && buffer[2] == 0x46 && buffer[3] == 0x46,
+                ".webp" => buffer.Length >= 12 && buffer[0] == 0x52 && buffer[1] == 0x49 && buffer[2] == 0x46 && buffer[3] == 0x46 && buffer[8] == 0x57 && buffer[9] == 0x45 && buffer[10] == 0x42 && buffer[11] == 0x50,
                 _ => true
             };
         }

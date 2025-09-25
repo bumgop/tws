@@ -15,7 +15,7 @@
 	<div class="container">
 		<div class="row align-items-center g-5">
 			<div class="col-md-6">
-				<img src="https://placehold.co/500x400" class="img-fluid rounded shadow" alt="Mission illustration" />
+				<img src="~/img/tws/ourMissionImg.webp" class="img-fluid rounded shadow" style="width:500px" alt="Mission illustration" />
 			</div>
 			<div class="col-md-6">
 				<h2 class="fw-bold">Our Mission</h2>
@@ -37,7 +37,7 @@
 				<p>By combining research-based history with creative presentation, TWS has connected with listeners in communities across the nation and audiences in more than 100 countries.</p>
 			</div>
 			<div class="col-md-6">
-				<img src="https://placehold.co/500x350" class="img-fluid rounded shadow" alt="Our history image" />
+				<img src="~/img/tws/historyImg.webp" class="img-fluid rounded shadow" style="width:500px" alt="Our history image" />
 			</div>
 		</div>
 	</div>
@@ -47,31 +47,96 @@
 <section class="py-5 bg-light">
 	<div class="container">
 		<h2 class="text-center mb-5">Meet the Team</h2>
-		<div class="row g-4">
-			<div class="col-md-4">
-				<div class="card shadow-sm h-100 text-center">
-					<img src="https://placehold.co/300x300" class="card-img-top rounded-circle mx-auto mt-3" style="width:150px; height:150px; object-fit:cover;" alt="Team member photo">
-					<div class="card-body">
-						<h5 class="card-title">Barbara Steiner</h5>
-						<p class="card-text text-muted">Founder, Researcher, and Writer</p>
+		<div class="team-carousel-container position-relative">
+			<div class="team-carousel my-2" id="teamCarousel">
+				<div class="team-card" data-index="0">
+					<div class="card shadow-sm h-100 text-center">
+						<img src="https://placehold.co/300x300" class="card-img-top rounded-circle mx-auto mt-3" style="width:150px; height:150px; object-fit:cover;" alt="Team member photo">
+						<div class="card-body">
+							<h5 class="card-title">Barbara Steiner</h5>
+							<p class="card-text text-muted">Executive Director, Story Researcher and Writer, and Dramatic Reader</p>
+						</div>
 					</div>
 				</div>
-			</div>
-			<div class="col-md-4">
-				<div class="card shadow-sm h-100 text-center">
-					<img src="https://placehold.co/300x300" class="card-img-top rounded-circle mx-auto mt-3" style="width:150px; height:150px; object-fit:cover;" alt="Team member photo">
-					<div class="card-body">
-						<h5 class="card-title">Todd Warren</h5>
-						<p class="card-text text-muted">Reader & Researcher</p>
+				<div class="team-card" data-index="1">
+					<div class="card shadow-sm h-100 text-center">
+						<img src="https://placehold.co/300x300" class="card-img-top rounded-circle mx-auto mt-3" style="width:150px; height:150px; object-fit:cover;" alt="Team member photo">
+						<div class="card-body">
+							<h5 class="card-title">Barb Wuertz</h5>
+							<p class="card-text text-muted">Curriculum Director and Writer</p>
+						</div>
 					</div>
 				</div>
-			</div>
-			<div class="col-md-4">
-				<div class="card shadow-sm h-100 text-center">
-					<img src="https://placehold.co/300x300" class="card-img-top rounded-circle mx-auto mt-3" style="width:150px; height:150px; object-fit:cover;" alt="Team member photo">
-					<div class="card-body">
-						<h5 class="card-title">Adrian Novak</h5>
-						<p class="card-text text-muted">Audio Editor</p>
+				<div class="team-card" data-index="2">
+					<div class="card shadow-sm h-100 text-center">
+						<img src="https://placehold.co/300x300" class="card-img-top rounded-circle mx-auto mt-3" style="width:150px; height:150px; object-fit:cover;" alt="Team member photo">
+						<div class="card-body">
+							<h5 class="card-title">Nathan Thomas</h5>
+							<p class="card-text text-muted">Recorder and Dramatic Reader</p>
+						</div>
+					</div>
+				</div>
+				<div class="team-card" data-index="3">
+					<div class="card shadow-sm h-100 text-center">
+						<img src="https://placehold.co/300x300" class="card-img-top rounded-circle mx-auto mt-3" style="width:150px; height:150px; object-fit:cover;" alt="Team member photo">
+						<div class="card-body">
+							<h5 class="card-title">Todd Warren</h5>
+							<p class="card-text text-muted">Dramatic Reader</p>
+						</div>
+					</div>
+				</div>
+				<div class="team-card" data-index="4">
+					<div class="card shadow-sm h-100 text-center">
+						<img src="https://placehold.co/300x300" class="card-img-top rounded-circle mx-auto mt-3" style="width:150px; height:150px; object-fit:cover;" alt="Team member photo">
+						<div class="card-body">
+							<h5 class="card-title">Tomas Tellez</h5>
+							<p class="card-text text-muted">Illustrator</p>
+						</div>
+					</div>
+				</div>
+				<div class="team-card" data-index="5">
+					<div class="card shadow-sm h-100 text-center">
+						<img src="https://placehold.co/300x300" class="card-img-top rounded-circle mx-auto mt-3" style="width:150px; height:150px; object-fit:cover;" alt="Team member photo">
+						<div class="card-body">
+							<h5 class="card-title">Katherine Warren</h5>
+							<p class="card-text text-muted">Reader and Commenter</p>
+						</div>
+					</div>
+				</div>
+				<div class="team-card" data-index="6">
+					<div class="card shadow-sm h-100 text-center">
+						<img src="https://placehold.co/300x300" class="card-img-top rounded-circle mx-auto mt-3" style="width:150px; height:150px; object-fit:cover;" alt="Team member photo">
+						<div class="card-body">
+							<h5 class="card-title">Scott Thomas</h5>
+							<p class="card-text text-muted">Spanish Translator and Dramatic Reader</p>
+						</div>
+					</div>
+				</div>
+				<div class="team-card" data-index="7">
+					<div class="card shadow-sm h-100 text-center">
+						<img src="https://placehold.co/300x300" class="card-img-top rounded-circle mx-auto mt-3" style="width:150px; height:150px; object-fit:cover;" alt="Team member photo">
+						<div class="card-body">
+							<h5 class="card-title">Elizabeth Steiner</h5>
+							<p class="card-text text-muted">Story Adviser</p>
+						</div>
+					</div>
+				</div>
+				<div class="team-card" data-index="8">
+					<div class="card shadow-sm h-100 text-center">
+						<img src="https://placehold.co/300x300" class="card-img-top rounded-circle mx-auto mt-3" style="width:150px; height:150px; object-fit:cover;" alt="Team member photo">
+						<div class="card-body">
+							<h5 class="card-title">Elizabeth Duncan</h5>
+							<p class="card-text text-muted">Administrative Assistant</p>
+						</div>
+					</div>
+				</div>
+				<div class="team-card" data-index="9">
+					<div class="card shadow-sm h-100 text-center">
+						<img src="https://placehold.co/300x300" class="card-img-top rounded-circle mx-auto mt-3" style="width:150px; height:150px; object-fit:cover;" alt="Team member photo">
+						<div class="card-body">
+							<h5 class="card-title">Silvia Lainez</h5>
+							<p class="card-text text-muted">Bookkeeper</p>
+						</div>
 					</div>
 				</div>
 			</div>
@@ -120,3 +185,7 @@
 		</div>
 	</div>
 </section>
+
+@section Scripts {
+	<script src="~/js/team-carousel.js" asp-append-version="true"></script>
+}

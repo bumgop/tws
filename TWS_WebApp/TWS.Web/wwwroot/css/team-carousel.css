@@ -1,0 +1,118 @@
+.team-carousel-container {
+    height: 400px;
+    overflow: hidden;
+    margin: 0 auto;
+    max-width: 1200px;
+    position: relative;
+}
+
+.team-carousel {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: grab;
+}
+
+.team-carousel:active {
+    cursor: grabbing;
+}
+
+.team-card {
+    position: absolute;
+    width: 280px;
+    height: 350px;
+    transition: all 0.6s cubic-bezier(0.4, 0.0, 0.2, 1);
+    cursor: pointer;
+    opacity: 0;
+    visibility: hidden;
+}
+
+.team-card .card {
+    width: 100%;
+    height: 100%;
+    border-radius: 15px;
+    overflow: hidden;
+    transition: all 0.3s ease;
+}
+
+.team-card:hover .card {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 30px rgba(0,0,0,0.2) !important;
+}
+
+/* Center 3 cards - fully visible */
+.team-card.center-left {
+    left: calc(50% - 420px);
+    opacity: 1;
+    visibility: visible;
+    z-index: 10;
+    transform: scale(1);
+}
+
+.team-card.center {
+    left: calc(50% - 140px);
+    opacity: 1;
+    visibility: visible;
+    z-index: 10;
+    transform: scale(1);
+}
+
+.team-card.center-right {
+    left: calc(50% + 140px);
+    opacity: 1;
+    visibility: visible;
+    z-index: 10;
+    transform: scale(1);
+}
+
+/* Side cards - smaller and dimmer */
+.team-card.side-left {
+    left: calc(50% - 700px);
+    opacity: 0.6;
+    visibility: visible;
+    z-index: 5;
+    transform: scale(0.8);
+}
+
+.team-card.side-right {
+    left: calc(50% + 420px);
+    opacity: 0.6;
+    visibility: visible;
+    z-index: 5;
+    transform: scale(0.8);
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+    .team-carousel-container {
+        height: 320px;
+    }
+    
+    .team-card {
+        width: 200px;
+        height: 280px;
+    }
+    
+    .team-card.center-left {
+        left: calc(50% - 300px);
+    }
+    
+    .team-card.center {
+        left: calc(50% - 100px);
+    }
+    
+    .team-card.center-right {
+        left: calc(50% + 100px);
+    }
+    
+    .team-card.side-left {
+        left: calc(50% - 500px);
+    }
+    
+    .team-card.side-right {
+        left: calc(50% + 300px);
+    }
+}

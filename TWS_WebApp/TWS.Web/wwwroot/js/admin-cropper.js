@@ -43,17 +43,19 @@
 
                 // Upload the blob using the same upload endpoint
                 const form = new FormData();
-                // Choose filename with extension so server can guess extension if necessary
-                const fileName = `cropped.${mime === 'image/webp' ? 'webp' : 'jpg'}`;
-                form.append('file', blob, fileName);
+                // Use actual blob type, fallback to jpeg if browser doesn't support webp
+                const actualType = blob.type || 'image/jpeg';
+                const ext = actualType === 'image/webp' ? 'webp' : 'jpg';
+                const fileName = `cropped.${ext}`;
+                // Ensure blob has proper content type
+                const typedBlob = blob.type ? blob : new Blob([blob], { type: 'image/jpeg' });
+                form.append('file', typedBlob, fileName);
                 form.append('kind', 'image');
+                form.append('__RequestVerificationToken', token);
 
                 try {
                     const res = await fetch('/admin/upload/file', {
                         method: 'POST',
-                        headers: {
-                            'RequestVerificationToken': token
-                        },
                         body: form,
                         credentials: 'same-origin'
                     });

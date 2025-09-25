@@ -9,6 +9,13 @@
     <DockerComposeProjectPath>..\docker-compose.dcproj</DockerComposeProjectPath>
   </PropertyGroup>
 
+  <ItemGroup>
+    <Content Include="stories.db" />
+    <Content Include="stories.db-shm" />
+    <Content Include="stories.db-wal" />
+    <Content Include="stories.db.bak" />
+  </ItemGroup>
+
 	<ItemGroup>
     <PackageReference Include="Microsoft.AspNetCore.Identity.EntityFrameworkCore" Version="8.0.19" />
     <PackageReference Include="Microsoft.AspNetCore.Identity.UI" Version="8.0.19" />
@@ -32,6 +39,18 @@
 	  <Folder Include="Areas\Admin\Models\" />
 	  <Folder Include="wwwroot\img\story\" />
 	  <Folder Include="wwwroot\lib\bootstrap-icons\" />
+	</ItemGroup>
+
+	<ItemGroup>
+	  <None Update="stories.db">
+	    <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+	  </None>
+	  <None Update="stories.db-shm">
+	    <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+	  </None>
+	  <None Update="stories.db-wal">
+	    <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+	  </None>
 	</ItemGroup>
 
   <Target Name="NpmInstall" BeforeTargets="Build" Condition="!Exists('node_modules')">

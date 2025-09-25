@@ -77,8 +77,8 @@ if (!app.Environment.IsDevelopment())
     app.UseExceptionHandler("/Home/Error");
     app.UseHsts();
 }
-app.UseMiddleware<RequestCorrelationMiddleware>();
 
+app.UseMiddleware<RequestCorrelationMiddleware>();
 app.UseHttpsRedirection();
 app.UseMiddleware<TWS.Web.Middleware.SecurityHeadersMiddleware>();
 app.UseStaticFiles();
@@ -93,39 +93,10 @@ app.MapControllerRoute(
 app.MapControllerRoute(
     name: "default",
     pattern: "{controller=Home}/{action=Index}/{id?}");
-
 app.MapRazorPages();
-
-if (!app.Environment.IsEnvironment("Testing"))
-{
-    await SeedAdminAsync(app);
-}
 
 app.Run();
 
-async Task SeedAdminAsync(IApplicationBuilder app)
-{
-    using var scope = app.ApplicationServices.CreateScope();
-    var userManager = scope.ServiceProvider.GetRequiredService<UserManager<ApplicationUser>>();
-    var roleManager = scope.ServiceProvider.GetRequiredService<RoleManager<IdentityRole>>();
-
-    // Ensure role exists
-    if (!await roleManager.RoleExistsAsync("Admin"))
-    {
-        await roleManager.CreateAsync(new IdentityRole("Admin"));
-    }
-
-    // Ensure default admin user exists
-    var adminEmail = Environment.GetEnvironmentVariable("ADMIN_EMAIL") ?? "admin@example.com";
-    var adminPassword = Environment.GetEnvironmentVariable("ADMIN_PASSWORD") ?? "TempAdmin123!";
-    var adminUser = await userManager.FindByEmailAsync(adminEmail);
-    if (adminUser == null)
-    {
-        adminUser = new ApplicationUser { UserName = adminEmail, Email = adminEmail, EmailConfirmed = true };
-        await userManager.CreateAsync(adminUser, adminPassword);
-        await userManager.AddToRoleAsync(adminUser, "Admin");
-    }
-}
 
 namespace TWS.Web
 {

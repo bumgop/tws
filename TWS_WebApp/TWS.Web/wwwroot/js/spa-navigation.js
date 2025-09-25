@@ -52,6 +52,23 @@ document.addEventListener('DOMContentLoaded', () => {
                 const currentMain = document.querySelector('#main-content main');
                 if (currentMain) {
                     currentMain.innerHTML = html;
+
+                    // Re-initialize Team Carousel if present
+                    const carouselContainer = document.querySelector('.team-carousel-container');
+                    if (carouselContainer) {
+                        if (typeof window.initTeamCarousel === 'function') {
+                            window.initTeamCarousel();
+                        } else {
+                            const script = document.createElement('script');
+                            script.src = '/js/team-carousel.js';
+                            script.onload = () => {
+                                if (typeof window.initTeamCarousel === 'function') {
+                                    window.initTeamCarousel();
+                                }
+                            };
+                            document.head.appendChild(script);
+                        }
+                    }
                 }
                 
                 // Handle UniqueFooter section - only show on home page
@@ -88,7 +105,9 @@ document.addEventListener('DOMContentLoaded', () => {
 
                 // Re-initialize Every.org button if on Donate page
                 if (url.toLowerCase().includes('/donate')) {
-                    createEveryOrgButton();
+                    if (typeof createWidget === 'function') {
+                        createWidget();
+                    }
                 }
                 
                 // Re-initialize Archive filters if on Archive page
