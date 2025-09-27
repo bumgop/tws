@@ -25,16 +25,17 @@ namespace TWS.Web.Controllers
                 .ThenInclude(s => s.Themes)
                 .AsQueryable();
 
-            // Apply search filter using FTS5
+            // Apply search filter using FTS
             if (!string.IsNullOrEmpty(query))
             {
                 var sanitizedQuery = SanitizeFtsQuery(query);
                 if (!string.IsNullOrWhiteSpace(sanitizedQuery))
                 {
-                    var searchResults = await _context.Database.SqlQueryRaw<int>(
-                        "SELECT rowid FROM StoriesFTS WHERE StoriesFTS MATCH {0}", sanitizedQuery)
-                        .ToListAsync();
-                    broadcastQuery = broadcastQuery.Where(b => searchResults.Contains(b.Story.Id));
+                    var searchResults = await GetSearchResults(sanitizedQuery);
+                    if (searchResults.Any())
+                    {
+                        broadcastQuery = broadcastQuery.Where(b => searchResults.Contains(b.Story.Id));
+                    }
                 }
             }
 
@@ -103,12 +104,46 @@ namespace TWS.Web.Controllers
             return View(story);
         }
 
+        private async Task<List<int>> GetSearchResults(string sanitizedQuery)
+        {
+            try
+            {
+                var isSqlite = _context.Database.ProviderName == "Microsoft.EntityFrameworkCore.Sqlite";
+                
+                if (isSqlite)
+                {
+                    // SQLite FTS5 query
+                    return await _context.Database.SqlQueryRaw<int>(
+                        "SELECT rowid FROM StoriesFTS WHERE StoriesFTS MATCH {0}", sanitizedQuery)
+                        .ToListAsync();
+                }
+                else
+                {
+                    // SQL Server Full-Text Search query
+                    return await _context.Database.SqlQueryRaw<int>(
+                        "SELECT Id FROM Stories WHERE CONTAINS((Title, Synopsis, FullText), {0})", sanitizedQuery)
+                        .ToListAsync();
+                }
+            }
+            catch (Exception ex)
+            {
+                _logger.LogWarning(ex, "Full-text search failed for query: {Query}", sanitizedQuery);
+                // Fallback to LIKE search if FTS fails
+                return await _context.Stories
+                    .Where(s => s.Title.Contains(sanitizedQuery) || 
+                               s.Synopsis.Contains(sanitizedQuery) || 
+                               (s.FullText != null && s.FullText.Contains(sanitizedQuery)))
+                    .Select(s => s.Id)
+                    .ToListAsync();
+            }
+        }
+
         private static string SanitizeFtsQuery(string query)
         {
             if (string.IsNullOrWhiteSpace(query))
                 return string.Empty;
 
-            // Remove or escape FTS5 special characters that cause syntax errors
+            // Remove or escape FTS special characters that cause syntax errors
             var sanitized = Regex.Replace(query.Trim(), @"[""'.*+\-(){}\[\]^~:;,!?&|<>=@#$%\\/]", " ")
                 .Trim()
                 .Replace("  ", " "); // Remove double spaces

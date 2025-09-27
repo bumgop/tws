@@ -206,5 +206,10 @@ $font-family-base: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Helve
     }
 }
 
+// Quill Editor Styling
+.ql-editor {
+    line-height: 1.8 !important;
+}
+
 // Import Bootstrap
 @import "../node_modules/bootstrap/scss/bootstrap";
