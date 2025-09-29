@@ -19,7 +19,8 @@ COPY ["TWS.Web/TWS.Web.csproj", "TWS.Web/"]
 RUN dotnet restore "TWS.Web/TWS.Web.csproj"
 
 # Copy package files for npm install
-COPY TWS.Web/package*.json TWS.Web/
+WORKDIR /src/TWS.Web
+COPY TWS.Web/package*.json ./
 
 # Install npm dependencies
 RUN npm install
