@@ -21,13 +21,19 @@ if (builder.Environment.IsDevelopment())
 var connectionString = builder.Configuration.GetConnectionString("DefaultConnection");
 if (builder.Environment.IsDevelopment() && connectionString?.Contains(".db") == true)
 {
-    // Use SQLite for development
-    builder.Services.AddDbContext<ApplicationDbContext>(options => options.UseSqlite(connectionString));
+    // SQLite for dev
+    builder.Services.AddDbContext<ApplicationDbContext>(options =>
+        options.UseSqlite(connectionString, b =>
+            b.MigrationsAssembly("TWS.Web")
+             .MigrationsHistoryTable("__EFMigrationsHistory", "Sqlite")));
 }
 else
 {
-    // Use SQL Server for production
-    builder.Services.AddDbContext<ApplicationDbContext>(options => options.UseSqlServer(connectionString));
+    // SQL Server for prod
+    builder.Services.AddDbContext<ApplicationDbContext>(options =>
+        options.UseSqlServer(connectionString, b =>
+            b.MigrationsAssembly("TWS.Web")
+             .MigrationsHistoryTable("__EFMigrationsHistory", "SqlServer")));
 }
 builder.Services.AddIdentity<ApplicationUser, IdentityRole>(options =>
 {

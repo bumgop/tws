@@ -271,6 +271,10 @@ namespace TWS.Web.Migrations
 
                     b.HasKey("Id");
 
+                    b.HasIndex("TimestampUtc");
+
+                    b.HasIndex("UserId");
+
                     b.ToTable("AuditLogs");
                 });
 
@@ -294,6 +298,41 @@ namespace TWS.Web.Migrations
                     b.HasIndex("StoryId");
 
                     b.ToTable("Broadcasts");
+                });
+
+            modelBuilder.Entity("TWS.Web.Models.ScheduledBroadcast", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("INTEGER");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("EmailBody")
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("EmailSubject")
+                        .HasMaxLength(200)
+                        .HasColumnType("TEXT");
+
+                    b.Property<bool>("IsPublished")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<bool>("IsRepeat")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<DateTime>("ScheduledDateTime")
+                        .HasColumnType("TEXT");
+
+                    b.Property<int>("StoryId")
+                        .HasColumnType("INTEGER");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("StoryId");
+
+                    b.ToTable("ScheduledBroadcasts");
                 });
 
             modelBuilder.Entity("TWS.Web.Models.Series", b =>
@@ -349,6 +388,7 @@ namespace TWS.Web.Migrations
 
                     b.Property<string>("Title")
                         .IsRequired()
+                        .HasMaxLength(200)
                         .HasColumnType("TEXT");
 
                     b.HasKey("Id");
@@ -449,6 +489,17 @@ namespace TWS.Web.Migrations
                 {
                     b.HasOne("TWS.Web.Models.Story", "Story")
                         .WithMany("Broadcasts")
+                        .HasForeignKey("StoryId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Story");
+                });
+
+            modelBuilder.Entity("TWS.Web.Models.ScheduledBroadcast", b =>
+                {
+                    b.HasOne("TWS.Web.Models.Story", "Story")
+                        .WithMany()
                         .HasForeignKey("StoryId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
