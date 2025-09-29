@@ -1,6 +1,6 @@
 services:
   tws.web:
-    image: ${DOCKER_REGISTRY-}twsweb
+    image: tws-web
     build:
       context: .
       dockerfile: TWS.Web/Dockerfile
