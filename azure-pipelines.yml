@@ -34,7 +34,7 @@ stages:
         command: buildAndPush
         repository: $(imageRepository)
         dockerfile: $(dockerfilePath)
-        buildContext: $(Build.SourcesDirectory)
+        buildContext: $(Build.SourcesDirectory)/TWS_WebApp
         containerRegistry: $(dockerRegistryServiceConnection)
         tags: |
           $(tag)
