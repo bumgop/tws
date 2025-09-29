@@ -21,3 +21,4 @@
 /TWS_WebApp/TWS.Web/bin/Release/net8.0
 /TWS_WebApp/TWS.Web.Tests/TWS.Web.Tests.csproj
 /TWS_WebApp/docker-compose.dcproj
+/TWS_WebApp/TWS.DataMigration

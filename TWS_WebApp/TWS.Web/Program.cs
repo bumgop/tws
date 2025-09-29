@@ -16,25 +16,27 @@ if (builder.Environment.IsDevelopment())
     mvcBuilder.AddRazorRuntimeCompilation();
 }
 
-// Add services to the container.
-// Configure database provider based on environment
 var connectionString = builder.Configuration.GetConnectionString("DefaultConnection");
-if (builder.Environment.IsDevelopment() && connectionString?.Contains(".db") == true)
+
+// Development using SQLite file:
+if (builder.Environment.IsDevelopment() && connectionString?.EndsWith(".db") == true)
 {
-    // SQLite for dev
     builder.Services.AddDbContext<ApplicationDbContext>(options =>
-        options.UseSqlite(connectionString, b =>
-            b.MigrationsAssembly("TWS.Web")
-             .MigrationsHistoryTable("__EFMigrationsHistory", "Sqlite")));
+        options.UseSqlite(connectionString, sql => sql.MigrationsAssembly(typeof(Program).Assembly.FullName))
+               .EnableSensitiveDataLogging());
 }
 else
 {
-    // SQL Server for prod
+    // Production: SQL Server with migrations folder Data/Migrations.SqlServer
     builder.Services.AddDbContext<ApplicationDbContext>(options =>
-        options.UseSqlServer(connectionString, b =>
-            b.MigrationsAssembly("TWS.Web")
-             .MigrationsHistoryTable("__EFMigrationsHistory", "SqlServer")));
+        options.UseSqlServer(connectionString, sql =>
+        {
+            sql.MigrationsAssembly(typeof(Program).Assembly.FullName);
+            // Optionally, set a custom MigrationsHistoryTable to avoid conflicts
+            sql.MigrationsHistoryTable("__EFMigrationsHistory", schema: "dbo");
+        }));
 }
+
 builder.Services.AddIdentity<ApplicationUser, IdentityRole>(options =>
 {
     options.Password.RequireDigit = true;
