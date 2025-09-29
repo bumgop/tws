@@ -15,14 +15,13 @@ RUN apt-get update && apt-get install -y curl \
 	&& node -v && npm -v 
 
 # Copy csproj and restore dependencies
-COPY ["TWS.Web/TWS.Web.csproj", "TWS.Web/"]
-RUN dotnet restore "TWS.Web/TWS.Web.csproj"
+COPY ["TWS.Web.csproj", "./"]
+RUN dotnet restore "TWS.Web.csproj"
 
 # Copy package files for npm install
-COPY TWS.Web/package.json TWS.Web/package-lock.json TWS.Web/
+COPY package*.json ./
 
 # Install npm dependencies
-WORKDIR /src/TWS.Web
 RUN npm install
 
 # Copy the rest of the application
