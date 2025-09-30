@@ -1,6 +1,5 @@
-# Docker
-# Build and push an image to Azure Container Registry
-# https://docs.microsoft.com/azure/devops/pipelines/languages/docker
+# CI/CD Pipeline for building and deploying Docker image to Azure
+# This pipeline is triggered whenever changes are pushed to the main branch.
 
 trigger:
 - main
@@ -9,27 +8,36 @@ resources:
 - repo: self
 
 variables:
-  # Container registry service connection established during pipeline creation
+  # Service connection ID for Azure Container Registry (ACR)
   dockerRegistryServiceConnection: '3f7b6a8e-06fe-476e-aa48-e8b56021d404'
+
+  # Name of the image repository inside ACR
   imageRepository: 'tws-web'
+
+  # ACR login server
   containerRegistry: 'twsacr.azurecr.io'
+
+  # Path to Dockerfile in the repo
   dockerfilePath: '$(Build.SourcesDirectory)/TWS_WebApp/TWS.Web/Dockerfile'
+
+  # Unique tag for each build (uses the Azure DevOps build ID)
   tag: '$(Build.BuildId)'
 
-  # Agent VM image name
+  # Agent VM image name (not used with self-hosted pool, but kept for portability)
   vmImageName: 'ubuntu-latest'
 
 stages:
 - stage: Build
-  displayName: Build and push stage
+  displayName: Build and Push Docker Image
   jobs:
   - job: Build
     displayName: Build
     pool:
+      # Self-hosted agent pool
       name: This Week's Story AP
     steps:
     - task: Docker@2
-      displayName: Build and push an image to container registry
+      displayName: Build and Push Image to ACR
       inputs:
         command: buildAndPush
         repository: $(imageRepository)
