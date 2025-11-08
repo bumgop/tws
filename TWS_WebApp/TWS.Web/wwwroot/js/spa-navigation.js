@@ -69,6 +69,11 @@ document.addEventListener('DOMContentLoaded', () => {
                             document.head.appendChild(script);
                         }
                     }
+
+                    // Re-initialize Staff Detail if present
+                    if (typeof window.initStaffDetail === 'function') {
+                        window.initStaffDetail();
+                    }
                 }
                 
                 // Handle UniqueFooter section - only show on home page
@@ -126,6 +131,9 @@ document.addEventListener('DOMContentLoaded', () => {
                         initializeArchiveFilters();
                     }
                 }
+
+                // Dispatch contentLoaded event for other scripts
+                document.dispatchEvent(new Event('contentLoaded'));
             }
         } catch (error) {
             // Fallback to full page load

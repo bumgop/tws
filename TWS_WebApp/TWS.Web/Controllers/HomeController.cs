@@ -81,19 +81,26 @@ namespace TWS.Web.Controllers
                 }
             }
 
+            var testimonials = await _context.Testimonials.OrderBy(t => t.DisplayOrder).ToListAsync();
+
             var model = new HomeViewModel
             {
                 LatestStory = latestBroadcast?.Story,
                 RelatedStories = relatedStories
             };
 
+            ViewBag.Testimonials = testimonials;
+
             if (Request.Headers["X-Requested-With"] == "XMLHttpRequest")
                 return PartialView(model);
             return View(model);
         }
 
-        public IActionResult AboutUs()
+        public async Task<IActionResult> AboutUs()
         {
+            var staff = await _context.StaffMembers.OrderBy(s => s.DisplayOrder).ToListAsync();
+            ViewBag.Staff = staff;
+
             if (Request.Headers["X-Requested-With"] == "XMLHttpRequest")
                 return PartialView();
             return View();

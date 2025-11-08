@@ -36,12 +36,13 @@
     </script>
     <link rel="stylesheet" href="~/css/site.min.css" asp-append-version="true" />
     <link rel="stylesheet" href="~/css/bootstrap-icons.min.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/edit-mode.css" asp-append-version="true" />
 	<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/cropperjs/1.6.2/cropper.min.css" integrity="sha512-UtLOu9C7NuThQhuXXrGwx9Jb/z9zPQJctuAgNUBK3Z6kkSYT9wJ+2+dh6klS+TDBCV9kNPBbAxbVD+vCcfGPaA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
 	<link rel="stylesheet" href="~/css/admin-cropper.css?v=2" asp-append-version="true" />
 	<link href="~/lib/quill/quill.snow.css" rel="stylesheet" />
 
 </head>
-<body style="height: 100%; background: #3d94ff; background:var(--bg-gradient-light); background-repeat: no-repeat;">
+<body style="height: 100%; background: #3d94ff; background:var(--bg-gradient-light); background-repeat: no-repeat;" data-admin-user="@(User.IsInRole("Admin") ? "true" : "false")" data-editor-user="@(User.IsInRole("Editor") ? "true" : "false")">
     <header>
         <nav class="navbar navbar-expand-sm navbar-toggleable-sm navbar-light bg-white border-bottom box-shadow mb-3">
             <div class="container-fluid">
@@ -103,6 +104,8 @@
 	<script src="~/js/admin-cropper.js?v=2"></script>
 	<script src="~/lib/quill/quill.js"></script>
 	<script src="~/js/quill-init.js"></script>
+	<script src="~/js/edit-mode.js" asp-append-version="true"></script>
+	<script src="~/js/carousel-edit.js" asp-append-version="true"></script>
 	<partial name="_ValidationScriptsPartial" />
     <div id="page-scripts">
         @await RenderSectionAsync("Scripts", required: false)

@@ -23,6 +23,8 @@
 
 		<!-- Action Cards Row -->
 		<div class="row my-5 g-4">
+			@if (User.IsInRole("Admin"))
+			{
 			<div class="col-md-6 col-lg-3">
 				<a href="@Url.Action("Index", "Stories", new { area = "Admin" })" class="text-decoration-none">
 					<div class="card h-100 shadow-sm text-center hover-shadow">
@@ -74,6 +76,29 @@
 							<icon name="person-gear" size="40" color="text-primary"></icon>
 							<h5 class="card-title mt-2">User Management</h5>
 							<p class="card-text text-muted small">Manage user accounts and login information.</p>
+						</div>
+					</div>
+				</a>
+			</div>
+			}
+			<div class="col-md-6 col-lg-3">
+				<a href="@Url.Action("Index", "SiteContent", new { area = "Admin" })" class="text-decoration-none">
+					<div class="card h-100 shadow-sm text-center hover-shadow">
+						<div class="card-body">
+							<icon name="pencil-square" size="40" color="text-primary"></icon>
+							<h5 class="card-title mt-2">Site Content</h5>
+							<p class="card-text text-muted small">Edit website text and content elements.</p>
+						</div>
+					</div>
+				</a>
+			</div>
+			<div class="col-md-6 col-lg-3">
+				<a href="@Url.Action("Index", "Proposals", new { area = "Admin" })" class="text-decoration-none">
+					<div class="card h-100 shadow-sm text-center hover-shadow">
+						<div class="card-body">
+							<icon name="check-circle" size="40" color="text-primary"></icon>
+							<h5 class="card-title mt-2">Proposals</h5>
+							<p class="card-text text-muted small">Review and approve content changes.</p>
 						</div>
 					</div>
 				</a>

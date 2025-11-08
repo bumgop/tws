@@ -5,8 +5,8 @@
 <!-- Hero -->
 <section class="py-5 text-center text-white bg-transparent position-relative">
 	<div class="container hero-overlay hero-text p-5">
-		<h1 class="display-4 fw-bold">About This Week's Story</h1>
-		<p class="lead fw-semibold py-3">Researching, writing, and presenting stories that inspire courage and seek truth.</p>
+		<h1 class="display-4 fw-bold"><editable-content page="AboutUs" key="hero_title" tag="span" /></h1>
+		<p class="lead fw-semibold py-3"><editable-content page="AboutUs" key="hero_subtitle" tag="span" /></p>
 	</div>
 </section>
 
@@ -18,10 +18,10 @@
 				<img src="~/img/tws/ourMissionImg.webp" class="img-fluid rounded shadow" style="width:500px" alt="Mission illustration" />
 			</div>
 			<div class="col-md-6">
-				<h2 class="fw-bold">Our Mission</h2>
-				<p>Research, write, and present creative stories from American history and the Bible, which will inspire people to have courage and to seek truth.</p>
-				<h2 class="fw-bold mt-4">Our Vision</h2>
-				<p>To share stories that connect people with timeless lessons, encourage courage in daily life, and make history accessible for audiences around the world.</p>
+				<h2 class="fw-bold"><editable-content page="AboutUs" key="mission_title" tag="span" /></h2>
+				<p><editable-content page="AboutUs" key="mission_text" tag="span" /></p>
+				<h2 class="fw-bold mt-4"><editable-content page="AboutUs" key="vision_title" tag="span" /></h2>
+				<p><editable-content page="AboutUs" key="vision_text" tag="span" /></p>
 			</div>
 		</div>
 	</div>
@@ -46,99 +46,27 @@
 <!-- Team Section -->
 <section class="py-5 bg-light">
 	<div class="container">
-		<h2 class="text-center mb-5">Meet the Team</h2>
+		<div class="position-relative">
+			<h2 class="text-center mb-5">Meet the Team</h2>
+			<button id="add-staff-btn" class="btn btn-sm btn-success position-absolute" style="top: 0; right: 0; display: none; z-index: 10;">+ Add Staff</button>
+		</div>
 		<div class="team-carousel-container position-relative">
 			<div class="team-carousel my-2" id="teamCarousel">
-				<div class="team-card" data-index="0">
-					<div class="card shadow-sm h-100 text-center">
-						<img src="https://placehold.co/300x300" class="card-img-top rounded-circle mx-auto mt-3" style="width:150px; height:150px; object-fit:cover;" alt="Team member photo">
-						<div class="card-body">
-							<h5 class="card-title">Barbara Steiner</h5>
-							<p class="card-text text-muted">Executive Director, Story Researcher and Writer, and Dramatic Reader</p>
+				@foreach (var staff in ViewBag.Staff as List<TWS.Web.Models.StaffMember>)
+				{
+					<div class="team-card" data-index="@staff.DisplayOrder" data-id="@staff.Id" data-name="@staff.Name" data-role="@staff.Role" data-biography="@staff.Biography" data-image-url="@staff.ImageUrl">
+						<button class="btn btn-sm btn-danger delete-card-btn" style="position: absolute; top: 5px; right: 5px; z-index: 10; display: none;">×</button>
+						<button class="btn btn-sm btn-primary edit-card-btn" style="position: absolute; top: 5px; right: 35px; z-index: 10; display: none;">✎</button>
+						<div class="card shadow-sm h-100 text-center staff-card-clickable">
+							<img src="@staff.ImageUrl" class="card-img-top rounded-circle mx-auto mt-3" style="width:150px; height:150px; object-fit:cover;" alt="Team member photo">
+							<div class="card-body">
+								<h5 class="card-title">@staff.Name</h5>
+								<p class="card-text text-muted">@staff.Role</p>
+							</div>
 						</div>
 					</div>
-				</div>
-				<div class="team-card" data-index="1">
-					<div class="card shadow-sm h-100 text-center">
-						<img src="https://placehold.co/300x300" class="card-img-top rounded-circle mx-auto mt-3" style="width:150px; height:150px; object-fit:cover;" alt="Team member photo">
-						<div class="card-body">
-							<h5 class="card-title">Barb Wuertz</h5>
-							<p class="card-text text-muted">Curriculum Director and Writer</p>
-						</div>
-					</div>
-				</div>
-				<div class="team-card" data-index="2">
-					<div class="card shadow-sm h-100 text-center">
-						<img src="https://placehold.co/300x300" class="card-img-top rounded-circle mx-auto mt-3" style="width:150px; height:150px; object-fit:cover;" alt="Team member photo">
-						<div class="card-body">
-							<h5 class="card-title">Nathan Thomas</h5>
-							<p class="card-text text-muted">Recorder and Dramatic Reader</p>
-						</div>
-					</div>
-				</div>
-				<div class="team-card" data-index="3">
-					<div class="card shadow-sm h-100 text-center">
-						<img src="https://placehold.co/300x300" class="card-img-top rounded-circle mx-auto mt-3" style="width:150px; height:150px; object-fit:cover;" alt="Team member photo">
-						<div class="card-body">
-							<h5 class="card-title">Todd Warren</h5>
-							<p class="card-text text-muted">Dramatic Reader</p>
-						</div>
-					</div>
-				</div>
-				<div class="team-card" data-index="4">
-					<div class="card shadow-sm h-100 text-center">
-						<img src="https://placehold.co/300x300" class="card-img-top rounded-circle mx-auto mt-3" style="width:150px; height:150px; object-fit:cover;" alt="Team member photo">
-						<div class="card-body">
-							<h5 class="card-title">Tomas Tellez</h5>
-							<p class="card-text text-muted">Illustrator</p>
-						</div>
-					</div>
-				</div>
-				<div class="team-card" data-index="5">
-					<div class="card shadow-sm h-100 text-center">
-						<img src="https://placehold.co/300x300" class="card-img-top rounded-circle mx-auto mt-3" style="width:150px; height:150px; object-fit:cover;" alt="Team member photo">
-						<div class="card-body">
-							<h5 class="card-title">Katherine Warren</h5>
-							<p class="card-text text-muted">Reader and Commenter</p>
-						</div>
-					</div>
-				</div>
-				<div class="team-card" data-index="6">
-					<div class="card shadow-sm h-100 text-center">
-						<img src="https://placehold.co/300x300" class="card-img-top rounded-circle mx-auto mt-3" style="width:150px; height:150px; object-fit:cover;" alt="Team member photo">
-						<div class="card-body">
-							<h5 class="card-title">Scott Thomas</h5>
-							<p class="card-text text-muted">Spanish Translator and Dramatic Reader</p>
-						</div>
-					</div>
-				</div>
-				<div class="team-card" data-index="7">
-					<div class="card shadow-sm h-100 text-center">
-						<img src="https://placehold.co/300x300" class="card-img-top rounded-circle mx-auto mt-3" style="width:150px; height:150px; object-fit:cover;" alt="Team member photo">
-						<div class="card-body">
-							<h5 class="card-title">Elizabeth Steiner</h5>
-							<p class="card-text text-muted">Story Adviser</p>
-						</div>
-					</div>
-				</div>
-				<div class="team-card" data-index="8">
-					<div class="card shadow-sm h-100 text-center">
-						<img src="https://placehold.co/300x300" class="card-img-top rounded-circle mx-auto mt-3" style="width:150px; height:150px; object-fit:cover;" alt="Team member photo">
-						<div class="card-body">
-							<h5 class="card-title">Elizabeth Duncan</h5>
-							<p class="card-text text-muted">Administrative Assistant</p>
-						</div>
-					</div>
-				</div>
-				<div class="team-card" data-index="9">
-					<div class="card shadow-sm h-100 text-center">
-						<img src="https://placehold.co/300x300" class="card-img-top rounded-circle mx-auto mt-3" style="width:150px; height:150px; object-fit:cover;" alt="Team member photo">
-						<div class="card-body">
-							<h5 class="card-title">Silvia Lainez</h5>
-							<p class="card-text text-muted">Bookkeeper</p>
-						</div>
-					</div>
-				</div>
+				}
+
 			</div>
 		</div>
 	</div>
@@ -188,4 +116,5 @@
 
 @section Scripts {
 	<script src="~/js/team-carousel.js" asp-append-version="true"></script>
+	<script src="~/js/staff-detail.js" asp-append-version="true"></script>
 }

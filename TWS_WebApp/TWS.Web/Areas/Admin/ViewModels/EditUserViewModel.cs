@@ -23,5 +23,8 @@ namespace TWS.Web.Areas.Admin.ViewModels
         [DataType(DataType.Password)]
         [Compare("NewPassword", ErrorMessage = "Passwords do not match.")]
         public string? ConfirmPassword { get; set; }
+
+        public List<string> SelectedRoles { get; set; } = new();
+        public List<string> AvailableRoles { get; set; } = new();
     }
 }

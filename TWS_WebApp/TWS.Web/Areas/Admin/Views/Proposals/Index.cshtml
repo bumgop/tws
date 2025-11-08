@@ -1,0 +1,72 @@
+@model List<TWS.Web.Models.ProposedSiteEdit>
+@{
+    ViewData["Title"] = "Pending Proposals";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h2>Pending Proposals</h2>
+    <span class="badge bg-primary">@Model.Count Pending</span>
+</div>
+
+@if (TempData["Success"] != null)
+{
+    <div class="alert alert-success alert-dismissible fade show">
+        @TempData["Success"]
+        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+    </div>
+}
+
+@if (TempData["Error"] != null)
+{
+    <div class="alert alert-danger alert-dismissible fade show">
+        @TempData["Error"]
+        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+    </div>
+}
+
+@if (!Model.Any())
+{
+    <div class="alert alert-info">No pending proposals.</div>
+}
+else
+{
+    <div class="table-responsive">
+        <table class="table table-striped table-hover">
+            <thead>
+                <tr>
+                    <th>Submitted</th>
+                    <th>Page</th>
+                    <th>Element</th>
+                    <th>Submitted By</th>
+                    <th>Current Content</th>
+                    <th>Proposed Content</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var proposal in Model)
+                {
+                    <tr>
+                        <td>@proposal.SubmittedAt.ToString("g")</td>
+                        <td>@proposal.Page</td>
+                        <td><code>@proposal.ElementKey</code></td>
+                        <td>@proposal.SubmittedByName</td>
+                        <td>
+                            <div style="max-width: 200px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">
+                                @proposal.SiteContent.Content
+                            </div>
+                        </td>
+                        <td>
+                            <div style="max-width: 200px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">
+                                @proposal.ProposedContent
+                            </div>
+                        </td>
+                        <td>
+                            <a href="@Url.Action("Review", new { id = proposal.Id })" class="btn btn-sm btn-primary">Review</a>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+}

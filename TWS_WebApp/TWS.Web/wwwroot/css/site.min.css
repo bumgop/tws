@@ -5,6 +5,7 @@
 }
 
 .hero-overlay {
+  width: fit-content !important;
   background-color: color-mix(in srgb, var(--bs-primary), transparent 70%);
   backdrop-filter: blur(15px);
   z-index: 1;
@@ -75,6 +76,14 @@
   position: relative;
 }
 
+.testimonial-carousel-container {
+  height: 400px;
+  overflow: hidden;
+  margin: 0 auto;
+  max-width: 1200px;
+  position: relative;
+}
+
 .team-carousel {
   position: relative;
   min-height: 350px; /* adjust as needed */
@@ -112,6 +121,7 @@
   transform: translateY(-5px);
   box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2) !important;
 }
+
 .team-card.center {
   transform: translateX(-50%) scale(1);
   opacity: 1;
@@ -119,30 +129,47 @@
   pointer-events: auto;
   transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.5s cubic-bezier(0.4, 0, 0.2, 1), z-index 0s;
 }
+
 .team-card.center-left {
   transform: translateX(-170%) scale(0.9);
   opacity: 0.7;
   z-index: 2;
 }
+
 .team-card.center-right {
   transform: translateX(70%) scale(0.9);
   opacity: 0.7;
   z-index: 2;
 }
+
 .team-card.side-left {
   transform: translateX(-290%) scale(0.8);
   opacity: 0.4;
   z-index: 1;
 }
+
 .team-card.side-right {
   transform: translateX(190%) scale(0.8);
   opacity: 0.4;
   z-index: 1;
 }
+
 .team-card:not(.center):not(.center-left):not(.center-right):not(.side-left):not(.side-right) {
   opacity: 0 !important;
   pointer-events: none !important;
   z-index: 0 !important;
+}
+
+.testimonial-carousel-container {
+  mask-image: linear-gradient(to right, transparent, black 100px, black calc(100% - 100px), transparent);
+  -webkit-mask-image: linear-gradient(to right, transparent, black 100px, black calc(100% - 100px), transparent);
+}
+.testimonial-carousel-container .testimonial-track {
+  will-change: transform;
+}
+.testimonial-carousel-container .testimonial-card {
+  position: relative;
+  transition: opacity 0.2s ease;
 }
 
 .team-card.offscreen {
@@ -178,6 +205,21 @@
 }
 .ql-editor {
   line-height: 1.8 !important;
+}
+
+[data-editable-page].editable-active {
+  background-color: rgba(13, 110, 253, 0.05);
+  border-radius: 4px;
+  padding: 2px 4px;
+  transition: background-color 0.2s ease;
+  cursor: pointer;
+}
+[data-editable-page].editable-active:hover {
+  background-color: rgba(13, 110, 253, 0.1);
+}
+
+.staff-card-clickable {
+  cursor: pointer;
 }
 
 /*!

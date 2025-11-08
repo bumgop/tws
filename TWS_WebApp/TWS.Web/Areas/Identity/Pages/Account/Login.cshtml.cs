@@ -113,21 +113,50 @@ namespace TWS.Web.Areas.Identity.Pages.Account
 
             if (ModelState.IsValid)
             {
-                // This doesn't count login failures towards account lockout
-                // To enable password failures to trigger account lockout, set lockoutOnFailure: true
-                var result = await _signInManager.PasswordSignInAsync(Input.Email, Input.Password, Input.RememberMe, lockoutOnFailure: true);
+                _logger.LogInformation($"Login attempt for: {Input.Email}");
+                
+                var user = await _signInManager.UserManager.FindByEmailAsync(Input.Email);
+                if (user == null)
+                {
+                    _logger.LogWarning($"User not found: {Input.Email}");
+                    ModelState.AddModelError(string.Empty, "Invalid login attempt.");
+                    return Page();
+                }
+                
+                _logger.LogInformation($"User found: {user.UserName}, EmailConfirmed: {user.EmailConfirmed}");
+                
+                var roles = await _signInManager.UserManager.GetRolesAsync(user);
+                _logger.LogInformation($"User roles: {string.Join(", ", roles)}");
+                
+                var result = await _signInManager.PasswordSignInAsync(user.UserName, Input.Password, Input.RememberMe, lockoutOnFailure: true);
+                
+                _logger.LogInformation($"Login result - Succeeded: {result.Succeeded}, IsLockedOut: {result.IsLockedOut}, RequiresTwoFactor: {result.RequiresTwoFactor}, IsNotAllowed: {result.IsNotAllowed}");
 
                 if (result.Succeeded)
                 {
+                    _logger.LogInformation($"Login successful for {Input.Email}");
                     await _auditLogger.LogAsync("LoginSuccess", $"User {Input.Email} logged in.");
+                    return LocalRedirect(returnUrl);
+                }
+                if (result.RequiresTwoFactor)
+                {
+                    return RedirectToPage("./LoginWith2fa", new { ReturnUrl = returnUrl, RememberMe = Input.RememberMe });
+                }
+                if (result.IsLockedOut)
+                {
+                    _logger.LogWarning($"User account locked out: {Input.Email}");
+                    return RedirectToPage("./Lockout");
                 }
                 else
                 {
-                    await _auditLogger.LogAsync("LoginFailure", $"Failed login for {Input.Email}. Reason: {result.ToString()}");
+                    _logger.LogWarning($"Invalid login attempt for {Input.Email}");
+                    await _auditLogger.LogAsync("LoginFailure", $"Failed login for {Input.Email}. Reason: Failed");
+                    ModelState.AddModelError(string.Empty, "Invalid login attempt.");
+                    return Page();
                 }
             }
 
-            // If we got this far, something failed, redisplay form
+            _logger.LogWarning("ModelState invalid");
             return Page();
         }
     }

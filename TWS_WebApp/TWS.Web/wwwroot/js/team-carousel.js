@@ -132,13 +132,33 @@ class TeamCarousel {
         const positions = ['side-left', 'center-left', 'center', 'center-right', 'side-right'];
         const total = this.totalCards;
 
-        // First, remove all classes and hide all cards
-        this.cards.forEach((card, index) => {
+        // First, remove all classes
+        this.cards.forEach((card) => {
             positions.forEach(pos => card.classList.remove(pos));
             card.classList.remove('offscreen');
             card.style.pointerEvents = 'none';
             card.style.zIndex = '0';
         });
+
+        // Handle single card case
+        if (total === 1) {
+            this.cards[0].classList.add('center');
+            this.cards[0].style.pointerEvents = 'auto';
+            this.cards[0].style.zIndex = '3';
+            this.isAnimating = false;
+            return;
+        }
+
+        // Handle two card case - only show center card
+        if (total === 2) {
+            this.cards[this.currentIndex].classList.add('center');
+            this.cards[this.currentIndex].style.pointerEvents = 'auto';
+            this.cards[this.currentIndex].style.zIndex = '3';
+            const otherIndex = (this.currentIndex + 1) % 2;
+            this.cards[otherIndex].classList.add('offscreen');
+            this.isAnimating = false;
+            return;
+        }
 
         // Assign classes and z-index for visible cards
         let visibleIndices = [];
@@ -190,28 +210,50 @@ window.initTeamCarousel = function () {
     const carouselContainer = document.querySelector('.team-carousel-container');
     if (!carouselContainer) return;
 
-    // Remove any previous instance (cleanup)
     if (carouselContainer._carouselInstance) {
         carouselContainer._carouselInstance.stopAutoRotation();
     }
 
-    // Only initialize if there are cards present
     const cards = carouselContainer.querySelectorAll('.team-card');
     if (cards.length === 0) return;
 
-    // Create new instance and store reference for cleanup
     carouselContainer._carouselInstance = new TeamCarousel(carouselContainer);
 };
 
-// Initial load
-document.addEventListener('DOMContentLoaded', window.initTeamCarousel);
-document.addEventListener('contentLoaded', window.initTeamCarousel);
-window.addEventListener('load', window.initTeamCarousel);
+window.initTestimonialCarousel = function () {
+    const carouselContainer = document.querySelector('.testimonial-carousel-container');
+    if (!carouselContainer) return;
 
-// SPA fallback polling (optional, can be removed if above is reliable)
+    if (carouselContainer._carouselInstance) {
+        carouselContainer._carouselInstance.stopAutoRotation();
+    }
+
+    const cards = carouselContainer.querySelectorAll('.team-card');
+    if (cards.length === 0) return;
+
+    carouselContainer._carouselInstance = new TeamCarousel(carouselContainer);
+};
+
+document.addEventListener('DOMContentLoaded', () => {
+    window.initTeamCarousel();
+    window.initTestimonialCarousel();
+});
+document.addEventListener('contentLoaded', () => {
+    window.initTeamCarousel();
+    window.initTestimonialCarousel();
+});
+window.addEventListener('load', () => {
+    window.initTeamCarousel();
+    window.initTestimonialCarousel();
+});
+
 setInterval(() => {
-    const container = document.querySelector('.team-carousel-container');
-    if (container && !container._carouselInstance) {
+    const teamContainer = document.querySelector('.team-carousel-container');
+    if (teamContainer && !teamContainer._carouselInstance) {
         window.initTeamCarousel();
+    }
+    const testimonialContainer = document.querySelector('.testimonial-carousel-container');
+    if (testimonialContainer && !testimonialContainer._carouselInstance) {
+        window.initTestimonialCarousel();
     }
 }, 200);

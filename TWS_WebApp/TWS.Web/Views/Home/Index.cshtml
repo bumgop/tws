@@ -5,8 +5,8 @@
 
 <section class="py-5 text-center text-white bg-transparent position-relative">
 	<div class="container hero-overlay hero-text p-5">
-		<h1 class="display-4 fw-bold">Stories that Inspire Courage and Seek Truth</h1>
-		<p class="lead fw-semibold py-3">Stories from our past, for our present, guiding our future</p>
+		<h1 class="display-4 fw-bold"><editable-content page="Home" key="hero_title" tag="span" /></h1>
+		<p class="lead fw-semibold py-3"><editable-content page="Home" key="hero_subtitle" tag="span" /></p>
 		<div class="d-flex justify-content-center gap-3 mt-5 pt-5 align-content-end">
 			<a href="/Archive" class="btn btn-warning btn-lg">Explore Stories</a>
 			<a href="/Home/AboutUs" class="btn btn-outline-light btn-lg">Learn More</a>
@@ -16,7 +16,7 @@
 
 <section class="py-5 bg-light">
 	<div class="container">
-		<h2 class="mb-4 text-center">This Week's Story</h2>
+		<h2 class="mb-4 text-center"><editable-content page="Home" key="weekly_section_title" tag="span" /></h2>
 		<div class="row g-4">
 			@if (Model.LatestStory != null)
 			{
@@ -81,8 +81,8 @@
 				<img src="~/img/tws/class2022.webp" class="img-fluid rounded shadow" alt="About Image" />
 			</div>
 			<div class="col-md-6">
-				<h2>Our Mission</h2>
-				<p>We research, write, and present creative stories that make history come alive and inspire people of all ages</p>
+				<h2><editable-content page="Home" key="mission_title" tag="span" /></h2>
+				<p><editable-content page="Home" key="mission_text" tag="span" /></p>
 				<a href="/Home/AboutUs" class="btn btn-primary">Read More</a>
 			</div>
 		</div>
@@ -91,7 +91,7 @@
 
 <section class="py-5 bg-light" id="programs">
 	<div class="container text-center">
-		<h2 class="mb-5">Programs That Bring History to Life</h2>
+		<h2 class="mb-5">Programs That Bring American History to Life</h2>
 		<div class="row g-4">
 			<div class="col-md-4">
 				<div class="card h-100 shadow-sm">
@@ -126,11 +126,24 @@
 
 <section class="py-5 bg-transparent" id="testimonials">
 	<div class="container text-center text-on-sky">
-		<h2 class="mb-4">What People Are Saying</h2>
-		<blockquote class="blockquote">
-			<p>"This is a testimonial from a listener/reader. Replace this with a real testimonial later."</p>
-			<footer class="blockquote-footer text-dark text-opacity-50">This Week's Story Listener</footer>
-		</blockquote>
+		<h2 class="mb-4"><editable-content page="Home" key="testimonial_title" tag="span" /></h2>
+		<div class="testimonial-carousel-container position-relative" style="overflow: hidden; height: 300px;">
+			<button id="add-testimonial-btn" class="btn btn-sm btn-success position-absolute" style="top: -40px; right: 0; display: none; z-index: 10;">+ Add Testimonial</button>
+			<div class="testimonial-track" style="display: flex; gap: 32px; will-change: transform;">
+				@foreach (var testimonial in ViewBag.Testimonials as List<TWS.Web.Models.Testimonial>)
+				{
+					<div class="testimonial-card" data-id="@testimonial.Id" style="flex: 0 0 400px; display: flex; align-items: center; justify-content: center;">
+						<button class="btn btn-sm btn-danger delete-card-btn" style="position: absolute; top: 5px; right: 5px; z-index: 10; display: none;">×</button>
+						<div class="text-center p-4">
+							<blockquote class="blockquote">
+								<p class="text-dark fs-5">@testimonial.Quote</p>
+								<footer class="blockquote-footer text-dark">@testimonial.Author</footer>
+							</blockquote>
+						</div>
+					</div>
+				}
+			</div>
+		</div>
 		<p class="lead mt-4">Reaching <strong>listeners in over 100 countries</strong></p>
 	</div>
 </section>
@@ -139,7 +152,7 @@
     <div class="container-fluid mt-5 p-3 p-md-5 bg-white text-dark">
         <div class="row p-0 m-2 m-md-5 justify-content-center">
             <h1 class="w-100 text-center display-4 m-0 my-3 my-md-5 p-0">Stay connected with This Week's Story!</h1>
-            <div class="col-12 col-md-4 mb-4 mb-md-0 mx-md-3 p-2">
+            <div class="col-12 col-md-3 mb-4 mb-md-0 mx-md-3 p-2">
                 <h3 class="text-center my-auto mb-3 mb-md-5">Subscribe to our newsletter</h3>
                 <p class="text-center my-3 my-md-4 text-wrap">Join our mailing list to receive weekly updates from This Week's Story in your inbox.</p>
                 <form class="m-2 m-md-3 p-0">
@@ -152,7 +165,7 @@
                     <a href="#" class="btn btn-primary text-white mt-3 mt-md-5" name="submit">Stay Notified</a>
                 </form>
             </div>
-            <div class="col-12 col-md-4 mb-4 mb-md-0 mx-md-3 p-2">
+            <div class="col-12 col-md-3 mb-4 mb-md-0 mx-md-3 p-2">
                 <h3 class="text-center mb-3 mb-md-5">Follow us on social media</h3>
                 <p class="text-center my-3 my-md-4 text-wrap">If you enjoy This Week's Story and would like to stay up-to-date with stories, projects, and events, follow our social media accounts!<br /><br />Click on the icons below to visit the official social media accounts for This Week's Story.</p>
                 <div class="mt-3 mt-md-4 mx-auto p-0 text-center">
@@ -170,11 +183,16 @@
                     </a>
                 </div>
             </div>
-            <div class="col-12 col-md-4 mb-4 mb-md-0 mx-md-3 p-2 text-center">
+            <div class="col-12 col-md-3 mb-4 mb-md-0 mx-md-3 p-2 text-center">
                 <h3 class="mb-3 mb-md-5">Support us with a donation</h3>
 				<p class="my-3 my-md-4 text-wrap">Your contributions help us bring free, research-based stories from American history and the Bible to readers and listeners around the world.</p>
                 <a class="btn btn-primary text-white mt-3 mt-md-5" asp-area="" asp-controller="Donate" asp-action="Index">Learn More</a>
             </div>
         </div>
     </div>
+}
+
+@section Scripts {
+	<script src="~/js/team-carousel.js" asp-append-version="true"></script>
+	<script src="~/js/testimonial-carousel.js" asp-append-version="true"></script>
 }

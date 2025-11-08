@@ -16,6 +16,7 @@ $font-family-base: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Helve
 
 
 .hero-overlay {
+    width: fit-content !important;
     background-color: color-mix(in srgb, var(--bs-primary), transparent 70%);
     backdrop-filter: blur(15px);
     z-index: 1;
@@ -76,6 +77,14 @@ $font-family-base: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Helve
     max-width: 1200px;
     position: relative;
 }
+// Testimonial Carousel Styles
+.testimonial-carousel-container {
+    height: 400px;
+    overflow: hidden;
+    margin: 0 auto;
+    max-width: 1200px;
+    position: relative;
+}
 
 .team-carousel {
     position: relative;
@@ -118,52 +127,67 @@ $font-family-base: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Helve
         transform: translateY(-5px);
         box-shadow: 0 10px 30px rgba(0,0,0,0.2) !important;
     }
+}
 
-    // Center card (slot 3)
-    &.center {
-        transform: translateX(-50%) scale(1);
-        opacity: 1;
-        z-index: 3;
-        pointer-events: auto;
-        transition:
-            transform 0.5s cubic-bezier(.4,0,.2,1),
-            opacity 0.5s cubic-bezier(.4,0,.2,1),
-            z-index 0s;
+// Center card (slot 3)
+.team-card.center {
+    transform: translateX(-50%) scale(1);
+    opacity: 1;
+    z-index: 3;
+    pointer-events: auto;
+    transition:
+        transform 0.5s cubic-bezier(.4,0,.2,1),
+        opacity 0.5s cubic-bezier(.4,0,.2,1),
+        z-index 0s;
+}
+
+// Center-left (slot 2)
+.team-card.center-left {
+    transform: translateX(-170%) scale(0.9);
+    opacity: 0.7;
+    z-index: 2;
+}
+
+// Center-right (slot 4)
+.team-card.center-right {
+    transform: translateX(70%) scale(0.9);
+    opacity: 0.7;
+    z-index: 2;
+}
+
+// Side-left (slot 1)
+.team-card.side-left {
+    transform: translateX(-290%) scale(0.8);
+    opacity: 0.4;
+    z-index: 1;
+}
+
+// Side-right (slot 5)
+.team-card.side-right {
+    transform: translateX(190%) scale(0.8);
+    opacity: 0.4;
+    z-index: 1;
+}
+
+// Hide cards not in any slot
+.team-card:not(.center):not(.center-left):not(.center-right):not(.side-left):not(.side-right) {
+    opacity: 0 !important;
+    pointer-events: none !important;
+    z-index: 0 !important;
+}
+
+// Testimonial Carousel Styles
+.testimonial-carousel-container {
+    mask-image: linear-gradient(to right, transparent, black 100px, black calc(100% - 100px), transparent);
+    -webkit-mask-image: linear-gradient(to right, transparent, black 100px, black calc(100% - 100px), transparent);
+    
+    .testimonial-track {
+        will-change: transform;
     }
-
-    // Center-left (slot 2)
-    &.center-left {
-        transform: translateX(-170%) scale(0.9);
-        opacity: 0.7;
-        z-index: 2;
-    }
-
-    // Center-right (slot 4)
-    &.center-right {
-        transform: translateX(70%) scale(0.9);
-        opacity: 0.7;
-        z-index: 2;
-    }
-
-    // Side-left (slot 1)
-    &.side-left {
-        transform: translateX(-290%) scale(0.8);
-        opacity: 0.4;
-        z-index: 1;
-    }
-
-    // Side-right (slot 5)
-    &.side-right {
-        transform: translateX(190%) scale(0.8);
-        opacity: 0.4;
-        z-index: 1;
-    }
-
-    // Hide cards not in any slot
-    &:not(.center):not(.center-left):not(.center-right):not(.side-left):not(.side-right) {
-        opacity: 0 !important;
-        pointer-events: none !important;
-        z-index: 0 !important;
+    
+    .testimonial-card {
+        position: relative;
+        transition: opacity 0.2s ease;
     }
 }
 
@@ -209,6 +233,24 @@ $font-family-base: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Helve
 // Quill Editor Styling
 .ql-editor {
     line-height: 1.8 !important;
+}
+
+// Edit Mode Styling
+[data-editable-page].editable-active {
+    background-color: rgba(13, 110, 253, 0.05);
+    border-radius: 4px;
+    padding: 2px 4px;
+    transition: background-color 0.2s ease;
+    cursor: pointer;
+    
+    &:hover {
+        background-color: rgba(13, 110, 253, 0.1);
+    }
+}
+
+// Staff Card Clickable
+.staff-card-clickable {
+    cursor: pointer;
 }
 
 // Import Bootstrap

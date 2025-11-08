@@ -1,0 +1,22 @@
+.editable-active {
+    background-color: rgba(13, 110, 253, 0.05);
+    border-radius: 4px;
+    padding: 2px 4px;
+    position: relative;
+    transition: background-color 0.2s;
+    cursor: pointer;
+}
+
+.editable-active:hover {
+    background-color: rgba(13, 110, 253, 0.1);
+}
+
+.edit-icon {
+    font-size: 0.9em;
+    opacity: 0.7;
+    transition: opacity 0.2s;
+}
+
+.edit-icon:hover {
+    opacity: 1;
+}

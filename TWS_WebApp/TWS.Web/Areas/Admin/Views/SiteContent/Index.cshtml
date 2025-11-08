@@ -1,0 +1,63 @@
+@model List<TWS.Web.Models.SiteContent>
+@{
+    ViewData["Title"] = "Site Content Management";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h2>Site Content Management</h2>
+</div>
+
+@if (TempData["Success"] != null)
+{
+    <div class="alert alert-success alert-dismissible fade show">
+        @TempData["Success"]
+        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+    </div>
+}
+
+<div class="mb-3">
+    <label>Filter by Page:</label>
+    <div class="btn-group" role="group">
+        <a href="@Url.Action("Index")" class="btn btn-sm @(ViewBag.SelectedPage == null ? "btn-primary" : "btn-outline-primary")">All</a>
+        <a href="@Url.Action("Index", new { page = "Home" })" class="btn btn-sm @(ViewBag.SelectedPage == "Home" ? "btn-primary" : "btn-outline-primary")">Home</a>
+        <a href="@Url.Action("Index", new { page = "AboutUs" })" class="btn btn-sm @(ViewBag.SelectedPage == "AboutUs" ? "btn-primary" : "btn-outline-primary")">About Us</a>
+        <a href="@Url.Action("Index", new { page = "Donate" })" class="btn btn-sm @(ViewBag.SelectedPage == "Donate" ? "btn-primary" : "btn-outline-primary")">Donate</a>
+        <a href="@Url.Action("Index", new { page = "Programs" })" class="btn btn-sm @(ViewBag.SelectedPage == "Programs" ? "btn-primary" : "btn-outline-primary")">Programs</a>
+    </div>
+</div>
+
+<div class="table-responsive">
+    <table class="table table-striped table-hover">
+        <thead>
+            <tr>
+                <th>Page</th>
+                <th>Element Key</th>
+                <th>Content</th>
+                <th>Type</th>
+                <th>Last Modified</th>
+                <th>Modified By</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <td>@item.Page</td>
+                    <td><code>@item.ElementKey</code></td>
+                    <td>
+                        <div style="max-width: 300px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">
+                            @item.Content
+                        </div>
+                    </td>
+                    <td><span class="badge bg-secondary">@item.ContentType</span></td>
+                    <td>@item.LastModified.ToString("g")</td>
+                    <td>@item.ModifiedBy</td>
+                    <td>
+                        <a href="@Url.Action("Edit", new { id = item.Id })" class="btn btn-sm btn-primary">Edit</a>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

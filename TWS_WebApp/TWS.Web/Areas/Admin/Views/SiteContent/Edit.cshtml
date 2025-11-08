@@ -1,0 +1,66 @@
+@model TWS.Web.Models.SiteContent
+@{
+    ViewData["Title"] = "Edit Content";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h2>Edit Content</h2>
+    <a href="@Url.Action("Index", new { page = Model.Page })" class="btn btn-secondary">Back to List</a>
+</div>
+
+<div class="card">
+    <div class="card-body">
+        <div class="row mb-3">
+            <div class="col-md-6">
+                <strong>Page:</strong> @Model.Page
+            </div>
+            <div class="col-md-6">
+                <strong>Element Key:</strong> <code>@Model.ElementKey</code>
+            </div>
+        </div>
+        <div class="row mb-3">
+            <div class="col-md-4">
+                <strong>Content Type:</strong> <span class="badge bg-secondary">@Model.ContentType</span>
+            </div>
+            <div class="col-md-4">
+                <strong>Max Length:</strong> @Model.MaxLength characters
+            </div>
+            <div class="col-md-4">
+                <strong>Version:</strong> @Model.Version
+            </div>
+        </div>
+        <div class="row mb-3">
+            <div class="col-md-6">
+                <strong>Last Modified:</strong> @Model.LastModified.ToString("g")
+            </div>
+            <div class="col-md-6">
+                <strong>Modified By:</strong> @Model.ModifiedBy
+            </div>
+        </div>
+
+        <form method="post" asp-action="Edit">
+            <div asp-validation-summary="All" class="text-danger mb-3"></div>
+            
+            <div class="mb-3">
+                <label for="newContent" class="form-label">Content</label>
+                <textarea class="form-control" id="newContent" name="newContent" rows="6" maxlength="@Model.MaxLength" required>@Model.Content</textarea>
+                <div class="form-text">
+                    <span id="charCount">@Model.Content.Length</span> / @Model.MaxLength characters
+                </div>
+            </div>
+
+            <div class="d-flex gap-2">
+                <button type="submit" class="btn btn-primary">Save Changes</button>
+                <a href="@Url.Action("Index", new { page = Model.Page })" class="btn btn-secondary">Cancel</a>
+            </div>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        document.getElementById('newContent').addEventListener('input', function() {
+            document.getElementById('charCount').textContent = this.value.length;
+        });
+    </script>
+}

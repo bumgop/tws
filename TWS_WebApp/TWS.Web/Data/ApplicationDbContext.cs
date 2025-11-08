@@ -18,7 +18,12 @@ namespace TWS.Web.Data
             _httpContextAccessor = httpContextAccessor;
         }
         public DbSet<AuditLog> AuditLogs { get; set; }
-    public DbSet<ScheduledBroadcast> ScheduledBroadcasts { get; set; }
+        public DbSet<ScheduledBroadcast> ScheduledBroadcasts { get; set; }
+        public DbSet<SiteContent> SiteContent { get; set; }
+        public DbSet<ProposedSiteEdit> ProposedSiteEdits { get; set; }
+        public DbSet<SiteContentLog> SiteContentLogs { get; set; }
+        public DbSet<StaffMember> StaffMembers { get; set; }
+        public DbSet<Testimonial> Testimonials { get; set; }
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
 
@@ -48,6 +53,38 @@ namespace TWS.Web.Data
             modelBuilder.Entity<Theme>()
                 .HasIndex(t => new { t.Name, t.Type })
                 .IsUnique();
+
+            // SiteContent configuration
+            modelBuilder.Entity<SiteContent>()
+                .HasIndex(sc => new { sc.Page, sc.ElementKey })
+                .IsUnique();
+            modelBuilder.Entity<SiteContent>()
+                .HasIndex(sc => sc.Page);
+            modelBuilder.Entity<SiteContent>()
+                .HasIndex(sc => sc.LastModified);
+
+            // ProposedSiteEdit configuration
+            modelBuilder.Entity<ProposedSiteEdit>()
+                .HasOne(p => p.SiteContent)
+                .WithMany()
+                .HasForeignKey(p => p.SiteContentId)
+                .OnDelete(DeleteBehavior.Cascade);
+            modelBuilder.Entity<ProposedSiteEdit>()
+                .HasIndex(p => p.Status);
+            modelBuilder.Entity<ProposedSiteEdit>()
+                .HasIndex(p => p.SubmittedBy);
+            modelBuilder.Entity<ProposedSiteEdit>()
+                .HasIndex(p => p.SubmittedAt);
+            modelBuilder.Entity<ProposedSiteEdit>()
+                .HasIndex(p => new { p.Page, p.ElementKey, p.Status });
+
+            // SiteContentLog configuration
+            modelBuilder.Entity<SiteContentLog>()
+                .HasIndex(l => new { l.Page, l.ElementKey });
+            modelBuilder.Entity<SiteContentLog>()
+                .HasIndex(l => l.Timestamp);
+            modelBuilder.Entity<SiteContentLog>()
+                .HasIndex(l => l.ActorUserId);
 
             base.OnModelCreating(modelBuilder);
 

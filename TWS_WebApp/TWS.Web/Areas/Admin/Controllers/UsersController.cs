@@ -13,11 +13,13 @@ namespace TWS.Web.Areas.Admin.Controllers
     public class UsersController : Controller
     {
         private readonly UserManager<ApplicationUser> _userManager;
+        private readonly RoleManager<IdentityRole> _roleManager;
         private readonly IHtmlSanitizerService _sanitizer;
 
-        public UsersController(UserManager<ApplicationUser> userManager, IHtmlSanitizerService sanitizer)
+        public UsersController(UserManager<ApplicationUser> userManager, RoleManager<IdentityRole> roleManager, IHtmlSanitizerService sanitizer)
         {
             _userManager = userManager;
+            _roleManager = roleManager;
             _sanitizer = sanitizer;
         }
 
@@ -41,8 +43,8 @@ namespace TWS.Web.Areas.Admin.Controllers
 
             var user = new ApplicationUser
             {
-                UserName = _sanitizer.Sanitize(vm.UserName ?? ""),
-                Email = _sanitizer.Sanitize(vm.Email ?? ""),
+                UserName = vm.UserName,
+                Email = vm.Email,
                 EmailConfirmed = true
             };
 
@@ -62,11 +64,16 @@ namespace TWS.Web.Areas.Admin.Controllers
             var user = await _userManager.FindByIdAsync(id);
             if (user == null) return NotFound();
 
+            var userRoles = await _userManager.GetRolesAsync(user);
+            var allRoles = await _roleManager.Roles.ToListAsync();
+
             var vm = new EditUserViewModel
             {
                 Id = user.Id,
                 Email = user.Email,
-                UserName = user.UserName
+                UserName = user.UserName,
+                SelectedRoles = userRoles.ToList(),
+                AvailableRoles = allRoles.Select(r => r.Name!).ToList()
             };
 
             return View(vm);
@@ -82,16 +89,21 @@ namespace TWS.Web.Areas.Admin.Controllers
             var user = await _userManager.FindByIdAsync(vm.Id);
             if (user == null) return NotFound();
 
-            user.Email = _sanitizer.Sanitize(vm.Email ?? "");
-            user.UserName = _sanitizer.Sanitize(vm.UserName ?? "");
-            user.NormalizedEmail = user.Email.ToUpper();
-            user.NormalizedUserName = user.UserName.ToUpper();
+            user.Email = vm.Email;
+            user.UserName = vm.UserName;
 
             var result = await _userManager.UpdateAsync(user);
             if (!result.Succeeded)
             {
                 foreach (var error in result.Errors)
                     ModelState.AddModelError("", error.Description);
+                
+                // Reload roles for view
+                var userRoles = await _userManager.GetRolesAsync(user);
+                var allRoles = await _roleManager.Roles.ToListAsync();
+                vm.SelectedRoles = userRoles.ToList();
+                vm.AvailableRoles = allRoles.Select(r => r.Name!).ToList();
+                
                 return View(vm);
             }
 
@@ -103,10 +115,26 @@ namespace TWS.Web.Areas.Admin.Controllers
                 {
                     foreach (var error in passwordResult.Errors)
                         ModelState.AddModelError("", error.Description);
+                    
+                    // Reload roles for view
+                    var userRoles = await _userManager.GetRolesAsync(user);
+                    var allRoles = await _roleManager.Roles.ToListAsync();
+                    vm.SelectedRoles = userRoles.ToList();
+                    vm.AvailableRoles = allRoles.Select(r => r.Name!).ToList();
+                    
                     return View(vm);
                 }
             }
 
+            // Update roles
+            var currentRoles = await _userManager.GetRolesAsync(user);
+            var rolesToAdd = vm.SelectedRoles?.Except(currentRoles) ?? Enumerable.Empty<string>();
+            var rolesToRemove = currentRoles.Except(vm.SelectedRoles ?? Enumerable.Empty<string>());
+
+            await _userManager.RemoveFromRolesAsync(user, rolesToRemove);
+            await _userManager.AddToRolesAsync(user, rolesToAdd);
+
+            TempData["Success"] = "User updated successfully.";
             return RedirectToAction(nameof(Index));
         }
     }
