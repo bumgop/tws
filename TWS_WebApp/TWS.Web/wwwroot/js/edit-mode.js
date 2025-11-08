@@ -33,7 +33,8 @@
         const btn = document.getElementById('edit-mode-toggle');
         if (btn) {
             btn.textContent = editMode ? 'Exit Edit Mode' : 'Edit Mode';
-            btn.className = editMode ? 'btn btn-danger' : 'btn btn-primary';
+            btn.className = editMode ? 'btn btn-danger btn-sm ms-3' : 'btn btn-primary btn-sm ms-3';
+            btn.style.cssText = 'position:fixed; top:70px; right:20px; z-index:1050;';
         }
     }
 
@@ -118,23 +119,31 @@
         });
     }
 
-    document.addEventListener('DOMContentLoaded', () => {
+    function initEditModeButton() {
         const isAdminOrEditor = document.body.getAttribute('data-admin-user') === 'true' || document.body.getAttribute('data-editor-user') === 'true';
-        if (isAdminOrEditor) {
-            const nav = document.querySelector('.navbar-nav');
-            if (nav) {
-                const li = document.createElement('li');
-                li.className = 'nav-item';
-                li.innerHTML = '<button id="edit-mode-toggle" class="btn btn-primary btn-sm ms-3">Edit Mode</button>';
-                nav.appendChild(li);
-                
-                document.getElementById('edit-mode-toggle').onclick = toggleEditMode;
-                
-                // Restore edit mode state
-                if (editMode) {
+        if (!isAdminOrEditor) return;
+        
+        if (document.getElementById('edit-mode-toggle')) return;
+        
+        const nav = document.querySelector('.navbar-nav');
+        if (nav) {
+            const li = document.createElement('li');
+            li.className = 'nav-item';
+            li.innerHTML = '<button id="edit-mode-toggle" class="btn btn-primary btn-sm ms-3" style="position:fixed; top:70px; right:20px; z-index:1050;">Edit Mode</button>';
+            nav.appendChild(li);
+            
+            document.getElementById('edit-mode-toggle').onclick = toggleEditMode;
+            
+            if (editMode) {
+                setTimeout(() => {
                     toggleEditMode();
-                }
+                    toggleEditMode();
+                }, 100);
             }
         }
-    });
+    }
+    
+    document.addEventListener('DOMContentLoaded', initEditModeButton);
+    document.addEventListener('contentLoaded', initEditModeButton);
+    window.addEventListener('load', initEditModeButton);
 })();

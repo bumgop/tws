@@ -23,7 +23,7 @@ namespace TWS.Web.Areas.Admin.Controllers
 
         [HttpPost("file")]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> UploadFile(IFormFile file, string kind = "image")
+        public async Task<IActionResult> UploadFile(IFormFile file, string kind = "image", string category = "story")
         {                
             if (file == null || file.Length == 0) return BadRequest(new { error = "No file provided" });
 
@@ -70,7 +70,7 @@ namespace TWS.Web.Areas.Admin.Controllers
             }
 
             var dateFolder = DateTime.UtcNow.ToString("yyyy/MM");
-            var subfolder = $"{kind}/{dateFolder}";
+            var subfolder = category == "staff" ? $"{kind}/staff/{dateFolder}" : $"{kind}/{dateFolder}";
 
             try
             {

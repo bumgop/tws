@@ -170,9 +170,13 @@
                 if (cropper) cropper.destroy();
                 cropper = new Cropper(cropImage, {
                     aspectRatio: 1,
-                    viewMode: 1,
+                    viewMode: 2,
                     minCropBoxWidth: 300,
-                    minCropBoxHeight: 300
+                    minCropBoxHeight: 300,
+                    movable: true,
+                    cropBoxMovable: true,
+                    cropBoxResizable: false,
+                    dragMode: 'move'
                 });
             };
             reader.readAsDataURL(file);
@@ -196,6 +200,7 @@
                 
                 const formData = new FormData();
                 formData.append('file', blob, 'staff.jpg');
+                formData.append('category', 'staff');
                 const token = document.querySelector('meta[name="x-csrf-token"]')?.getAttribute('content');
                 formData.append('__RequestVerificationToken', token);
                 
@@ -298,9 +303,13 @@
                 if (cropper) cropper.destroy();
                 cropper = new Cropper(cropImage, {
                     aspectRatio: 1,
-                    viewMode: 1,
+                    viewMode: 2,
                     minCropBoxWidth: 300,
-                    minCropBoxHeight: 300
+                    minCropBoxHeight: 300,
+                    movable: true,
+                    cropBoxMovable: true,
+                    cropBoxResizable: false,
+                    dragMode: 'move'
                 });
             };
             reader.readAsDataURL(file);
@@ -324,6 +333,7 @@
                 
                 const formData = new FormData();
                 formData.append('file', blob, 'staff.jpg');
+                formData.append('category', 'staff');
                 const token = document.querySelector('meta[name="x-csrf-token"]')?.getAttribute('content');
                 formData.append('__RequestVerificationToken', token);
                 
@@ -365,6 +375,7 @@
                 body: JSON.stringify({ name, role, biography, imageUrl })
             });
             if (res.ok) {
+                sessionStorage.setItem('editMode', 'true');
                 location.reload();
             } else {
                 alert('Failed to add staff');
@@ -384,6 +395,7 @@
                 body: JSON.stringify({ id, name, role, biography, imageUrl })
             });
             if (res.ok) {
+                sessionStorage.setItem('editMode', 'true');
                 location.reload();
             } else {
                 alert('Failed to update staff');
@@ -403,6 +415,7 @@
                 body: JSON.stringify({ quote, author })
             });
             if (res.ok) {
+                sessionStorage.setItem('editMode', 'true');
                 location.reload();
             } else {
                 alert('Failed to add testimonial');

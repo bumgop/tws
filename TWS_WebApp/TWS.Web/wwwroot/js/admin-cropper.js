@@ -258,15 +258,15 @@
 
             cropper = new Cropper(imgEl, {
                 aspectRatio: 3 / 2,
-                viewMode: 1,
+                viewMode: 2,
                 autoCropArea: 0.8,
                 background: false,
                 movable: true,
                 zoomable: true,
                 rotatable: false,
                 scalable: true,
-                cropBoxMovable: false,
-                cropBoxResizable: false,
+                cropBoxMovable: true,
+                cropBoxResizable: true,
                 dragMode: 'move',
                 modal: true,
                 guides: true,
