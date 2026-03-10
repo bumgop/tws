@@ -69,6 +69,20 @@ public class CarouselController : Controller
     }
 
     [HttpPost]
+    public async Task<IActionResult> UpdateTestimonial([FromBody] Testimonial model)
+    {
+        if (!ModelState.IsValid) return BadRequest(new { error = "Invalid data" });
+
+        var testimonial = await _context.Testimonials.FindAsync(model.Id);
+        if (testimonial == null) return NotFound();
+
+        testimonial.Quote = model.Quote;
+        testimonial.Author = model.Author;
+        await _context.SaveChangesAsync();
+        return Ok(testimonial);
+    }
+
+    [HttpPost]
     public async Task<IActionResult> DeleteTestimonial([FromBody] int id)
     {
         var testimonial = await _context.Testimonials.FindAsync(id);

@@ -125,16 +125,16 @@
 </section>
 
 <section class="py-5 bg-transparent" id="testimonials">
-	<div class="container text-center text-on-sky">
+	<div class="container text-center text-on-sky position-relative">
+		<button id="add-testimonial-btn" class="btn btn-sm btn-success position-absolute" style="top: 0; right: 0; display: none; z-index: 10;">+ Add Testimonial</button>
 		<h2 class="mb-4"><editable-content page="Home" key="testimonial_title" tag="span" /></h2>
-		<div class="testimonial-carousel-container position-relative" style="overflow: hidden; height: 300px;">
-			<button id="add-testimonial-btn" class="btn btn-sm btn-success position-absolute" style="top: -40px; right: 0; display: none; z-index: 10;">+ Add Testimonial</button>
+		<div class="testimonial-carousel-container position-relative" style="overflow: hidden; height: 200px;">
 			<div class="testimonial-track" style="display: flex; gap: 32px; will-change: transform;">
 				@foreach (var testimonial in ViewBag.Testimonials as List<TWS.Web.Models.Testimonial>)
 				{
-					<div class="testimonial-card" data-id="@testimonial.Id" style="flex: 0 0 400px; display: flex; align-items: center; justify-content: center;">
+					<div class="testimonial-card" data-id="@testimonial.Id" style="flex: 0 0 600px; display: flex; align-items: center; justify-content: center; position: relative;">
 						<button class="btn btn-sm btn-danger delete-card-btn" style="position: absolute; top: 5px; right: 5px; z-index: 10; display: none;">×</button>
-						<div class="text-center p-4">
+						<div class="text-center p-4 align-middle">
 							<blockquote class="blockquote">
 								<p class="text-dark fs-5">@testimonial.Quote</p>
 								<footer class="blockquote-footer text-dark">@testimonial.Author</footer>
